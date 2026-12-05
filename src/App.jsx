@@ -14,6 +14,7 @@ import ElevatorServices from './pages/ElevatorServices'
 import TuyenDung from './pages/TuyenDung'
 import AdminLogin from './pages/AdminLogin'
 import AdminDashboard from './pages/AdminDashboard'
+import ProjectPickleballKm110 from './pages/ProjectPickleballKm110'
 import ProtectedRoute from './components/ProtectedRoute'
 
 // Scroll To Top Component
@@ -46,11 +47,13 @@ const useRevealOnScroll = () => {
 };
 
 const AppContent = () => {
+    const { pathname } = useLocation();
+    const isProjectPortal = pathname.startsWith('/du-an/');
     useRevealOnScroll();
     return (
         <div className="app-wrapper">
             <ScrollToTop />
-            <Header />
+            {!isProjectPortal && <Header />}
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/thiet-ke-thi-cong" element={<DesignConstruction />} />
@@ -58,6 +61,9 @@ const AppContent = () => {
                 <Route path="/xay-dung-dan-dung" element={<CivilConstruction />} />
                 <Route path="/thang-may" element={<ElevatorServices />} />
                 <Route path="/tuyen-dung" element={<TuyenDung />} />
+
+                {/* Client Project 3D Tracking Portal */}
+                <Route path="/du-an/pickleball-km110/*" element={<ProjectPickleballKm110 />} />
 
                 {/* Admin Routes */}
                 <Route path="/admin/login" element={<AdminLogin />} />
@@ -67,8 +73,8 @@ const AppContent = () => {
                     </ProtectedRoute>
                 } />
             </Routes>
-            <Footer />
-            <SocialSidebar />
+            {!isProjectPortal && <Footer />}
+            {!isProjectPortal && <SocialSidebar />}
         </div>
     );
 };
