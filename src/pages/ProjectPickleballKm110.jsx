@@ -25,11 +25,11 @@ const TIMELINE_STEPS = [
   },
   {
     step: 2,
-    title: 'Thi công 14 móng BTCT & cấy bu-lông neo 8.8',
+    title: 'CĐT chuẩn bị 14 móng BTCT & cấy bu-lông neo 8.8',
     days: 'Ngày 3 – 6',
     status: 'pending',
-    statusLabel: 'Chờ triển khai',
-    desc: 'Đào hố móng 1.1×1.1×1.05m, đổ BT lót M100, lắp cốt thép CB300-V, định vị 56 bu-lông neo 8.8 bằng dưỡng thép và đổ BT M250.',
+    statusLabel: 'CĐT thực hiện',
+    desc: 'Nhà thầu cấp đủ 56 bu-lông neo 8.8 kèm dưỡng định vị & bản vẽ BV-02 để Chủ đầu tư thi công móng BTCT M250 và bàn giao mặt bằng móng.',
   },
   {
     step: 3,
@@ -69,7 +69,7 @@ const PAYMENT_MILESTONES = [
   {
     pct: '40%',
     title: 'Đợt 1 · Tạm ứng triển khai',
-    desc: 'Ngay sau khi ký hợp đồng kinh tế để Nhà thầu nhập thép Hòa Phát, đổ móng và gia công khung vòm tại xưởng.',
+    desc: 'Ngay sau khi ký hợp đồng kinh tế để Nhà thầu nhập thép Hòa Phát, cấp bu-lông neo 8.8 và gia công khung vòm tại xưởng.',
   },
   {
     pct: '40%',
@@ -242,9 +242,9 @@ export default function ProjectPickleballKm110() {
       sub: 'Bước xà gồ ~1.05m (võng f = 9.0 ≤ 20mm), giằng biên đỉnh cột 50×100×2.0mm và 16 tăng đơ M14.',
     },
     {
-      k: '14 móng BTCT & bu-lông neo 8.8',
-      v: 'Móng đơn 1.1×1.1×1.05m BT M250 + 48×M20 & 08×M16 cấp bền 8.8',
-      sub: 'Bản mã chân cột PL320×320×14mm + 4 gân tam giác, hệ số an toàn chống nhổ SF = 2.05.',
+      k: 'Bản mã chân cột & bu-lông neo 8.8',
+      v: 'Bản mã PL320×320×14mm + 48×M20 & 08×M16 cấp bền 8.8 kèm dưỡng',
+      sub: 'Chưa gồm thi công BTCT móng (CĐT chuẩn bị móng 1.1×1.1×1.05m theo bản vẽ BV-02 do VITHA CONS cung cấp, SF = 2.05).',
     },
     {
       k: 'Sơn chống ăn mòn 2 thành phần',
@@ -613,8 +613,8 @@ export default function ProjectPickleballKm110() {
                   </div>
                   <div className="pkb-dl">
                     <div className="pkb-dl-row">
-                      <div className="pkb-dl-k">Kết cấu thép & móng BTCT</div>
-                      <div className="pkb-dl-v">60 tháng (05 năm) cho khung vòm, cột chính, bản mã và bu-lông neo 8.8</div>
+                      <div className="pkb-dl-k">Kết cấu thép & bu-lông chịu lực</div>
+                      <div className="pkb-dl-v">60 tháng (05 năm) cho khung vòm, cột chính, bản mã và hệ bu-lông liên kết</div>
                     </div>
                     <div className="pkb-dl-row">
                       <div className="pkb-dl-k">Mái tôn, sơn 2K & hệ điện</div>
