@@ -25,11 +25,11 @@ const TIMELINE_STEPS = [
   },
   {
     step: 2,
-    title: 'CĐT chuẩn bị 14 móng BTCT & cấy bu-lông neo 8.8',
+    title: 'CĐT tự thi công phần móng BTCT & đặt bu-lông neo 8.8',
     days: 'Ngày 3 – 6',
     status: 'pending',
     statusLabel: 'CĐT thực hiện',
-    desc: 'Nhà thầu cấp đủ 56 bu-lông neo 8.8 kèm dưỡng định vị & bản vẽ BV-02 để Chủ đầu tư thi công móng BTCT M250 và bàn giao mặt bằng móng.',
+    desc: 'Gói thầu KHÔNG gồm thi công móng BTCT. Nhà thầu cấp đủ 56 bu-lông neo 8.8 kèm bản dưỡng định vị & bản vẽ tham khảo BV-03 để CĐT hoàn thiện móng.',
   },
   {
     step: 3,
@@ -37,7 +37,7 @@ const TIMELINE_STEPS = [
     days: 'Ngày 3 – 12',
     status: 'pending',
     statusLabel: 'Song song xưởng',
-    desc: 'Cắt CNC bản mã, uốn cong 3 trục cánh vòm R=7.25m, hàn giàn 6 vì kèo & 12 cột chính, phủ kẽm lạnh mối hàn và phun 2 lớp sơn 2K (DFT ≥ 90µm).',
+    desc: 'Cắt CNC bản mã PL320×220×10, uốn cong 3 trục 6 vì kèo 50×100×1.8 + bụng 40×80×1.4, gia công 12 cột 100×200×2.0 & 2 đầu hồi 75×75×1.8, phủ kẽm lạnh và sơn 2 lớp 2K (DFT ≥ 90µm).',
   },
   {
     step: 4,
@@ -93,15 +93,15 @@ const CAD_DRAWINGS = [
   },
   {
     code: 'BV-02',
-    name: 'Chi tiết móng BTCT & liên kết chân cột',
-    desc: 'Mặt bằng 14 hố móng, chi tiết đế móng 1.1×1.1×1.05m BT M250, bản mã PL320×320×14 và 4×M20-8.8.',
+    name: 'Chế tạo khung vì kèo vòm, nối đỉnh & bảng BOM thép',
+    desc: 'Giàn Warren 2 cánh 50×100×1.8 + bụng 40×80×1.4 (h=550mm), bản bích nối đỉnh 6×M16-8.8, mặt cắt cột 100×200×2.0 và BOM 3,853.7 kg.',
     img: '/du-an/pickleball-km110/bv02.jpg',
     pdf: '/du-an/pickleball-km110/Ban_Ve_Thiet_Ke_BV01_BV04_Pickleball_10x20m.pdf#page=2',
   },
   {
     code: 'BV-03',
-    name: 'Chi tiết chế tạo vì kèo vòm, xà gồ & lưới P40',
-    desc: 'Cấu tạo giàn Warren 2 cánh h=550mm, bản bích nối đỉnh 6×M16-8.8, nách kèo và khung lưới P40/B40.',
+    name: 'Bản mã chân cột PL320×220×10, móng tham khảo & lưới P40',
+    desc: 'Bản mã PL320×220×10 (tâm 250×150, 4×M20-8.8 + 4 gân 8mm), móng BTCT tham khảo (CĐT tự làm), máng Inox 304 và khung lưới P40/B40.',
     img: '/du-an/pickleball-km110/bv03.jpg',
     pdf: '/du-an/pickleball-km110/Ban_Ve_Thiet_Ke_BV01_BV04_Pickleball_10x20m.pdf#page=3',
   },
@@ -115,12 +115,12 @@ const CAD_DRAWINGS = [
 ];
 
 const COMPARE_ROWS = [
-  { label: '12 cột chính (H = 6.0m)', pa1: 'Hộp 100×200×3.5mm', pa2: 'Ống Ø168.3×4.5mm' },
-  { label: '06 vì kèo vòm (h = 550mm)', pa1: 'Hộp 50×100 / 40×40', pa2: 'Ống Ø76.1 / Ø42.2' },
-  { label: 'Tổng khối lượng thép (+5%)', pa1: '4,483.6 kg', pa2: '4,772.2 kg' },
-  { label: 'Kiểm toán gió Vùng I', pa1: 'U = 0.793 · Δ = 13.4mm', pa2: 'U = 0.866 · Δ = 17.3mm' },
-  { label: 'Thời gian hoàn thiện', pa1: '20 ngày làm việc', pa2: '23 ngày làm việc' },
-  { label: 'Đánh giá kinh tế', pa1: 'Tối ưu hơn ~5.6%', pa2: 'Đúng nguyên bản ống tròn' },
+  { label: '12 cột chính + 2 cột đầu hồi', pa1: '100×200×2.0 · 75×75×1.8', pa2: 'Ø168.3×4.5 · Ø76.1×2.9' },
+  { label: '06 vì kèo vòm (h = 550mm)', pa1: '50×100×1.8 / 40×80×1.4', pa2: 'Ø76.1×2.9 / Ø42.2×2.0' },
+  { label: 'Bản mã chân cột (12 bộ)', pa1: 'PL320×220×10 + 4 gân 8mm', pa2: 'PL320×320×14 + 4 gân' },
+  { label: 'Tổng khối lượng thép (+5%)', pa1: '3,853.7 kg (260.4 m²)', pa2: '4,772.2 kg (230.5 m²)' },
+  { label: 'Kiểm toán gió Vùng I', pa1: 'Kèo U=0.531 · Δ=20.2mm*', pa2: 'U=0.866 · Δ=17.3mm' },
+  { label: 'Phần móng BTCT', pa1: 'KHÔNG gồm (CĐT tự làm)', pa2: 'KHÔNG gồm (CĐT tự làm)' },
 ];
 
 export default function ProjectPickleballKm110() {
@@ -227,24 +227,24 @@ export default function ProjectPickleballKm110() {
 
   const specRows = [
     {
-      k: 'Hệ cột chính (12 cột, H = 6.0m)',
-      v: pa === 'PA1' ? 'Thép hộp mạ kẽm Hòa Phát 100×200×3.5mm' : 'Thép ống tròn mạ kẽm Hòa Phát DN150 Ø168.3×4.5mm',
-      sub: 'Bước cột đều 5 × 4.0m (6 khung), cộng 02 cột phụ đầu hồi 75×75×2.0mm.',
+      k: '12 cột chính & 02 cột đầu hồi',
+      v: pa === 'PA1' ? '12 cột hộp 100×200×2.0mm + 02 cột đầu hồi 75×75×1.8mm' : '12 cột ống DN150 Ø168.3×4.5mm + 02 đầu hồi Ø76.1×2.9mm',
+      sub: 'Thép mạ kẽm Hòa Phát, bước cột 5 × 4.0m (6 khung); cột 100×200×2.0 bắt neo tường hiện hữu (+3.5÷4m) & hàn 4 gân chân cột.',
     },
     {
       k: '06 vì kèo vòm giàn (h = 550mm)',
-      v: pa === 'PA1' ? 'Cánh hộp 50×100×2.0mm + thanh bụng 40×40×1.8mm' : 'Cánh ống Ø76.1×2.9mm + thanh bụng Ø42.2×2.0mm',
+      v: pa === 'PA1' ? 'Cánh hộp 50×100×1.8mm + thanh bụng 40×80×1.4mm' : 'Cánh ống Ø76.1×2.9mm + thanh bụng Ø42.2×2.0mm',
       sub: 'Uốn cong CNC chuẩn bán kính R = 7.25m / 6.70m, thông thủy đỉnh 7.45m, không thanh căng ngang cản bóng.',
     },
     {
       k: 'Xà gồ mái & giằng chống gió',
       v: '11 cây xà gồ hộp 50×100×1.8mm + giằng chữ X Ø12',
-      sub: 'Bước xà gồ ~1.05m (võng f = 9.0 ≤ 20mm), giằng biên đỉnh cột 50×100×2.0mm và 16 tăng đơ M14.',
+      sub: 'Bước xà gồ ~1.10m (võng f = 9.0 ≤ 20mm), giằng biên đỉnh cột 50×100×2.0mm và 16 tăng đơ M14.',
     },
     {
       k: 'Bản mã chân cột & bu-lông neo 8.8',
-      v: 'Bản mã PL320×320×14mm + 48×M20 & 08×M16 cấp bền 8.8 kèm dưỡng',
-      sub: 'Chưa gồm thi công BTCT móng (CĐT chuẩn bị móng 1.1×1.1×1.05m theo bản vẽ BV-02 do VITHA CONS cung cấp, SF = 2.05).',
+      v: pa === 'PA1' ? 'Bản mã PL320×220×10mm (+ 4 gân 8mm) + 48×M20 & 08×M16 (8.8)' : 'Bản mã PL320×320×14mm + 48×M20 & 08×M16 cấp bền 8.8',
+      sub: 'KHÔNG bao gồm thi công phần móng BTCT (CĐT tự thi công theo bản vẽ tham khảo BV-03; Nhà thầu cấp đủ 56 BL neo + bản dưỡng định vị).',
     },
     {
       k: 'Sơn chống ăn mòn 2 thành phần',
@@ -675,7 +675,7 @@ export default function ProjectPickleballKm110() {
                       </div>
                       <div>
                         <div className="pkb-doc-title">Bảng Chào Giá Trọn Gói VITHA CONS</div>
-                        <div className="pkb-doc-meta">BG 05/BGVT-2026 · 6 trang (kèm 3D 1:1 & BV-01/BV-04 A3) · 3.3 MB</div>
+                        <div className="pkb-doc-meta">BG 05/BGVT-2026 · 6 trang (kèm 3D 1:1 & BV-01/BV-04 A3) · 2.2 MB</div>
                       </div>
                     </div>
                     <div className="pkb-doc-actions">
@@ -786,7 +786,7 @@ export default function ProjectPickleballKm110() {
                 <div className="pkb-dl-row" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <div className="pkb-dl-k">Kiểm toán gió bão TCVN 2737:2023</div>
                   <div className="pkb-dl-v">
-                    {pa === 'PA1' ? 'Cột U = 0.793 · Võng 13.4mm ≤ 40mm' : 'Cột U = 0.866 · Võng 17.3mm ≤ 40mm'}
+                    {pa === 'PA1' ? 'Kèo U = 0.531 · Võng 20.2mm ≤ 40mm (Neo tường + 4 gân)' : 'Cột U = 0.866 · Võng 17.3mm ≤ 40mm'}
                   </div>
                 </div>
                 <div className="pkb-dl-row" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>

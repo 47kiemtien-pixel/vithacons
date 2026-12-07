@@ -19,7 +19,8 @@ const G = {
   CHORD_H: 0.1,
   CHORD_W: 0.05,
   CHORD_DIA: 0.0761,
-  WEB_S: 0.04,
+  WEB_H: 0.08,
+  WEB_W: 0.04,
   WEB_DIA: 0.0422,
   PURLIN_H: 0.1,
   PURLIN_W: 0.05,
@@ -394,28 +395,28 @@ export default function Pickleball3DViewer({
         const commonSteel = new THREE.Group();
         scene.add(pa1Group, pa2Group, commonSteel);
 
-        // 12 Pedestals + Baseplates + Gussets + 4xM20 Anchor Bolts
+        // 12 Pedestals (CĐT scope) + PL320x220x10 Baseplates + 4x8mm Gussets + 4xM20 Anchor Bolts (250x150)
         for (const z of FRAME_ZS) {
           for (const sx of [-1, 1]) {
             const x = sx * (G.SPAN_CL / 2);
             const ped = addEdgedMesh(commonSteel, new THREE.BoxGeometry(0.35, 0.14, 0.35), MAT.concrete, MAT.edgeLight);
             ped.position.set(x, 0.07, z);
-            const bp = addEdgedMesh(commonSteel, new THREE.BoxGeometry(0.32, 0.014, 0.32), MAT.steelDark, MAT.edgeMain);
-            bp.position.set(x, 0.147, z);
-            for (const bx of [-0.115, 0.115]) {
-              for (const bz of [-0.115, 0.115]) {
+            const bp = addEdgedMesh(commonSteel, new THREE.BoxGeometry(0.32, 0.01, 0.22), MAT.steelDark, MAT.edgeMain);
+            bp.position.set(x, 0.145, z);
+            for (const bx of [-0.125, 0.125]) {
+              for (const bz of [-0.075, 0.075]) {
                 const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.042, 6), MAT.steelGalv);
-                bolt.position.set(x + bx, 0.175, z + bz);
+                bolt.position.set(x + bx, 0.171, z + bz);
                 commonSteel.add(bolt);
               }
             }
             for (const gx of [-1, 1]) {
-              const gM = addEdgedMesh(commonSteel, new THREE.BoxGeometry(0.055, 0.11, 0.01), MAT.steelDark, null);
-              gM.position.set(x + gx * 0.125, 0.21, z);
+              const gM = addEdgedMesh(commonSteel, new THREE.BoxGeometry(0.055, 0.12, 0.008), MAT.steelDark, null);
+              gM.position.set(x + gx * 0.1275, 0.21, z);
             }
             for (const gz of [-1, 1]) {
-              const gM = addEdgedMesh(commonSteel, new THREE.BoxGeometry(0.01, 0.11, 0.085), MAT.steelDark, null);
-              gM.position.set(x, 0.21, z + gz * 0.092);
+              const gM = addEdgedMesh(commonSteel, new THREE.BoxGeometry(0.008, 0.12, 0.055), MAT.steelDark, null);
+              gM.position.set(x, 0.21, z + gz * 0.0775);
             }
           }
         }
@@ -464,7 +465,7 @@ export default function Pickleball3DViewer({
               const vt = new THREE.Vector3(pt.x, pt.y, z);
               const vb = new THREE.Vector3(pb.x, pb.y, z);
               if (k > 0 && k < N) {
-                if (!isPipe) addStrutBox(target, vb, vt, G.WEB_S, G.WEB_S, MAT.steelSec, MAT.edgeLight);
+                if (!isPipe) addStrutBox(target, vb, vt, G.WEB_H, G.WEB_W, MAT.steelSec, MAT.edgeLight);
                 else addStrutPipe(target, vb, vt, G.WEB_DIA, MAT.steelSec, 8);
               }
               if (k < N) {
@@ -474,7 +475,7 @@ export default function Pickleball3DViewer({
                 const pb2 = archPt(G.R_BOT + 0.05, ab2);
                 const sA = k % 2 === 0 ? vb : vt;
                 const sB = k % 2 === 0 ? new THREE.Vector3(pt2.x, pt2.y, z) : new THREE.Vector3(pb2.x, pb2.y, z);
-                if (!isPipe) addStrutBox(target, sA, sB, G.WEB_S, G.WEB_S, MAT.steelSec, MAT.edgeLight);
+                if (!isPipe) addStrutBox(target, sA, sB, G.WEB_H, G.WEB_W, MAT.steelSec, MAT.edgeLight);
                 else addStrutPipe(target, sA, sB, G.WEB_DIA, MAT.steelSec, 8);
               }
             }
@@ -1023,7 +1024,7 @@ export default function Pickleball3DViewer({
 
       {/* Top-left live engineering mode pill */}
       <div className="pkb-stage-pill-tl">
-        <span>{pa === 'PA1' ? 'PA1 · Hộp 100×200' : 'PA2 · Ống Ø168.3'}</span>
+        <span>{pa === 'PA1' ? 'PA1 · Hộp 100×200×2.0' : 'PA2 · Ống Ø168.3'}</span>
         <span className="pkb-pill-dot" aria-hidden="true" />
         <span>1:1 mm</span>
       </div>
