@@ -15,6 +15,7 @@ import TuyenDung from './pages/TuyenDung'
 import AdminLogin from './pages/AdminLogin'
 import AdminDashboard from './pages/AdminDashboard'
 import ProjectPickleballKm110 from './pages/ProjectPickleballKm110'
+import ProjectNhaKhoMienNam from './pages/ProjectNhaKhoMienNam'
 import ProtectedRoute from './components/ProtectedRoute'
 
 // Scroll To Top Component
@@ -62,8 +63,9 @@ const AppContent = () => {
                 <Route path="/thang-may" element={<ElevatorServices />} />
                 <Route path="/tuyen-dung" element={<TuyenDung />} />
 
-                {/* Client Project 3D Tracking Portal */}
+                {/* Client Project 3D Tracking Portals */}
                 <Route path="/du-an/pickleball-km110/*" element={<ProjectPickleballKm110 />} />
+                <Route path="/du-an/nha-kho-4x40-mien-nam/*" element={<ProjectNhaKhoMienNam />} />
 
                 {/* Admin Routes */}
                 <Route path="/admin/login" element={<AdminLogin />} />
