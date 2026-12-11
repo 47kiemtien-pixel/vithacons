@@ -125,97 +125,97 @@ const ALBUM_PDF_URL = '/du-an/nha-kho-4x40-mien-nam/Album_Anh_Phoi_Canh_3D_Da_Go
 const ALBUM_PHOTOS = [
   {
     code: '01/12',
-    tag: 'Toàn cảnh Flycam',
-    name: 'Phối cảnh tổng thể hoàn thiện khu đất 4,4 × 40,0 m',
-    desc: 'Góc bay Flycam 3/4 nhìn trọn 3 phân khu liên hoàn: Nhà kho 12×4,4m mái dốc 12% phía sau, vườn hoa & lối đi 18m ở giữa, sân ô tô 10m kèm cổng sắt 2 cánh phía trước.',
+    tag: 'Phối cảnh thực tế · Flycam',
+    name: 'Phối cảnh thực tế tổng thể khu đất 4,4 × 40,0 m (Mái Anthracite 12%)',
+    desc: 'Góc bay Flycam ban ngày nhìn trọn 3 phân khu: Nhà kho 12,0×4,4m 1 mái tôn xám Anthracite dốc thẳng 12% phía sau, vườn hoa & lối đi 18m ở giữa và sân đậu ô tô 10m kèm cổng 2 cánh.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/01.jpg',
     pdf: `${ALBUM_PDF_URL}#page=2`,
   },
   {
     code: '02/12',
-    tag: 'Cắt mở kết cấu',
-    name: 'Phối cảnh cắt mở mái & vách lộ khung thép □100×100',
-    desc: 'Cắt mở mái tôn và vách Panel trái giúp soi trực diện 08 cột □100×100×3,0mm, kèo/dầm 60×120×2,5mm, 14 xà gồ 50×100×1,8mm, giằng chéo Ø12 và lòng kho trống.',
+    tag: 'Phối cảnh thực tế · Cổng chính',
+    name: 'Góc nhìn thực tế từ ngoài đường qua cổng mở 2 cánh vào sân ô tô',
+    desc: 'Cổng sắt hộp sơn 2K xám than mờ 3,6×2,2m mở gọn vào trong giữa 2 trụ gạch trắng sữa đội đá xám, dẫn vào sân bê tông 10m đậu ô tô, vườn hoa nhiệt đới và mặt tiền kho.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/02.jpg',
     pdf: `${ALBUM_PDF_URL}#page=3`,
   },
   {
     code: '03/12',
-    tag: 'Góc mắt người',
-    name: 'Góc nhìn từ ngoài cổng mặt tiền 4,4 m tiến vào sân ô tô',
-    desc: 'Cổng sắt hộp mở 2 cánh 3,6×2,2m xoay mở gọn vào trong đất, 2 trụ cổng gạch 400×400 có đèn trụ, dẫn thẳng vào sân bê tông M150 dài 10m đậu vừa ô tô 5–7 chỗ.',
+    tag: 'Phối cảnh thực tế · Sân vườn',
+    name: 'Trục lối đi bê tông 1,2 m & vườn hoa 18 m hướng về mặt tiền nhà kho',
+    desc: 'Lối đi bê tông xoa nhám màu xi măng tự nhiên có khe ron giãn nở, bó vỉa đá ghi, đèn nấm sân vườn và hố ga HG2 bằng mặt nền dẫn thẳng vào cửa lùa nhà kho.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/03.jpg',
     pdf: `${ALBUM_PDF_URL}#page=4`,
   },
   {
     code: '04/12',
-    tag: 'Trục cảnh quan',
-    name: 'Trục lối đi bê tông 1,2m & vườn hoa 18m nhìn vào kho',
-    desc: 'Đứng tại cao độ mắt người +1,62m trên trục lối đi 1,2×18m có bó vỉa gạch 100mm giữ đất trồng hoa hai bên, đèn nấm sân vườn và hố ga HG2 bằng mặt nền.',
+    tag: 'Phối cảnh thực tế · Mặt tiền kho',
+    name: 'Chính diện mặt tiền kho Panel kem ấm, cửa lùa 2 cánh, hiên 1,2 m & WC',
+    desc: 'Vách Panel EPS kem ấm trên gờ đá ghi 35cm chống thấm, cửa lùa 1600×2200mm ray treo xám than, hiên 1,2m kèm máng Inox 304 + ống xả Ø90 về HG1 và khối WC mái bằng BTCT +2,50m.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/04.jpg',
     pdf: `${ALBUM_PDF_URL}#page=5`,
   },
   {
     code: '05/12',
-    tag: 'Chính diện mặt tiền',
-    name: 'Mặt tiền kho, cửa lùa 2 cánh, hiên đua 1,2m & WC',
-    desc: 'Tổ hợp mặt tiền kho Panel EPS 75mm trên gờ gạch 35cm: cửa lùa 2 cánh 1600×2200mm, hiên đua 1,2m có máng xối Inox 304 + ống xả Ø90 về HG1 và khối WC mái BTCT +2,50m.',
+    tag: 'Phối cảnh thực tế · Nội thất kho',
+    name: 'Không gian nội thất lòng kho 12,0 × 4,4 m trống thoáng nhìn ra vườn',
+    desc: 'Nền bê tông M200 xoa phẳng sạch (52,8 m² trống hoàn toàn không kệ), khung thép sơn 2K xám than, vách Panel kem sáng, lớp cách nhiệt bạc, 04 đèn LED Highbay 50W và tủ điện IP54.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/05.jpg',
     pdf: `${ALBUM_PDF_URL}#page=6`,
   },
   {
     code: '06/12',
-    tag: 'Nội thất lòng kho',
-    name: 'Nội thất lòng kho 12,0 × 4,4 m thông thoáng nhìn ra vườn',
-    desc: 'Nền bê tông M200 dày 10cm phẳng sạch (52,8 m² trống hoàn toàn không vướng kệ), 04 đèn LED Highbay 50W chiếu sáng đều, tủ điện IP54 và tầm nhìn ra mảng xanh vườn.',
+    tag: 'Phối cảnh thực tế · Từ cửa kho',
+    name: 'Góc nhìn thực tế từ cửa nhà kho dọc lối đi vườn hoa ra sân ô tô & cổng',
+    desc: 'Tầm nhìn thoáng mát khi mở cửa kho: hành lang bê tông 1,2m thẳng tắp, mảng xanh vườn hoa 2 bên, vị trí đỗ ô tô gọn gàng và cổng sắt 2 cánh mặt tiền.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/06.jpg',
     pdf: `${ALBUM_PDF_URL}#page=7`,
   },
   {
     code: '07/12',
-    tag: 'Kết cấu khung thép',
-    name: 'Cận cảnh hệ khung thép 4 trục, bản mã & giằng mái',
-    desc: 'Chế độ khung thuần (Frame-Only) kiểm tra chi tiết 08 cột □100×100×3,0mm, 32 bu-lông neo M16-8.8 bản mã PL220×220×10, kèo dốc 12%, 14 xà gồ và trụ chống hiên trên mái WC.',
+    tag: 'Phối cảnh thực tế · Sân ô tô & cổng',
+    name: 'Cận cảnh sân đậu ô tô 4,4 × 10,0 m & cổng sắt mở 2 cánh vào trong',
+    desc: 'Sân trước 44,0 m² bê tông M150 dày 10cm, hai bức tường rào trắng sữa liền mạch tới hai trụ cổng mặt đường nhựa, bán kính mở cổng vào trong gọn không lấn vỉa hè.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/07.jpg',
     pdf: `${ALBUM_PDF_URL}#page=8`,
   },
   {
     code: '08/12',
-    tag: 'Góc ngược mặt hậu',
-    name: 'Góc nhìn từ mặt hậu tường gạch cao +4,58 m nhìn ra cổng',
-    desc: 'Thể hiện ranh giới mặt hậu Z = 0,00 phẳng chuẩn không đua lấn ranh đất, tường gạch đỏ sau có đà giằng BTCT và mái tôn 1 mái dốc mượt 12% xuôi trọn 13,2m.',
+    tag: 'Phối cảnh thực tế · Mặt hậu 12%',
+    name: 'Góc nhìn từ mặt hậu tường gạch +4,58 m xuôi dốc mái Anthracite 12%',
+    desc: 'Tường hậu xây gạch phẳng ranh giới đất +4,58m, mái tôn Anthracite 1 chiều dốc mượt 12% xuôi trọn 13,2m, khối WC mái bằng gọn gàng và toàn bộ trục vườn ra cổng.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/08.jpg',
     pdf: `${ALBUM_PDF_URL}#page=9`,
   },
   {
     code: '09/12',
-    tag: 'Sân ô tô & cổng',
-    name: 'Cận cảnh sân đậu ô tô 4,4 × 10,0 m & cổng sắt mở 2 cánh',
-    desc: 'Sân trước 44,0 m² đổ bê tông M150 dày 10cm, hố ga HG3 cuối tuyến gom nước mưa ra mặt đường, khoảng đỗ xe rộng rãi và góc mở 2 cánh cổng vào trong gọn gàng.',
+    tag: 'Kỹ thuật 3D · Cắt mở kết cấu',
+    name: 'Mặt cắt 3D mở mái & vách lộ khung thép □100×100 (Bảng màu mới)',
+    desc: 'Cắt mở nửa mái tôn Anthracite và vách Panel trái giúp kiểm tra trực diện 08 cột □100×100×3,0mm, kèo & dầm 60×120×2,5mm, 14 xà gồ 50×100×1,8mm và giằng X mái.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/09.jpg',
     pdf: `${ALBUM_PDF_URL}#page=10`,
   },
   {
     code: '10/12',
-    tag: 'Mặt bằng tổng thể',
-    name: 'Mặt bằng tổng thể từ trên cao (12m + 18m + 10m)',
-    desc: 'Góc bay vuông góc đối chiếu trực tiếp tỷ lệ 1:1 với bản vẽ BV-01: nhà kho 12m + hiên 1,2m, khu vườn 3 dải (2,2m + 1,2m + 1,0m) và sân ô tô 10m.',
+    tag: 'Kỹ thuật 3D · Khung thép thuần',
+    name: 'Cận cảnh hệ khung thép tiền chế 4 trục, bản mã & giằng chéo Ø12',
+    desc: 'Chế độ khung thuần (Frame-Only) soi chi tiết 08 cột hộp bắt 32 bu-lông neo M16-8.8 bản mã PL220×220×10, kèo dốc 12%, 14 xà gồ ngang 4,4m và trụ chống hiên trên mái BTCT WC.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/10.jpg',
     pdf: `${ALBUM_PDF_URL}#page=11`,
   },
   {
     code: '11/12',
-    tag: 'Tầm nhìn từ cửa kho',
-    name: 'Góc mắt người từ cửa kho nhìn dọc vườn hoa ra cổng',
-    desc: 'Góc nhìn thực tế khi mở cửa kho: hành lang bê tông 1,2m thẳng tắp, hai dải vườn hoa xanh mát, hàng đèn sân vườn, vị trí đỗ ô tô và cổng mặt tiền.',
+    tag: 'Kỹ thuật 3D · Mặt bằng kích thước',
+    name: 'Mặt bằng 3D tổng thể từ trên cao kèm kích thước chuẩn 4,4 × 40,0 m',
+    desc: 'Đối chiếu trực tiếp tỷ lệ 1:1 với bản vẽ BV-01: Kho 12,00m (+ hiên 1,2m), Vườn + Lối đi 18,00m (chia 3 dải 2,2m + 1,2m + 1,0m) và Sân ô tô 10,00m.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/11.jpg',
     pdf: `${ALBUM_PDF_URL}#page=12`,
   },
   {
     code: '12/12',
-    tag: 'Chi tiết kiến trúc',
-    name: 'Cận cảnh hiên đua 1,2m, mái WC BTCT & thoát nước',
-    desc: 'Soi kỹ nút giao hiên đua 1,2m: thanh chống xiên trái 45°, trụ chống phải bắt trên bản mã mái BTCT WC +2,50m (không bồn nước), ống xả Ø90 về HG1 và ray trượt cửa lùa.',
+    tag: 'Kỹ thuật 3D · Chi tiết hiên & WC',
+    name: 'Cận cảnh cắt mở nút giao hiên đua 1,2 m, mái WC BTCT & thoát nước',
+    desc: 'Soi kỹ liên kết công-xôn hiên đua 1,2m, thanh chống xiên trái 45°, trụ chống phải bắt trên bản mã mái BTCT WC +2,50m (không bồn nước), ống xả Ø90 về HG1 và ray trượt cửa lùa.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/12.jpg',
     pdf: `${ALBUM_PDF_URL}#page=13`,
   },
@@ -267,13 +267,13 @@ const OPTION_DELTAS = [
 ];
 
 export default function ProjectNhaKhoMienNam() {
-  const [roofMode, setRoofMode] = useState('cut');
+  const [roofMode, setRoofMode] = useState('full');
   const [wallMode, setWallMode] = useState('cut');
   const [camPreset, setCamPreset] = useState('hero');
   const [camTrigger, setCamTrigger] = useState(0);
   const [showDims, setShowDims] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [activeTab, setActiveTab] = useState('specs');
+  const [activeTab, setActiveTab] = useState('album');
   const [lightboxState, setLightboxState] = useState(null); // { source: 'cad' | 'album', idx: number }
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedBank, setCopiedBank] = useState(false);
@@ -419,7 +419,7 @@ export default function ProjectNhaKhoMienNam() {
           <div className="pkb-eyebrow">BG 06/BGVT-2026 · Khu vực Miền Nam · Khu đất 4,4 × 40 m (176 m²)</div>
           <h1 className="pkb-title">Nhà kho 12 × 4,4 m &amp; Sân vườn, WC, Sân ô tô</h1>
           <p className="pkb-subtitle">
-            Mô hình 3D BIM tỷ lệ thật 1:1 (cuộn chuột phóng to trực tiếp theo vị trí trỏ chuột), thiết kế độ dốc mái 12% (+4,58m), không bố trí bồn nước, kèm bản vẽ A3 &amp; báo giá trọn gói VITHA CONS.
+            Mô hình 3D tỷ lệ thật 1:1 &amp; Bộ 08 ảnh Phối cảnh Thực tế ban ngày (Bảng màu Hiện Đại Ấm Miền Nam — Mái Anthracite 12% +4,58m · Panel kem ấm), kèm bản vẽ A3 &amp; báo giá trọn gói VITHA CONS.
           </p>
         </section>
 
@@ -603,8 +603,8 @@ export default function ProjectNhaKhoMienNam() {
             <div className="pkb-tabs-bar">
               <div className="pkb-tabs-list is-five" role="tablist" aria-label="Danh mục theo dõi dự án">
                 {[
+                  { id: 'album', label: 'Phối cảnh' },
                   { id: 'specs', label: 'Thông số' },
-                  { id: 'album', label: 'Album 3D' },
                   { id: 'progress', label: 'Tiến độ' },
                   { id: 'drawings', label: 'Bản vẽ' },
                   { id: 'docs', label: 'Hồ sơ' },
@@ -670,9 +670,9 @@ export default function ProjectNhaKhoMienNam() {
                 <section className="pkb-card">
                   <div className="pkb-album-head-bar">
                     <div>
-                      <h2 className="pkb-card-title">Album 12 góc phối cảnh 3D đa dạng (Tỷ lệ 1:1)</h2>
+                      <h2 className="pkb-card-title">Album Phối cảnh Thực tế (8 góc) &amp; Kỹ thuật 3D (4 góc)</h2>
                       <p className="pkb-album-head-sub">
-                        Chụp trực tiếp từ mô hình 3D chốt phương án dốc 12% · Chạm từng ảnh để xem toàn màn hình hoặc tải cuốn PDF A3 gửi Zalo.
+                        Bảng màu Hiện Đại Ấm Miền Nam (Mái Anthracite · Panel kem ấm · Gờ đá 35cm) · Chạm ảnh để xem phóng to hoặc mở cuốn PDF A3 gửi Zalo.
                       </p>
                     </div>
                     <a
@@ -701,7 +701,7 @@ export default function ProjectNhaKhoMienNam() {
                       </button>
                       <div className="pkb-drawing-meta">
                         <div className="pkb-drawing-code">
-                          {p.tag} · HD 2400×1350
+                          {p.tag}
                         </div>
                         <h3 className="pkb-drawing-name">{p.name}</h3>
                         <p className="pkb-drawing-desc">{p.desc}</p>
@@ -922,8 +922,8 @@ export default function ProjectNhaKhoMienNam() {
                         </svg>
                       </div>
                       <div>
-                        <div className="pkb-doc-title">Album 12 Ảnh Phối Cảnh 3D Đa Góc (Khổ A3 Ngang)</div>
-                        <div className="pkb-doc-meta">13 trang PDF sắc nét (Bìa mục lục 12 ảnh + 12 trang phối cảnh HD 2400×1350 có thuyết minh góc chụp)</div>
+                        <div className="pkb-doc-title">Album 12 Ảnh Phối Cảnh Thực Tế &amp; 3D Đa Góc (Khổ A3 Ngang)</div>
+                        <div className="pkb-doc-meta">13 trang PDF sắc nét (08 ảnh Phối cảnh Thực tế ban ngày + 04 góc Cắt mở Kỹ thuật 3D tỷ lệ 1:1)</div>
                       </div>
                     </div>
                     <div className="pkb-doc-actions">
@@ -1052,7 +1052,7 @@ export default function ProjectNhaKhoMienNam() {
                 className="pkb-btn pkb-btn-outline"
                 style={{ width: '100%' }}
               >
-                Mở Album 12 Ảnh 3D (PDF A3)
+                Mở Album 12 Ảnh Phối Cảnh (PDF A3)
               </a>
             </div>
           </aside>

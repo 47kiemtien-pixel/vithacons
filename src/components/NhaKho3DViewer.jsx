@@ -129,9 +129,9 @@ export default function NhaKho3DViewer({
           side: THREE.BackSide,
           depthWrite: false,
           uniforms: {
-            topColor: { value: new THREE.Color(0x93bce3) },
-            horizonColor: { value: new THREE.Color(0xebf2f8) },
-            bottomColor: { value: new THREE.Color(0xe3e9ef) },
+            topColor: { value: new THREE.Color(0x6da6dc) },
+            horizonColor: { value: new THREE.Color(0xeef3f7) },
+            bottomColor: { value: new THREE.Color(0xdedbd4) },
           },
           vertexShader: `
             varying vec3 vWorldPos;
@@ -161,12 +161,12 @@ export default function NhaKho3DViewer({
 
         const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 380);
 
-        // Lighting
-        const hemi = new THREE.HemisphereLight(0xf3f8ff, 0xbcc8d4, 0.58);
+        // Warm Southern Vietnam 9:30 AM Daylight Lighting (Palette 1 — Warm Tropical Industrial)
+        const hemi = new THREE.HemisphereLight(0xf6f9ff, 0xc7bfb2, 0.62);
         hemi.position.set(0, 36, 20);
         scene.add(hemi);
 
-        const sun = new THREE.DirectionalLight(0xfff7e8, 1.28);
+        const sun = new THREE.DirectionalLight(0xfff1d6, 1.38);
         sun.position.set(-24, 34, 44);
         sun.target.position.set(0, 0, 20);
         scene.add(sun.target);
@@ -184,7 +184,7 @@ export default function NhaKho3DViewer({
         sun.shadow.normalBias = 0.018;
         scene.add(sun);
 
-        const fill = new THREE.DirectionalLight(0xcfe3ff, 0.38);
+        const fill = new THREE.DirectionalLight(0xdce8f8, 0.34);
         fill.position.set(24, 18, -10);
         scene.add(fill);
 
@@ -249,23 +249,50 @@ export default function NhaKho3DViewer({
           c.width = W;
           c.height = H;
           const ctx = c.getContext('2d');
-          ctx.fillStyle = '#edf1f5';
+          ctx.fillStyle = '#f4f1ea';
           ctx.fillRect(0, 0, W, H);
           const nRibs = 12;
           const rw = W / nRibs;
           for (let i = 0; i < nRibs; i++) {
             const x = i * rw;
-            ctx.fillStyle = 'rgba(130,145,162,0.16)';
+            ctx.fillStyle = 'rgba(130,122,108,0.16)';
             ctx.fillRect(x, 0, 2, H);
-            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.fillStyle = 'rgba(255,253,248,0.55)';
             ctx.fillRect(x + 2, 0, 2, H);
           }
-          ctx.fillStyle = 'rgba(78,92,108,0.36)';
+          ctx.fillStyle = 'rgba(92,86,78,0.34)';
           ctx.fillRect(0, 0, 2, H);
           const tex = new THREE.CanvasTexture(c);
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
           tex.repeat.set(6, 1);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        };
+
+        const createAnthraciteRoofTexture = () => {
+          const W = 256;
+          const H = 256;
+          const c = document.createElement('canvas');
+          c.width = W;
+          c.height = H;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#3a4047';
+          ctx.fillRect(0, 0, W, H);
+          const nRibs = 16;
+          const rw = W / nRibs;
+          for (let i = 0; i < nRibs; i++) {
+            const x = i * rw;
+            ctx.fillStyle = 'rgba(18,22,26,0.38)';
+            ctx.fillRect(x, 0, 3, H);
+            ctx.fillStyle = 'rgba(128,138,150,0.22)';
+            ctx.fillRect(x + 3, 0, 2, H);
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(4, 1);
+          tex.anisotropy = 8;
           tex.encoding = THREE.sRGBEncoding;
           return tex;
         };
@@ -277,9 +304,13 @@ export default function NhaKho3DViewer({
           c.width = W;
           c.height = H;
           const ctx = c.getContext('2d');
-          ctx.fillStyle = '#cdd3da';
+          ctx.fillStyle = '#cbc8c1';
           ctx.fillRect(0, 0, W, H);
-          ctx.strokeStyle = 'rgba(95,105,118,0.22)';
+          for (let i = 0; i < 4200; i++) {
+            ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,252,245,0.04)' : 'rgba(62,58,52,0.04)';
+            ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+          }
+          ctx.strokeStyle = 'rgba(92,88,82,0.24)';
           ctx.lineWidth = 2;
           for (let y = 0; y <= H; y += 128) {
             ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
@@ -291,8 +322,8 @@ export default function NhaKho3DViewer({
           const stallL = 5.4 * pxY;
           const sx = (W - stallW) / 2 - 0.15 * pxX;
           const sy = 2.4 * pxY;
-          ctx.strokeStyle = 'rgba(255,255,255,0.78)';
-          ctx.lineWidth = 6;
+          ctx.strokeStyle = 'rgba(255,253,248,0.68)';
+          ctx.lineWidth = 5;
           ctx.strokeRect(sx, sy, stallW, stallL);
           const tex = new THREE.CanvasTexture(c);
           tex.anisotropy = 8;
@@ -300,60 +331,60 @@ export default function NhaKho3DViewer({
           return tex;
         };
 
-        // Materials
+        // Materials — Palette 1: Warm Tropical Industrial (#3A4047 / #F4F1EA / #6E7378 / #2C3137 / #EFECE6 / #C9C7C1)
         const MAT = {
-          ground:       new THREE.MeshStandardMaterial({ color: 0xe6ebf1, roughness: 0.96, metalness: 0.0 }),
-          road:         new THREE.MeshStandardMaterial({ color: 0xbec6cf, roughness: 0.92, metalness: 0.0 }),
-          concreteKho:  new THREE.MeshStandardMaterial({ map: createConcreteTexture(2, 6, '#d6dce3', 128), roughness: 0.78, metalness: 0.02 }),
-          concreteWalk: new THREE.MeshStandardMaterial({ map: createConcreteTexture(1, 14, '#e3e7ec', 64), roughness: 0.85, metalness: 0.01 }),
-          concreteCurb: new THREE.MeshStandardMaterial({ color: 0xc2c9d1, roughness: 0.88, metalness: 0.02 }),
-          brickCurb:    new THREE.MeshStandardMaterial({ color: 0xa2a9b2, roughness: 0.84, metalness: 0.02 }),
-          brickWall:    new THREE.MeshStandardMaterial({ color: 0xdce2e8, roughness: 0.88, metalness: 0.01 }),
-          rcBeam:       new THREE.MeshStandardMaterial({ color: 0xb0b8c1, roughness: 0.85, metalness: 0.02 }),
-          fenceSolid:   new THREE.MeshStandardMaterial({ color: 0xe4e8ed, roughness: 0.90, metalness: 0.01 }),
-          fenceCap:     new THREE.MeshStandardMaterial({ color: 0xc6cdd6, roughness: 0.84, metalness: 0.02 }),
-          fenceGhost:   new THREE.MeshStandardMaterial({ color: 0x9fb2c7, transparent: true, opacity: 0.14, roughness: 0.8, depthWrite: false }),
+          ground:       new THREE.MeshStandardMaterial({ color: 0xddd8ce, roughness: 0.96, metalness: 0.0 }),
+          road:         new THREE.MeshStandardMaterial({ color: 0x5c6066, roughness: 0.92, metalness: 0.02 }),
+          concreteKho:  new THREE.MeshStandardMaterial({ map: createConcreteTexture(2, 6, '#c8c6c0', 128), roughness: 0.68, metalness: 0.04 }),
+          concreteWalk: new THREE.MeshStandardMaterial({ map: createConcreteTexture(1, 14, '#cfcCC6', 64), roughness: 0.84, metalness: 0.01 }),
+          concreteCurb: new THREE.MeshStandardMaterial({ color: 0x82878c, roughness: 0.86, metalness: 0.02 }),
+          brickCurb:    new THREE.MeshStandardMaterial({ color: 0x6e7378, roughness: 0.84, metalness: 0.02 }),
+          brickWall:    new THREE.MeshStandardMaterial({ color: 0xefece6, roughness: 0.88, metalness: 0.01 }),
+          rcBeam:       new THREE.MeshStandardMaterial({ color: 0xbcb9b2, roughness: 0.85, metalness: 0.02 }),
+          fenceSolid:   new THREE.MeshStandardMaterial({ color: 0xefece6, roughness: 0.90, metalness: 0.01 }),
+          fenceCap:     new THREE.MeshStandardMaterial({ color: 0xc2beb6, roughness: 0.84, metalness: 0.02 }),
+          fenceGhost:   new THREE.MeshStandardMaterial({ color: 0xb8b2a6, transparent: true, opacity: 0.14, roughness: 0.8, depthWrite: false }),
           grass:        new THREE.MeshStandardMaterial({ map: createGrassTexture(), roughness: 0.95, metalness: 0.0 }),
-          foliage1:     new THREE.MeshStandardMaterial({ color: 0x3f7a38, roughness: 0.88 }),
-          foliage2:     new THREE.MeshStandardMaterial({ color: 0x569648, roughness: 0.85 }),
-          foliage3:     new THREE.MeshStandardMaterial({ color: 0x73ab58, roughness: 0.86 }),
-          flower1:      new THREE.MeshStandardMaterial({ color: 0xe15b64, roughness: 0.72 }),
-          flower2:      new THREE.MeshStandardMaterial({ color: 0xf4b942, roughness: 0.72 }),
-          flower3:      new THREE.MeshStandardMaterial({ color: 0xf8f9fb, roughness: 0.75 }),
-          woodTrunk:    new THREE.MeshStandardMaterial({ color: 0x7c5c43, roughness: 0.92 }),
-          steelMain:    new THREE.MeshStandardMaterial({ color: 0x2c4b68, roughness: 0.34, metalness: 0.62 }),
-          steelSec:     new THREE.MeshStandardMaterial({ color: 0x456b8e, roughness: 0.36, metalness: 0.58 }),
-          steelDark:    new THREE.MeshStandardMaterial({ color: 0x1e2c3a, roughness: 0.36, metalness: 0.65 }),
-          steelGate:    new THREE.MeshStandardMaterial({ color: 0x222c38, roughness: 0.34, metalness: 0.62 }),
-          steelGalv:    new THREE.MeshStandardMaterial({ color: 0x9aa6b2, roughness: 0.30, metalness: 0.76 }),
-          panelWall:    new THREE.MeshStandardMaterial({ map: createRibbedPanelTexture(), roughness: 0.42, metalness: 0.16 }),
-          panelTrim:    new THREE.MeshStandardMaterial({ color: 0xb7c2ce, roughness: 0.28, metalness: 0.65 }),
-          panelDoor:    new THREE.MeshStandardMaterial({ color: 0xe6ecf2, roughness: 0.38, metalness: 0.22 }),
-          roofTop:      new THREE.MeshStandardMaterial({ color: 0xeff3f7, roughness: 0.36, metalness: 0.28, side: THREE.DoubleSide }),
-          roofFoil:     new THREE.MeshStandardMaterial({ color: 0xd0d8e0, roughness: 0.45, metalness: 0.45, side: THREE.DoubleSide }),
-          flashing:     new THREE.MeshStandardMaterial({ color: 0x3b4d61, roughness: 0.38, metalness: 0.55 }),
-          inox:         new THREE.MeshStandardMaterial({ color: 0xdbe3eb, roughness: 0.16, metalness: 0.92 }),
-          pvc:          new THREE.MeshStandardMaterial({ color: 0x7e8d9c, roughness: 0.48, metalness: 0.08 }),
-          wcWall:       new THREE.MeshStandardMaterial({ color: 0xedf0f4, roughness: 0.86, metalness: 0.02 }),
-          wcPlinth:     new THREE.MeshStandardMaterial({ color: 0xaeb7c2, roughness: 0.84 }),
-          wcDoorFrame:  new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.38, metalness: 0.52 }),
-          wcGlass:      new THREE.MeshStandardMaterial({ color: 0xcbe2f6, roughness: 0.15, metalness: 0.12, transparent: true, opacity: 0.78 }),
-          pillarBody:   new THREE.MeshStandardMaterial({ color: 0xe7ebef, roughness: 0.86 }),
-          pillarCap:    new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.55, metalness: 0.25 }),
-          carBody:      new THREE.MeshStandardMaterial({ color: 0xf4f6f9, roughness: 0.26, metalness: 0.25 }),
-          carGlass:     new THREE.MeshStandardMaterial({ color: 0x263547, roughness: 0.12, metalness: 0.40 }),
-          carTire:      new THREE.MeshStandardMaterial({ color: 0x1e242b, roughness: 0.88 }),
-          carRim:       new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.78 }),
-          carRed:       new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.30, metalness: 0.15 }),
-          rackSteel:    new THREE.MeshStandardMaterial({ color: 0x2e5b88, roughness: 0.45, metalness: 0.50 }),
+          foliage1:     new THREE.MeshStandardMaterial({ color: 0x2f632e, roughness: 0.88 }),
+          foliage2:     new THREE.MeshStandardMaterial({ color: 0x437c3b, roughness: 0.85 }),
+          foliage3:     new THREE.MeshStandardMaterial({ color: 0x5d9448, roughness: 0.86 }),
+          flower1:      new THREE.MeshStandardMaterial({ color: 0xd94e64, roughness: 0.72 }),
+          flower2:      new THREE.MeshStandardMaterial({ color: 0xf0b43c, roughness: 0.72 }),
+          flower3:      new THREE.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.75 }),
+          woodTrunk:    new THREE.MeshStandardMaterial({ color: 0x6d503a, roughness: 0.92 }),
+          steelMain:    new THREE.MeshStandardMaterial({ color: 0x2c3137, roughness: 0.36, metalness: 0.56 }),
+          steelSec:     new THREE.MeshStandardMaterial({ color: 0x3b424a, roughness: 0.38, metalness: 0.52 }),
+          steelDark:    new THREE.MeshStandardMaterial({ color: 0x22262b, roughness: 0.36, metalness: 0.62 }),
+          steelGate:    new THREE.MeshStandardMaterial({ color: 0x2c3137, roughness: 0.36, metalness: 0.58 }),
+          steelGalv:    new THREE.MeshStandardMaterial({ color: 0x9aa2aa, roughness: 0.28, metalness: 0.76 }),
+          panelWall:    new THREE.MeshStandardMaterial({ map: createRibbedPanelTexture(), roughness: 0.42, metalness: 0.14 }),
+          panelTrim:    new THREE.MeshStandardMaterial({ color: 0x4b525a, roughness: 0.34, metalness: 0.52 }),
+          panelDoor:    new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.38, metalness: 0.18 }),
+          roofTop:      new THREE.MeshStandardMaterial({ map: createAnthraciteRoofTexture(), color: 0xffffff, roughness: 0.42, metalness: 0.34, side: THREE.DoubleSide }),
+          roofFoil:     new THREE.MeshStandardMaterial({ color: 0xc9d0d6, roughness: 0.36, metalness: 0.54, side: THREE.DoubleSide }),
+          flashing:     new THREE.MeshStandardMaterial({ color: 0x343a40, roughness: 0.38, metalness: 0.50 }),
+          inox:         new THREE.MeshStandardMaterial({ color: 0xd6dde3, roughness: 0.18, metalness: 0.90 }),
+          pvc:          new THREE.MeshStandardMaterial({ color: 0x6c737a, roughness: 0.46, metalness: 0.08 }),
+          wcWall:       new THREE.MeshStandardMaterial({ color: 0xefece6, roughness: 0.86, metalness: 0.02 }),
+          wcPlinth:     new THREE.MeshStandardMaterial({ color: 0x6e7378, roughness: 0.84 }),
+          wcDoorFrame:  new THREE.MeshStandardMaterial({ color: 0x2c3137, roughness: 0.38, metalness: 0.52 }),
+          wcGlass:      new THREE.MeshStandardMaterial({ color: 0xcce0ee, roughness: 0.15, metalness: 0.12, transparent: true, opacity: 0.78 }),
+          pillarBody:   new THREE.MeshStandardMaterial({ color: 0xefece6, roughness: 0.86 }),
+          pillarCap:    new THREE.MeshStandardMaterial({ color: 0x454b52, roughness: 0.55, metalness: 0.20 }),
+          carBody:      new THREE.MeshStandardMaterial({ color: 0xf4f5f7, roughness: 0.24, metalness: 0.28 }),
+          carGlass:     new THREE.MeshStandardMaterial({ color: 0x242e38, roughness: 0.12, metalness: 0.42 }),
+          carTire:      new THREE.MeshStandardMaterial({ color: 0x1e2226, roughness: 0.88 }),
+          carRim:       new THREE.MeshStandardMaterial({ color: 0xcbd2d9, roughness: 0.26, metalness: 0.78 }),
+          carRed:       new THREE.MeshStandardMaterial({ color: 0xcf2626, roughness: 0.30, metalness: 0.15 }),
+          rackSteel:    new THREE.MeshStandardMaterial({ color: 0x2c3137, roughness: 0.45, metalness: 0.50 }),
           rackOrange:   new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.48, metalness: 0.35 }),
           boxCard:      new THREE.MeshStandardMaterial({ color: 0xd6bfa2, roughness: 0.90 }),
-          ledBody:      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.40, metalness: 0.55 }),
-          ledGlow:      new THREE.MeshStandardMaterial({ color: 0xfffbeb, emissive: 0xfff7d6, emissiveIntensity: 0.45, roughness: 0.2 }),
-          dbPanel:      new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.38, metalness: 0.45 }),
-          edgeMain:     new THREE.LineBasicMaterial({ color: 0x182534, transparent: true, opacity: 0.58 }),
-          edgeLight:    new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.26 }),
-          edgeGhost:    new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.20 }),
+          ledBody:      new THREE.MeshStandardMaterial({ color: 0x2c3137, roughness: 0.40, metalness: 0.55 }),
+          ledGlow:      new THREE.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xffecc2, emissiveIntensity: 0.55, roughness: 0.2 }),
+          dbPanel:      new THREE.MeshStandardMaterial({ color: 0xd4d8dc, roughness: 0.38, metalness: 0.42 }),
+          edgeMain:     new THREE.LineBasicMaterial({ color: 0x1a1e22, transparent: true, opacity: 0.42 }),
+          edgeLight:    new THREE.LineBasicMaterial({ color: 0x6b6760, transparent: true, opacity: 0.22 }),
+          edgeGhost:    new THREE.LineBasicMaterial({ color: 0x6b6760, transparent: true, opacity: 0.18 }),
         };
 
         const addEdgedMesh = (parent, geo, mat, edgeMat, cast = true, receive = true) => {
@@ -1410,7 +1441,7 @@ export default function NhaKho3DViewer({
             <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
             <path d="M16 16h5v5" />
           </svg>
-          <span>SketchUp 3D · Chuột giữa xoay · Cuộn zoom theo trỏ</span>
+          <span>Xoay 3D · Cuộn zoom theo trỏ</span>
         </div>
       )}
     </div>
