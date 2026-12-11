@@ -420,15 +420,22 @@ export default function NhaKho3DViewer({
         khoSlab.position.set(0, -0.05, 6.0);
         const canopyApron = addEdgedMesh(siteGroup, new THREE.BoxGeometry(1.65, 0.08, 1.20), MAT.concreteWalk, MAT.edgeLight, false, true);
         canopyApron.position.set(0.375, -0.055, 12.60);
+        const doorSlidePad = addEdgedMesh(siteGroup, new THREE.BoxGeometry(0.95, 0.08, 0.28), MAT.concreteWalk, MAT.edgeLight, false, true);
+        doorSlidePad.position.set(-0.925, -0.055, 12.14);
         const walkSlab = addEdgedMesh(siteGroup, new THREE.BoxGeometry(1.20, 0.08, 18.00), MAT.concreteWalk, MAT.edgeLight, false, true);
         walkSlab.position.set(0.60, -0.060, 21.0);
+
+        for (const [hx, hz] of [[-1.92, 12.24], [0.24, 21.00], [0.24, 30.28]]) {
+          addEdgedMesh(siteGroup, new THREE.BoxGeometry(0.42, 0.03, 0.42), MAT.rcBeam, MAT.edgeMain, false, true).position.set(hx, -0.012, hz);
+          addEdgedMesh(siteGroup, new THREE.BoxGeometry(0.32, 0.034, 0.32), MAT.steelDark, MAT.edgeLight, false, true).position.set(hx, -0.011, hz);
+        }
 
         const lawnLeftMain = new THREE.Mesh(new THREE.BoxGeometry(2.16, 0.06, 16.74), MAT.grass);
         lawnLeftMain.position.set(-1.12, -0.065, 21.60);
         lawnLeftMain.receiveShadow = true;
         siteGroup.add(lawnLeftMain);
-        const lawnLeftSub = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.06, 1.20), MAT.grass);
-        lawnLeftSub.position.set(-1.34, -0.065, 12.60);
+        const lawnLeftSub = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.06, 0.92), MAT.grass);
+        lawnLeftSub.position.set(-1.34, -0.065, 12.74);
         lawnLeftSub.receiveShadow = true;
         siteGroup.add(lawnLeftSub);
 
@@ -438,7 +445,8 @@ export default function NhaKho3DViewer({
         };
         addCurb(0.10, 16.82, -0.05, 21.59);
         addCurb(0.45, 0.10, -0.225, 13.20);
-        addCurb(0.10, 1.20, -0.45, 12.60);
+        addCurb(0.10, 0.96, -0.45, 12.72);
+        addCurb(0.95, 0.10, -0.925, 12.28);
         addCurb(2.20, 0.10, -1.10, 29.95);
 
         const lawnRight = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.06, 15.90), MAT.grass);
@@ -491,7 +499,7 @@ export default function NhaKho3DViewer({
           siteGroup.add(g);
         };
 
-        addShrub(-1.55, 12.62, 0.28, 0.42, MAT.foliage2, MAT.flower3);
+        addShrub(-1.38, 12.82, 0.24, 0.36, MAT.foliage2, MAT.flower3);
         addShrub(-1.50, 15.0, 0.38, 0.52, MAT.foliage1, MAT.flower1);
         addShrub(-0.78, 16.4, 0.26, 0.36, MAT.foliage2, MAT.flower2);
         addTree(-1.55, 18.2, 1.85);
@@ -616,7 +624,7 @@ export default function NhaKho3DViewer({
           const leafH = 2.12;
           const pivot = new THREE.Group();
           pivot.position.set(sideSign * 1.8, 0.06, G.Z_GATE);
-          pivot.rotation.y = sideSign * 0.42;
+          pivot.rotation.y = -sideSign * 0.46;
           const dir = -sideSign;
           addEdgedMesh(pivot, new THREE.BoxGeometry(0.08, leafH, 0.04), MAT.steelGate, MAT.edgeMain).position.set(dir * 0.04, leafH / 2, 0);
           addEdgedMesh(pivot, new THREE.BoxGeometry(0.08, leafH, 0.04), MAT.steelGate, MAT.edgeMain).position.set(dir * (leafW - 0.04), leafH / 2, 0);
@@ -644,15 +652,14 @@ export default function NhaKho3DViewer({
 
         const buildFenceWall = (target, sx, mat, edgeMat, isGhost) => {
           const x = sx * (G.HALF_W + 0.075);
-          const wallMain = addEdgedMesh(target, new THREE.BoxGeometry(0.15, G.FENCE_H, 28.00), mat, edgeMat, !isGhost, true);
-          wallMain.position.set(x, G.FENCE_H / 2 - 0.02, 26.00);
+          const wallMain = addEdgedMesh(target, new THREE.BoxGeometry(0.15, G.FENCE_H, 40.00), mat, edgeMat, !isGhost, true);
+          wallMain.position.set(x, G.FENCE_H / 2 - 0.02, 20.00);
           if (isGhost) wallMain.userData.nonPickable = true;
           if (!isGhost) {
-            addEdgedMesh(target, new THREE.BoxGeometry(0.19, 0.05, 28.04), MAT.fenceCap, MAT.edgeLight, true, true).position.set(x, G.FENCE_H + 0.005, 26.00);
+            addEdgedMesh(target, new THREE.BoxGeometry(0.19, 0.05, 40.04), MAT.fenceCap, MAT.edgeLight, true, true).position.set(x, G.FENCE_H + 0.005, 20.00);
             for (let pz = 14.0; pz <= 38.0; pz += 4.0) {
               addEdgedMesh(target, new THREE.BoxGeometry(0.22, G.FENCE_H, 0.22), mat, MAT.edgeLight, true, true).position.set(x, G.FENCE_H / 2 - 0.02, pz);
             }
-            addEdgedMesh(target, new THREE.BoxGeometry(0.14, G.FENCE_H, 12.00), mat, MAT.edgeLight, false, true).position.set(x + sx * 0.02, G.FENCE_H / 2 - 0.02, 6.00);
           } else {
             addEdgedMesh(target, new THREE.BoxGeometry(0.15, 0.26, 28.00), MAT.fenceCap, MAT.edgeLight, true, true).position.set(x, 0.11, 26.00);
           }
@@ -681,7 +688,7 @@ export default function NhaKho3DViewer({
         }
         const addStorageRack = (zCenter) => {
           const g = new THREE.Group();
-          g.position.set(1.52, 0.0, zCenter);
+          g.position.set(1.62, 0.0, zCenter);
           const rw = 0.72; const rl = 2.40; const rh = 2.35;
           for (const rx of [-rw / 2, rw / 2]) {
             for (const rz of [-rl / 2, rl / 2]) {
@@ -744,20 +751,29 @@ export default function NhaKho3DViewer({
             }
           }
 
-          // 2 Longitudinal Sloped Beams 60x120x2.5 (incl. 1.2m canopy cantilever)
+          // 2 Longitudinal Sloped Beams 60x120x2.5 (Z=0.11..13.20 — flush inside rear wall!)
           for (const sx of [-1, 1]) {
             const x = sx * G.COL_X;
-            const pRear = new THREE.Vector3(x, yRoof(0.0) - G.PURLIN_H - G.BEAM_H / 2, 0.0);
+            const pRear = new THREE.Vector3(x, yRoof(0.11) - G.PURLIN_H - G.BEAM_H / 2, 0.11);
             const pTip = new THREE.Vector3(x, yRoof(G.Z_CANOPY) - G.PURLIN_H - G.BEAM_H / 2, G.Z_CANOPY);
             const bm = addEdgedMesh(steelGrp, new THREE.BoxGeometry(G.BEAM_W, G.BEAM_H, pRear.distanceTo(pTip)), MAT.steelMain, MAT.edgeMain);
             bm.position.addVectors(pRear, pTip).multiplyScalar(0.5);
             bm.rotation.x = pitchRad;
-            addStrutBox(
-              steelGrp,
-              new THREE.Vector3(x, yRoof(11.94) - 0.92, 11.98),
-              new THREE.Vector3(x, yRoof(12.92) - G.PURLIN_H - G.BEAM_H, 12.92),
-              0.05, 0.05, MAT.steelDark, MAT.edgeMain
-            );
+            if (sx < 0) {
+              addStrutBox(
+                steelGrp,
+                new THREE.Vector3(x, yRoof(11.94) - 0.72, 11.98),
+                new THREE.Vector3(x, yRoof(12.90) - G.PURLIN_H - G.BEAM_H, 12.90),
+                0.05, 0.05, MAT.steelDark, MAT.edgeMain
+              );
+            } else {
+              const stubZ = 13.02;
+              const yBot = G.WC_H;
+              const yTop = yRoof(stubZ) - G.PURLIN_H - G.BEAM_H;
+              const stubH = Math.max(0.10, yTop - yBot);
+              addEdgedMesh(steelGrp, new THREE.BoxGeometry(0.16, 0.012, 0.16), MAT.steelDark, MAT.edgeMain).position.set(x, yBot + 0.006, stubZ);
+              addEdgedMesh(steelGrp, new THREE.BoxGeometry(0.08, stubH, 0.08), MAT.steelMain, MAT.edgeMain).position.set(x, yBot + stubH / 2, stubZ);
+            }
           }
 
           // 14 Transverse Purlins 50x100x1.8
@@ -775,8 +791,7 @@ export default function NhaKho3DViewer({
               addEdgedMesh(steelGrp, new THREE.BoxGeometry(0.04, 0.04, 11.86), MAT.steelSec, null).position.set(gx, gy, 6.02);
             }
           }
-          const doorCenterX = 0.40;
-          for (const dx of [doorCenterX - G.DOOR_W / 2 - 0.02, doorCenterX + G.DOOR_W / 2 + 0.02]) {
+          for (const dx of [-0.42, 1.18]) {
             const hJ = yRoof(11.94) - 0.22;
             addEdgedMesh(steelGrp, new THREE.BoxGeometry(0.04, hJ, 0.08), MAT.steelDark, MAT.edgeMain).position.set(dx, hJ / 2, 11.94);
           }
@@ -806,14 +821,12 @@ export default function NhaKho3DViewer({
             cf.position.set(cx, yRoof(12.60) - 0.14, 12.60); steelGrp.add(cf);
           }
 
-          // Rear Brick Wall + Center RC Pilaster + RC Tie Beam(s) (+2.30m for 12%, +2.0/+4.0m for 20%)
-          const rearThick = slope > 0.17 ? 0.20 : 0.12;
+          // Rear Brick Wall + Interior RC Pilaster & Tie Beam (+2.30m — flush rear face, ZERO z-fighting!)
+          const rearThick = 0.12;
           const rearH = yRoof(0.0);
           addEdgedMesh(wallCommonGrp, new THREE.BoxGeometry(G.W, rearH, rearThick), MAT.brickWall, MAT.edgeLight).position.set(0, rearH / 2, rearThick / 2);
-          addEdgedMesh(wallCommonGrp, new THREE.BoxGeometry(0.20, rearH, 0.20), MAT.rcBeam, MAT.edgeLight).position.set(0, rearH / 2, 0.10);
-          for (const ty of (slope > 0.17 ? [2.0, 4.0] : [2.3])) {
-            addEdgedMesh(wallCommonGrp, new THREE.BoxGeometry(G.W, 0.20, rearThick + 0.03), MAT.rcBeam, MAT.edgeLight).position.set(0, ty, rearThick / 2 + 0.01);
-          }
+          addEdgedMesh(wallCommonGrp, new THREE.BoxGeometry(0.20, rearH - 0.04, 0.16), MAT.rcBeam, MAT.edgeLight).position.set(0, (rearH - 0.04) / 2, 0.11);
+          addEdgedMesh(wallCommonGrp, new THREE.BoxGeometry(G.W - 0.04, 0.20, 0.12), MAT.rcBeam, MAT.edgeLight).position.set(0, 2.3, 0.09);
 
           // 350mm Waterproof Brick Dwarf Curb
           for (const sx of [-1, 1]) {
@@ -849,7 +862,7 @@ export default function NhaKho3DViewer({
           addEdgedMesh(wallCommonGrp, new THREE.BoxGeometry(G.DOOR_W, yFront - G.DOOR_H, G.PANEL_T), MAT.panelWall, MAT.edgeLight).position.set(0.40, (yFront + G.DOOR_H) / 2, 11.96);
 
           // 2-Leaf Sliding Door 1.60 x 2.20m aligned straight with 1.2m walkway beside WC (BV-02 exact 1.80+1.60+1.00=4.40m)
-          addEdgedMesh(wallCommonGrp, new THREE.BoxGeometry(3.20, 0.075, 0.095), MAT.steelDark, MAT.edgeMain).position.set(-0.42, G.DOOR_H + 0.06, 12.045);
+          addEdgedMesh(wallCommonGrp, new THREE.BoxGeometry(2.53, 0.075, 0.095), MAT.steelDark, MAT.edgeMain).position.set(-0.085, G.DOOR_H + 0.06, 12.045);
           const addSlidingLeaf = (xCenter, zPos) => {
             const leafW = 0.82; const leafH = 2.18;
             const grp = new THREE.Group();
@@ -865,9 +878,12 @@ export default function NhaKho3DViewer({
             const wg = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.30, 0.076), MAT.wcGlass); wg.position.set(0, 0.56, 0); grp.add(wg);
             const pull = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 8), MAT.inox);
             pull.position.set(xCenter < 0 ? 0.30 : -0.30, -0.04, 0.055); grp.add(pull);
+            for (const rx of [-0.28, 0.28]) {
+              addEdgedMesh(grp, new THREE.BoxGeometry(0.04, 0.14, 0.03), MAT.steelDark, null).position.set(rx, leafH / 2 + 0.05, 0);
+            }
             wallCommonGrp.add(grp);
           };
-          addSlidingLeaf(-0.56, 12.040);
+          addSlidingLeaf(-0.74, 12.040);
           addSlidingLeaf(0.76, 12.090);
 
           // Corrugated Insulated Roof Sheet
@@ -920,19 +936,18 @@ export default function NhaKho3DViewer({
                 .position.set((xMin + xMax) / 2, yRoof(fz) - 0.01, fz);
             }
           };
-          buildRoofPatch(roofFullGrp, -2.24, 2.24, -0.14, G.Z_CANOPY + 0.04);
-          buildRoofPatch(roofCutGrp, -2.24, 2.24, -0.14, 4.45);
+          buildRoofPatch(roofFullGrp, -2.24, 2.24, 0.00, G.Z_CANOPY + 0.04);
+          buildRoofPatch(roofCutGrp, -2.24, 2.24, 0.00, 4.45);
           buildRoofPatch(roofCutGrp, 0.48, 2.24, 4.45, G.Z_CANOPY + 0.04);
 
-          // Inox 304 U300 Gutter + Ø90 Downspout
+          // Inox 304 U300 Gutter + Ø90 Downspout cleanly into HG1 Catch Basin (X=-1.92, ZERO brace clash!)
           const gz = G.Z_CANOPY + 0.02; const gy = 2.93;
           addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.012, 0.14), MAT.inox, MAT.edgeLight).position.set(0, gy - 0.065, gz);
           addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.13, 0.012), MAT.inox, MAT.edgeLight).position.set(0, gy, gz + 0.07);
           addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.13, 0.012), MAT.inox, null).position.set(0, gy, gz - 0.07);
-          const dx = -2.16;
-          addStrutPipe(drainGrp, new THREE.Vector3(dx, gy - 0.06, gz), new THREE.Vector3(dx, gy - 0.34, 12.04), 0.09, MAT.pvc, 10);
-          addStrutPipe(drainGrp, new THREE.Vector3(dx, gy - 0.34, 12.04), new THREE.Vector3(dx, 0.12, 12.04), 0.09, MAT.pvc, 10);
-          addStrutPipe(drainGrp, new THREE.Vector3(dx, 0.08, 12.04), new THREE.Vector3(dx, 0.08, 15.50), 0.09, MAT.pvc, 10);
+          const dx = -1.92;
+          addStrutPipe(drainGrp, new THREE.Vector3(dx, gy - 0.06, gz), new THREE.Vector3(dx, gy - 0.24, 12.14), 0.09, MAT.pvc, 10);
+          addStrutPipe(drainGrp, new THREE.Vector3(dx, gy - 0.24, 12.14), new THREE.Vector3(dx, 0.00, 12.14), 0.09, MAT.pvc, 10);
 
           return { root, steelGrp, wallCommonGrp, wallLeftCutGrp, wallLeftFullGrp, roofFullGrp, roofCutGrp, drainGrp };
         };
