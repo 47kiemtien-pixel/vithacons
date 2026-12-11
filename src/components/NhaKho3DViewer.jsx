@@ -13,8 +13,8 @@ const G = {
   COL_SZ: 0.1,
   BEAM_W: 0.06,
   BEAM_H: 0.12,
-  PURLIN_W: 0.05,
-  PURLIN_H: 0.1,
+  PURLIN_W: 0.04,
+  PURLIN_H: 0.08,
   N_PURLINS: 14,
   CURB_H: 0.35,
   PANEL_T: 0.08,
@@ -782,7 +782,7 @@ export default function NhaKho3DViewer({
             }
           }
 
-          // 14 Transverse Purlins 50x100x1.8
+          // 14 Transverse Purlins 40x80x1.4
           for (let i = 0; i < G.N_PURLINS; i++) {
             const pz = 0.08 + (i / (G.N_PURLINS - 1)) * (G.Z_CANOPY - 0.14);
             const pur = addEdgedMesh(steelGrp, new THREE.BoxGeometry(G.W, G.PURLIN_H, G.PURLIN_W), MAT.steelSec, MAT.edgeLight);
@@ -790,7 +790,7 @@ export default function NhaKho3DViewer({
             pur.rotation.x = pitchRad;
           }
 
-          // Wall Girts 40x40 + Door Frame 40x80
+          // Wall Girts 40x40 + Door Frame 40x80 (NO X-Bracing per CĐT request)
           for (const sx of [-1, 1]) {
             const gx = sx * (G.COL_X + 0.03);
             for (const gy of [1.45, 2.65]) {
@@ -802,16 +802,6 @@ export default function NhaKho3DViewer({
             addEdgedMesh(steelGrp, new THREE.BoxGeometry(0.04, hJ, 0.08), MAT.steelDark, MAT.edgeMain).position.set(dx, hJ / 2, 11.94);
           }
           addEdgedMesh(steelGrp, new THREE.BoxGeometry(G.W - 0.20, 0.08, 0.06), MAT.steelDark, MAT.edgeMain).position.set(0, G.DOOR_H + 0.04, 11.94);
-
-          // Roof & Right Wall X-Bracing Ø12
-          for (const [zA, zB] of [[0.18, 4.0], [8.0, 11.92]]) {
-            const yA = yRoof(zA) - G.PURLIN_H - 0.06;
-            const yB = yRoof(zB) - G.PURLIN_H - 0.06;
-            addStrutPipe(steelGrp, new THREE.Vector3(-G.COL_X, yA, zA), new THREE.Vector3(G.COL_X, yB, zB), 0.016, MAT.steelGalv, 6);
-            addStrutPipe(steelGrp, new THREE.Vector3(G.COL_X, yA, zA), new THREE.Vector3(-G.COL_X, yB, zB), 0.016, MAT.steelGalv, 6);
-            addStrutPipe(steelGrp, new THREE.Vector3(G.COL_X, 0.40, zA), new THREE.Vector3(G.COL_X, yB - 0.25, zB), 0.016, MAT.steelGalv, 6);
-            addStrutPipe(steelGrp, new THREE.Vector3(G.COL_X, yA - 0.25, zA), new THREE.Vector3(G.COL_X, 0.40, zB), 0.016, MAT.steelGalv, 6);
-          }
 
           // Warehouse LED Lights (Exact 04x50W matching BV-04!)
           for (const lz of [3.2, 8.8]) {
@@ -946,11 +936,11 @@ export default function NhaKho3DViewer({
           buildRoofPatch(roofCutGrp, -2.24, 2.24, 0.00, 4.45);
           buildRoofPatch(roofCutGrp, 0.48, 2.24, 4.45, G.Z_CANOPY + 0.04);
 
-          // Inox 304 U300 Gutter + Ø90 Downspout cleanly into HG1 Catch Basin (X=-1.92, ZERO brace clash!)
+          // Color-Coated Sheet Metal 0.4mm U300 Gutter + Ø90 Downspout cleanly into HG1 Catch Basin
           const gz = G.Z_CANOPY + 0.02; const gy = 2.93;
-          addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.012, 0.14), MAT.inox, MAT.edgeLight).position.set(0, gy - 0.065, gz);
-          addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.13, 0.012), MAT.inox, MAT.edgeLight).position.set(0, gy, gz + 0.07);
-          addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.13, 0.012), MAT.inox, null).position.set(0, gy, gz - 0.07);
+          addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.012, 0.14), MAT.flashing, MAT.edgeMain).position.set(0, gy - 0.065, gz);
+          addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.13, 0.012), MAT.flashing, MAT.edgeMain).position.set(0, gy, gz + 0.07);
+          addEdgedMesh(drainGrp, new THREE.BoxGeometry(4.52, 0.13, 0.012), MAT.flashing, null).position.set(0, gy, gz - 0.07);
           const dx = -1.92;
           addStrutPipe(drainGrp, new THREE.Vector3(dx, gy - 0.06, gz), new THREE.Vector3(dx, gy - 0.24, 12.14), 0.09, MAT.pvc, 10);
           addStrutPipe(drainGrp, new THREE.Vector3(dx, gy - 0.24, 12.14), new THREE.Vector3(dx, 0.00, 12.14), 0.09, MAT.pvc, 10);

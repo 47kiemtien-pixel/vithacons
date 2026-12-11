@@ -38,7 +38,7 @@ const TIMELINE_STEPS = [
     days: 'Ngày 12 – 19',
     status: 'pending',
     statusLabel: 'Song song xưởng',
-    desc: 'Dựng 08 cột □100×100×3,0mm (sơn 2K Jotun), 04 kèo ngang & 02 dầm dọc 60×120×2,5mm đua công-xôn hiên 1,2m, 14 xà gồ 50×100×1,8mm, giằng X Ø12, lợp tôn lạnh 0,45mm cán xốp chống nóng dốc 12% & máng xối Inox 304 U300.',
+    desc: 'Dựng 08 cột □100×100×1,4mm (sơn 2K Jotun), 04 kèo ngang & 02 dầm dọc 60×120×2,5mm đua công-xôn hiên 1,2m, 14 xà gồ 40×80×1,4mm (bỏ giằng chữ X), lợp tôn lạnh 0,45mm cán xốp chống nóng dốc 12% & máng xối tôn 0,4mm U300.',
   },
   {
     step: 4,
@@ -46,7 +46,7 @@ const TIMELINE_STEPS = [
     days: 'Ngày 20 – 25',
     status: 'pending',
     statusLabel: 'Bao che kho',
-    desc: 'Xây tường gạch đỏ sau cao 4,58m (tường 100 + trụ giữa 200×200 + đà giằng +2,30m), xây gờ chân gạch 35cm tô Sika chống thấm, lắp vách Panel EPS 75mm (98,2 m²) và cửa lùa 2 cánh 1,6×2,2m.',
+    desc: 'Xây tường gạch đỏ cuối kho cao 4,58m (tường 100 + trụ giữa 200×200 + đà giằng +2,30m) tô trát & sơn hoàn thiện toàn bộ mặt trong nhà kho, xây gờ chân gạch 35cm tô Sika chống thấm, lắp vách Panel EPS 75mm (98,2 m²) và cửa lùa 2 cánh 1,6×2,2m.',
   },
   {
     step: 5,
@@ -100,7 +100,7 @@ const CAD_DRAWINGS = [
   {
     code: 'BV-02',
     name: 'Kiến trúc mặt tiền, Chế tạo khung thép nhà kho 12×4,4m & BOM thép',
-    desc: 'Mặt tiền khớp 1.800 + 1.600 (cửa lùa) + 1.000 (WC) = 4.400mm, chế tạo 4 trục □100×100×3.0, công-xôn hiên 1,2m, gờ gạch 350mm & BOM 1.094,2 kg.',
+    desc: 'Mặt tiền khớp 1.800 + 1.600 (cửa lùa) + 1.000 (WC) = 4.400mm, chế tạo 4 trục □100×100×1,4, 14 xà gồ 40×80×1,4 (bỏ giằng X), công-xôn hiên 1,2m, gờ gạch 350mm & BOM 798,4 kg.',
     img: '/du-an/nha-kho-4x40-mien-nam/bv02.jpg',
     pdf: '/du-an/nha-kho-4x40-mien-nam/Ban_Ve_Thiet_Ke_BV01_BV04_Nha_Kho_4.4x40m.pdf#page=2',
   },
@@ -114,7 +114,7 @@ const CAD_DRAWINGS = [
   {
     code: 'BV-04',
     name: 'Hệ thống Điện chiếu sáng, Cấp nước trực tiếp & Thoát mưa ngầm 40m',
-    desc: '04 đèn kho 50W, tủ IP54 có RCBO 30mA + SPD + tiếp địa, cấp PPR trực tiếp (không bồn nước), máng Inox U300 & tuyến ngầm Ø114 + 3 hố ga.',
+    desc: '04 đèn kho 50W, tủ IP54 có RCBO 30mA + SPD + tiếp địa, cấp PPR trực tiếp (không bồn nước), máng xối tôn 0,4mm U300 & tuyến ngầm Ø114 + 3 hố ga.',
     img: '/du-an/nha-kho-4x40-mien-nam/bv04.jpg',
     pdf: '/du-an/nha-kho-4x40-mien-nam/Ban_Ve_Thiet_Ke_BV01_BV04_Nha_Kho_4.4x40m.pdf#page=4',
   },
@@ -151,15 +151,15 @@ const ALBUM_PHOTOS = [
     code: '04/12',
     tag: 'Phối cảnh thực tế · Mặt tiền kho',
     name: 'Chính diện mặt tiền kho Panel kem ấm, cửa lùa 2 cánh, hiên 1,2 m & WC',
-    desc: 'Vách Panel EPS kem ấm trên gờ đá ghi 35cm chống thấm, cửa lùa 1600×2200mm ray treo xám than, hiên 1,2m kèm máng Inox 304 + ống xả Ø90 về HG1 và khối WC mái bằng BTCT +2,50m.',
+    desc: 'Vách Panel EPS kem ấm trên gờ đá ghi 35cm chống thấm, cửa lùa 1600×2200mm ray treo xám than, hiên 1,2m kèm máng xối tôn 0,4mm U300 + ống xả Ø90 về HG1 và khối WC mái bằng BTCT +2,50m.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/04.jpg',
     pdf: `${ALBUM_PDF_URL}#page=5`,
   },
   {
     code: '05/12',
     tag: 'Phối cảnh thực tế · Nội thất kho',
-    name: 'Không gian nội thất lòng kho 12,0 × 4,4 m trống thoáng nhìn ra vườn',
-    desc: 'Nền bê tông M200 xoa phẳng sạch (52,8 m² trống hoàn toàn không kệ), khung thép sơn 2K xám than, vách Panel kem sáng, lớp cách nhiệt bạc, 04 đèn LED Highbay 50W và tủ điện IP54.',
+    name: 'Nội thất lòng kho trống 12,0 × 4,4 m & tường gạch cuối nhà sơn tô hoàn thiện',
+    desc: 'Nền bê tông M200 xoa phẳng (52,8 m² trống hoàn toàn không kệ), khung thép 08 cột □100×100×1,4mm & 14 xà gồ 40×80×1,4mm (bỏ giằng chữ X), tường gạch phía cuối nhà (+4,58m) tô trát sơn hoàn thiện sáng sạch và 04 đèn LED 50W.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/05.jpg',
     pdf: `${ALBUM_PDF_URL}#page=6`,
   },
@@ -190,16 +190,16 @@ const ALBUM_PHOTOS = [
   {
     code: '09/12',
     tag: 'Kỹ thuật 3D · Cắt mở kết cấu',
-    name: 'Mặt cắt 3D mở mái & vách lộ khung thép □100×100 (Bảng màu mới)',
-    desc: 'Cắt mở nửa mái tôn Anthracite và vách Panel trái giúp kiểm tra trực diện 08 cột □100×100×3,0mm, kèo & dầm 60×120×2,5mm, 14 xà gồ 50×100×1,8mm và giằng X mái.',
+    name: 'Mặt cắt 3D mở mái & vách lộ khung thép □100×100×1,4 (không giằng X)',
+    desc: 'Cắt mở nửa mái tôn Anthracite và vách Panel trái giúp kiểm tra trực diện 08 cột □100×100×1,4mm, kèo & dầm 60×120×2,5mm, 14 xà gồ 40×80×1,4mm (bỏ giằng X) và tường cuối kho tô sơn hoàn thiện.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/09.jpg',
     pdf: `${ALBUM_PDF_URL}#page=10`,
   },
   {
     code: '10/12',
     tag: 'Kỹ thuật 3D · Khung thép thuần',
-    name: 'Cận cảnh hệ khung thép tiền chế 4 trục, bản mã & giằng chéo Ø12',
-    desc: 'Chế độ khung thuần (Frame-Only) soi chi tiết 08 cột hộp bắt 32 bu-lông neo M16-8.8 bản mã PL220×220×10, kèo dốc 12%, 14 xà gồ ngang 4,4m và trụ chống hiên trên mái BTCT WC.',
+    name: 'Cận cảnh hệ khung thép tiền chế 4 trục, bản mã & 14 xà gồ 40×80×1,4',
+    desc: 'Chế độ khung thuần (Frame-Only) soi chi tiết 08 cột hộp □100×100×1,4mm bắt 32 bu-lông neo M16-8.8 bản mã PL220×220×10, kèo dốc 12%, 14 xà gồ ngang 40×80×1,4mm (không giằng X) và trụ chống hiên trên mái BTCT WC.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/10.jpg',
     pdf: `${ALBUM_PDF_URL}#page=11`,
   },
@@ -230,17 +230,17 @@ const SPEC_ROWS = [
   {
     k: 'Móng đơn BTCT, đà kiềng & nền kho',
     v: '08 móng đơn BTCT M250 (1,0×1,0×0,9m) + Đà kiềng 200×300 + Nền kho BT M200 dày 10cm',
-    sub: 'Áp lực đáy móng p_max = 42,5 ≤ 110 kPa (ĐẠT TCVN); 32 bu-lông neo M16-8.8 và bản mã PL220×220×10.',
+    sub: 'Áp lực đáy móng p_max = 38,1 ≤ 110 kPa (ĐẠT TCVN); 32 bu-lông neo M16-8.8 và bản mã PL220×220×10.',
   },
   {
     k: 'Khung thép kho & mái tôn 1 chiều (Dốc 12%)',
-    v: '08 cột □100×100×3,0 · Kèo/Dầm 60×120×2,5 · 14 xà gồ 50×100×1,8 (Cao +3,00 / +3,14 / +4,58m)',
-    sub: 'Tổng thép 1.094,2 kg (+5% HH), sơn 2K Jotun (58,5 m²); sóng tôn chạy dọc 13,2m, xà gồ ngang 4,4m; tôn lạnh 0,45mm cán xốp chống nóng (59,2 m²).',
+    v: '08 cột □100×100×1,4 · Kèo/Dầm 60×120×2,5 · 14 xà gồ 40×80×1,4 · Bỏ giằng X (+3,00 / +3,14 / +4,58m)',
+    sub: 'Tổng thép 798,4 kg (+5% HH), sơn 2K Jotun (53,2 m²); sóng tôn chạy dọc 13,2m, xà gồ ngang 4,4m; tôn lạnh 0,45mm cán xốp chống nóng (59,2 m²).',
   },
   {
-    k: 'Bao che Panel EPS 75mm & tường gạch sau',
-    v: 'Panel EPS 75mm đặt 98,2 m² (trên gờ gạch 35cm chống thấm) + Tường sau 20,15 m² (tường 100 + 1 đà +2,3m)',
-    sub: 'Cửa lùa 2 cánh khung sắt/Panel 1.600 × 2.200 mm mở thẳng trục lối đi 1,2m (khớp 1,80 + 1,60 + 1,00 = 4,40m); tường sau tô 1 mặt trong.',
+    k: 'Bao che Panel EPS 75mm & tường gạch cuối kho',
+    v: 'Panel EPS 75mm đặt 98,2 m² (trên gờ gạch 35cm chống thấm) + Tường cuối kho 20,15 m² (tô trát & sơn hoàn thiện trong kho)',
+    sub: 'Cửa lùa 2 cánh khung sắt/Panel 1.600 × 2.200 mm mở thẳng trục lối đi 1,2m (khớp 1,80 + 1,60 + 1,00 = 4,40m); tường gạch 100 + trụ giữa 200×200 + đà +2,30m.',
   },
   {
     k: 'WC 1,0×2,0m, lối đi & bó vỉa vườn hoa',
@@ -255,15 +255,15 @@ const SPEC_ROWS = [
   {
     k: 'Hệ thống Điện – Nước & Thoát mưa 40m',
     v: 'Tủ IP54 (MCB 40A + RCBO 30mA + SPD + tiếp địa), 04 đèn kho 50W, cấp nước PPR trực tiếp',
-    sub: 'Máng xối Inox 304 U300 tại mép hiên +3,00m → ống đứng Ø90 → tuyến ngầm Bình Minh Ø114 (26,8m) + 03 hố ga ra mặt tiền (Q = 2,99 ≤ 6,5 L/s).',
+    sub: 'Máng xối tôn 0,4mm chấn U300 tại mép hiên +3,00m → ống đứng Ø90 → tuyến ngầm Bình Minh Ø114 (26,8m) + 03 hố ga ra mặt tiền (Q = 2,99 ≤ 6,5 L/s).',
   },
 ];
 
 const OPTION_DELTAS = [
-  { k: '1. Nâng cấp Panel EPS 75mm → Panel PU 75–80mm', v: '+27.739.477 VNĐ (98,2 m²) → Tổng 423,31 tr', sub: 'Chỉ cần chọn nếu lưu kho hàng nhạy nhiệt hoặc lắp máy lạnh thường xuyên.' },
-  { k: '2. Hạ Tôn xốp chống nóng → Tôn lạnh thường 0,45mm', v: '-4.269.646 VNĐ (59,2 m²) → Tổng 391,30 tr', sub: 'Không khuyến nghị vì khí hậu Miền Nam nắng nóng (nóng hơn 4–6°C) và ồn khi mưa rào.' },
-  { k: '3. Thêm 02 cột chống biên mái hiên 1,2m (75×75)', v: '+4.567.752 VNĐ → Tổng 400,14 tr', sub: 'Không bắt buộc vì dầm công-xôn 60×120×2,5mm võng chỉ 1,04mm ≤ 8mm.' },
-  { k: '4. Dự phòng đóng 288 cừ tràm nền đất yếu Miền Nam', v: '+15.578.438 VNĐ → Tổng 411,15 tr', sub: 'Chỉ áp dụng nếu khảo sát thực tế gặp đất bùn/ruộng yếu (R_tc < 60 kPa).' },
+  { k: '1. Nâng cấp Panel EPS 75mm → Panel PU 75–80mm', v: '+27.739.477 VNĐ (98,2 m²) → Tổng 408,83 tr', sub: 'Chỉ cần chọn nếu lưu kho hàng nhạy nhiệt hoặc lắp máy lạnh thường xuyên.' },
+  { k: '2. Hạ Tôn xốp chống nóng → Tôn lạnh thường 0,45mm', v: '-4.269.646 VNĐ (59,2 m²) → Tổng 376,82 tr', sub: 'Không khuyến nghị vì khí hậu Miền Nam nắng nóng (nóng hơn 4–6°C) và ồn khi mưa rào.' },
+  { k: '3. Thêm 02 cột chống biên mái hiên 1,2m (75×75)', v: '+4.567.752 VNĐ → Tổng 385,65 tr', sub: 'Không bắt buộc vì dầm công-xôn 60×120×2,5mm võng chỉ 0,83mm ≤ 8mm.' },
+  { k: '4. Dự phòng đóng 288 cừ tràm nền đất yếu Miền Nam', v: '+15.578.438 VNĐ → Tổng 396,66 tr', sub: 'Chỉ áp dụng nếu khảo sát thực tế gặp đất bùn/ruộng yếu (R_tc < 60 kPa).' },
 ];
 
 export default function ProjectNhaKhoMienNam() {
@@ -589,8 +589,8 @@ export default function ProjectNhaKhoMienNam() {
               </div>
               <div className="pkb-kpi-cell">
                 <div className="pkb-kpi-label">Tổng dự toán VAT 8%</div>
-                <div className="pkb-kpi-value">395,57 tr</div>
-                <div className="pkb-kpi-sub">2,25 tr/m² đất (176 m²)</div>
+                <div className="pkb-kpi-value">381,09 tr</div>
+                <div className="pkb-kpi-sub">2,17 tr/m² đất (176 m²)</div>
               </div>
               <div className="pkb-kpi-cell">
                 <div className="pkb-kpi-label">Tiến độ hoàn thiện</div>
@@ -768,7 +768,7 @@ export default function ProjectNhaKhoMienNam() {
                     </div>
                     <div className="pkb-dl-row">
                       <div className="pkb-dl-k">Chống dột mái tôn, Panel &amp; M&amp;E</div>
-                      <div className="pkb-dl-v">24 tháng (02 năm) chống dột mái tôn, chống thấm gờ 35cm/WC, máng xối Inox 304 &amp; hệ điện nước</div>
+                      <div className="pkb-dl-v">24 tháng (02 năm) chống dột mái tôn, chống thấm gờ 35cm/WC, máng xối tôn 0,4mm &amp; hệ điện nước</div>
                     </div>
                     <div className="pkb-dl-row">
                       <div className="pkb-dl-k">Thiết bị vệ sinh, phụ kiện cửa &amp; đèn LED</div>
@@ -824,7 +824,7 @@ export default function ProjectNhaKhoMienNam() {
                         </svg>
                       </div>
                       <div>
-                        <div className="pkb-doc-title">Bảng Chào Giá Trọn Gói VITHA CONS (395,57 triệu VAT 8%)</div>
+                        <div className="pkb-doc-title">Bảng Chào Giá Trọn Gói VITHA CONS (381,09 triệu VAT 8%)</div>
                         <div className="pkb-doc-meta">BG 06/BGVT-2026 · 3 trang A4 chuẩn in (11 hạng mục, 04 Tùy chọn, Kiểm toán 12%, STK BIDV &amp; Ký Giám đốc)</div>
                       </div>
                     </div>
@@ -1004,11 +1004,11 @@ export default function ProjectNhaKhoMienNam() {
                 </div>
                 <div className="pkb-dl-row" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <div className="pkb-dl-k">Phương án thi công (Dốc mái 12%)</div>
-                  <div className="pkb-dl-v">Đỉnh +4,58m · Mặt tiền +3,14m · Hiên +3,00m · 395,57 triệu (VAT 8%)</div>
+                  <div className="pkb-dl-v">Đỉnh +4,58m · Mặt tiền +3,14m · Hiên +3,00m · 381,09 triệu (VAT 8%)</div>
                 </div>
                 <div className="pkb-dl-row" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <div className="pkb-dl-k">Kiểm toán gió Vùng II-A (Miền Nam)</div>
-                  <div className="pkb-dl-v">Cột U = 0,551 (dư bền 45%) · Võng 13,9 ≤ 27,3mm · Móng 42,5 kPa</div>
+                  <div className="pkb-dl-v">Cột □100×100×1,4 U = 0,854 (ĐẠT ĐH C) · Võng 18,2 ≤ 27,3mm · Móng 38,1 kPa</div>
                 </div>
                 <div className="pkb-dl-row" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <div className="pkb-dl-k">Điều khiển chuẩn SketchUp 3D</div>
