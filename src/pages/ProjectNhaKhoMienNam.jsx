@@ -119,6 +119,107 @@ const CAD_DRAWINGS = [
   },
 ];
 
+const ALBUM_PDF_URL = '/du-an/nha-kho-4x40-mien-nam/Album_Anh_Phoi_Canh_3D_Da_Goc_Nha_Kho_12x4.4m_VITHACONS.pdf';
+
+const ALBUM_PHOTOS = [
+  {
+    code: '01/12',
+    tag: 'Toàn cảnh Flycam',
+    name: 'Phối cảnh tổng thể hoàn thiện khu đất 4,4 × 40,0 m',
+    desc: 'Góc bay Flycam 3/4 nhìn trọn 3 phân khu liên hoàn: Nhà kho 12×4,4m mái dốc 12% phía sau, vườn hoa & lối đi 18m ở giữa, sân ô tô 10m kèm cổng sắt 2 cánh phía trước.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/01.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=2`,
+  },
+  {
+    code: '02/12',
+    tag: 'Cắt mở kết cấu',
+    name: 'Phối cảnh cắt mở mái & vách lộ khung thép □100×100',
+    desc: 'Cắt mở mái tôn và vách Panel trái giúp soi trực diện 08 cột □100×100×3,0mm, kèo/dầm 60×120×2,5mm, 14 xà gồ 50×100×1,8mm, giằng chéo Ø12 và lòng kho trống.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/02.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=3`,
+  },
+  {
+    code: '03/12',
+    tag: 'Góc mắt người',
+    name: 'Góc nhìn từ ngoài cổng mặt tiền 4,4 m tiến vào sân ô tô',
+    desc: 'Cổng sắt hộp mở 2 cánh 3,6×2,2m xoay mở gọn vào trong đất, 2 trụ cổng gạch 400×400 có đèn trụ, dẫn thẳng vào sân bê tông M150 dài 10m đậu vừa ô tô 5–7 chỗ.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/03.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=4`,
+  },
+  {
+    code: '04/12',
+    tag: 'Trục cảnh quan',
+    name: 'Trục lối đi bê tông 1,2m & vườn hoa 18m nhìn vào kho',
+    desc: 'Đứng tại cao độ mắt người +1,62m trên trục lối đi 1,2×18m có bó vỉa gạch 100mm giữ đất trồng hoa hai bên, đèn nấm sân vườn và hố ga HG2 bằng mặt nền.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/04.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=5`,
+  },
+  {
+    code: '05/12',
+    tag: 'Chính diện mặt tiền',
+    name: 'Mặt tiền kho, cửa lùa 2 cánh, hiên đua 1,2m & WC',
+    desc: 'Tổ hợp mặt tiền kho Panel EPS 75mm trên gờ gạch 35cm: cửa lùa 2 cánh 1600×2200mm, hiên đua 1,2m có máng xối Inox 304 + ống xả Ø90 về HG1 và khối WC mái BTCT +2,50m.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/05.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=6`,
+  },
+  {
+    code: '06/12',
+    tag: 'Nội thất lòng kho',
+    name: 'Nội thất lòng kho 12,0 × 4,4 m thông thoáng nhìn ra vườn',
+    desc: 'Nền bê tông M200 dày 10cm phẳng sạch (52,8 m² trống hoàn toàn không vướng kệ), 04 đèn LED Highbay 50W chiếu sáng đều, tủ điện IP54 và tầm nhìn ra mảng xanh vườn.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/06.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=7`,
+  },
+  {
+    code: '07/12',
+    tag: 'Kết cấu khung thép',
+    name: 'Cận cảnh hệ khung thép 4 trục, bản mã & giằng mái',
+    desc: 'Chế độ khung thuần (Frame-Only) kiểm tra chi tiết 08 cột □100×100×3,0mm, 32 bu-lông neo M16-8.8 bản mã PL220×220×10, kèo dốc 12%, 14 xà gồ và trụ chống hiên trên mái WC.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/07.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=8`,
+  },
+  {
+    code: '08/12',
+    tag: 'Góc ngược mặt hậu',
+    name: 'Góc nhìn từ mặt hậu tường gạch cao +4,58 m nhìn ra cổng',
+    desc: 'Thể hiện ranh giới mặt hậu Z = 0,00 phẳng chuẩn không đua lấn ranh đất, tường gạch đỏ sau có đà giằng BTCT và mái tôn 1 mái dốc mượt 12% xuôi trọn 13,2m.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/08.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=9`,
+  },
+  {
+    code: '09/12',
+    tag: 'Sân ô tô & cổng',
+    name: 'Cận cảnh sân đậu ô tô 4,4 × 10,0 m & cổng sắt mở 2 cánh',
+    desc: 'Sân trước 44,0 m² đổ bê tông M150 dày 10cm, hố ga HG3 cuối tuyến gom nước mưa ra mặt đường, khoảng đỗ xe rộng rãi và góc mở 2 cánh cổng vào trong gọn gàng.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/09.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=10`,
+  },
+  {
+    code: '10/12',
+    tag: 'Mặt bằng tổng thể',
+    name: 'Mặt bằng tổng thể từ trên cao (12m + 18m + 10m)',
+    desc: 'Góc bay vuông góc đối chiếu trực tiếp tỷ lệ 1:1 với bản vẽ BV-01: nhà kho 12m + hiên 1,2m, khu vườn 3 dải (2,2m + 1,2m + 1,0m) và sân ô tô 10m.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/10.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=11`,
+  },
+  {
+    code: '11/12',
+    tag: 'Tầm nhìn từ cửa kho',
+    name: 'Góc mắt người từ cửa kho nhìn dọc vườn hoa ra cổng',
+    desc: 'Góc nhìn thực tế khi mở cửa kho: hành lang bê tông 1,2m thẳng tắp, hai dải vườn hoa xanh mát, hàng đèn sân vườn, vị trí đỗ ô tô và cổng mặt tiền.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/11.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=12`,
+  },
+  {
+    code: '12/12',
+    tag: 'Chi tiết kiến trúc',
+    name: 'Cận cảnh hiên đua 1,2m, mái WC BTCT & thoát nước',
+    desc: 'Soi kỹ nút giao hiên đua 1,2m: thanh chống xiên trái 45°, trụ chống phải bắt trên bản mã mái BTCT WC +2,50m (không bồn nước), ống xả Ø90 về HG1 và ray trượt cửa lùa.',
+    img: '/du-an/nha-kho-4x40-mien-nam/album/12.jpg',
+    pdf: `${ALBUM_PDF_URL}#page=13`,
+  },
+];
+
 const SPEC_ROWS = [
   {
     k: 'Quy mô nhà kho & tổng khu đất',
@@ -172,8 +273,11 @@ export default function ProjectNhaKhoMienNam() {
   const [showDims, setShowDims] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [activeTab, setActiveTab] = useState('specs');
-  const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [lightboxState, setLightboxState] = useState(null); // { source: 'cad' | 'album', idx: number }
   const [copiedPhone, setCopiedPhone] = useState(false);
+
+  const lightboxList = lightboxState?.source === 'album' ? ALBUM_PHOTOS : CAD_DRAWINGS;
+  const lightboxItem = lightboxState !== null ? lightboxList[lightboxState.idx] : null;
 
   const chipScrollerRef = useRef(null);
   const [chipScroll, setChipScroll] = useState({ left: false, right: false });
@@ -187,18 +291,19 @@ export default function ProjectNhaKhoMienNam() {
   }, []);
 
   useEffect(() => {
-    const isOverlayOpen = isFullscreen || lightboxIdx !== null;
+    const isOverlayOpen = isFullscreen || lightboxState !== null;
     if (isOverlayOpen) {
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       const onKey = (e) => {
         if (e.key === 'Escape') {
           setIsFullscreen(false);
-          setLightboxIdx(null);
-        } else if (lightboxIdx !== null && e.key === 'ArrowRight') {
-          setLightboxIdx((i) => (i !== null && i < CAD_DRAWINGS.length - 1 ? i + 1 : i));
-        } else if (lightboxIdx !== null && e.key === 'ArrowLeft') {
-          setLightboxIdx((i) => (i !== null && i > 0 ? i - 1 : i));
+          setLightboxState(null);
+        } else if (lightboxState !== null && e.key === 'ArrowRight') {
+          const maxLen = lightboxState.source === 'album' ? ALBUM_PHOTOS.length : CAD_DRAWINGS.length;
+          setLightboxState((s) => (s && s.idx < maxLen - 1 ? { ...s, idx: s.idx + 1 } : s));
+        } else if (lightboxState !== null && e.key === 'ArrowLeft') {
+          setLightboxState((s) => (s && s.idx > 0 ? { ...s, idx: s.idx - 1 } : s));
         }
       };
       window.addEventListener('keydown', onKey);
@@ -208,7 +313,7 @@ export default function ProjectNhaKhoMienNam() {
       };
     }
     return undefined;
-  }, [isFullscreen, lightboxIdx]);
+  }, [isFullscreen, lightboxState]);
 
   useEffect(() => {
     const el = chipScrollerRef.current;
@@ -484,14 +589,15 @@ export default function ProjectNhaKhoMienNam() {
               </div>
             </section>
 
-            {/* Sticky 4-Tab Bar */}
+            {/* Sticky 5-Tab Bar */}
             <div className="pkb-tabs-bar">
-              <div className="pkb-tabs-list" role="tablist" aria-label="Danh mục theo dõi dự án">
+              <div className="pkb-tabs-list is-five" role="tablist" aria-label="Danh mục theo dõi dự án">
                 {[
                   { id: 'specs', label: 'Thông số' },
+                  { id: 'album', label: 'Album 3D' },
                   { id: 'progress', label: 'Tiến độ' },
                   { id: 'drawings', label: 'Bản vẽ' },
-                  { id: 'docs', label: 'Hồ sơ PDF' },
+                  { id: 'docs', label: 'Hồ sơ' },
                 ].map((t) => (
                   <button
                     key={t.id}
@@ -548,7 +654,55 @@ export default function ProjectNhaKhoMienNam() {
               </div>
             )}
 
-            {/* Tab 2: 35-Day Timeline, 4 Payment Milestones & Warranty */}
+            {/* Tab 2: 12-Shot 3D Photo Album */}
+            {activeTab === 'album' && (
+              <div className="pkb-section-stack" role="tabpanel">
+                <section className="pkb-card">
+                  <div className="pkb-album-head-bar">
+                    <div>
+                      <h2 className="pkb-card-title">Album 12 góc phối cảnh 3D đa dạng (Tỷ lệ 1:1)</h2>
+                      <p className="pkb-album-head-sub">
+                        Chụp trực tiếp từ mô hình 3D chốt phương án dốc 12% · Chạm từng ảnh để xem toàn màn hình hoặc tải cuốn PDF A3 gửi Zalo.
+                      </p>
+                    </div>
+                    <a
+                      href={ALBUM_PDF_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pkb-btn pkb-btn-primary pkb-btn-sm"
+                    >
+                      Mở Album PDF (13 trang A3)
+                    </a>
+                  </div>
+                </section>
+
+                <div className="pkb-drawings-grid">
+                  {ALBUM_PHOTOS.map((p, idx) => (
+                    <article key={p.code} className="pkb-drawing-card">
+                      <button
+                        type="button"
+                        className="pkb-drawing-thumb-btn pkb-album-thumb-btn"
+                        onClick={() => setLightboxState({ source: 'album', idx })}
+                        aria-label={`Phóng to ảnh ${p.code} ${p.name}`}
+                      >
+                        <img src={p.img} alt={`Ảnh ${p.code} - ${p.name}`} loading="lazy" />
+                        <span className="pkb-album-num-badge">Ảnh {p.code}</span>
+                        <span className="pkb-drawing-zoom-tag">Phóng to</span>
+                      </button>
+                      <div className="pkb-drawing-meta">
+                        <div className="pkb-drawing-code">
+                          {p.tag} · HD 2400×1350
+                        </div>
+                        <h3 className="pkb-drawing-name">{p.name}</h3>
+                        <p className="pkb-drawing-desc">{p.desc}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Tab 3: 35-Day Timeline, 4 Payment Milestones & Warranty */}
             {activeTab === 'progress' && (
               <div className="pkb-section-stack" role="tabpanel">
                 <section className="pkb-card">
@@ -624,7 +778,7 @@ export default function ProjectNhaKhoMienNam() {
                       <button
                         type="button"
                         className="pkb-drawing-thumb-btn"
-                        onClick={() => setLightboxIdx(idx)}
+                        onClick={() => setLightboxState({ source: 'cad', idx })}
                         aria-label={`Phóng to bản vẽ ${d.code} ${d.name}`}
                       >
                         <img src={d.img} alt={`${d.code} - ${d.name}`} loading="lazy" />
@@ -715,6 +869,39 @@ export default function ProjectNhaKhoMienNam() {
                       </a>
                     </div>
                   </div>
+
+                  <div className="pkb-doc-row">
+                    <div className="pkb-doc-top">
+                      <div className="pkb-doc-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="3" y="5" width="18" height="14" rx="2" />
+                          <circle cx="8.5" cy="10.5" r="1.5" />
+                          <path d="m21 15-5-5L5 21" />
+                        </svg>
+                      </div>
+                      <div>
+                        <div className="pkb-doc-title">Album 12 Ảnh Phối Cảnh 3D Đa Góc (Khổ A3 Ngang)</div>
+                        <div className="pkb-doc-meta">13 trang PDF sắc nét (Bìa mục lục 12 ảnh + 12 trang phối cảnh HD 2400×1350 có thuyết minh góc chụp)</div>
+                      </div>
+                    </div>
+                    <div className="pkb-doc-actions">
+                      <a
+                        href={ALBUM_PDF_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pkb-btn pkb-btn-outline pkb-btn-sm"
+                      >
+                        Xem PDF
+                      </a>
+                      <a
+                        href={ALBUM_PDF_URL}
+                        download="Album_Anh_Phoi_Canh_3D_Da_Goc_Nha_Kho_12x4.4m_VITHACONS.pdf"
+                        className="pkb-btn pkb-btn-outline pkb-btn-sm"
+                      >
+                        Tải về
+                      </a>
+                    </div>
+                  </div>
                 </section>
 
                 <section className="pkb-card">
@@ -791,6 +978,15 @@ export default function ProjectNhaKhoMienNam() {
               >
                 Mở Bộ bản vẽ BV-01 ÷ BV-04
               </a>
+              <a
+                href={ALBUM_PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pkb-btn pkb-btn-outline"
+                style={{ width: '100%' }}
+              >
+                Mở Album 12 Ảnh 3D (PDF A3)
+              </a>
             </div>
           </aside>
         </div>
@@ -827,18 +1023,18 @@ export default function ProjectNhaKhoMienNam() {
         </div>
       </div>
 
-      {/* CAD Drawing Lightbox Modal */}
-      {lightboxIdx !== null && (
-        <div className="pkb-lightbox" role="dialog" aria-modal="true" aria-label={CAD_DRAWINGS[lightboxIdx].name}>
+      {/* Unified Lightbox Modal (CAD Drawings + 12-Shot 3D Photo Album) */}
+      {lightboxState !== null && lightboxItem && (
+        <div className="pkb-lightbox" role="dialog" aria-modal="true" aria-label={lightboxItem.name}>
           <div className="pkb-lightbox-top">
             <div className="pkb-lightbox-title">
-              {CAD_DRAWINGS[lightboxIdx].code} · {CAD_DRAWINGS[lightboxIdx].name}
+              {lightboxState.source === 'album' ? `Ảnh ${lightboxItem.code}` : lightboxItem.code} · {lightboxItem.name}
             </div>
             <button
               type="button"
               className="pkb-lightbox-close"
-              onClick={() => setLightboxIdx(null)}
-              aria-label="Đóng xem bản vẽ"
+              onClick={() => setLightboxState(null)}
+              aria-label="Đóng xem phóng to"
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18 6 6 18" />
@@ -846,34 +1042,39 @@ export default function ProjectNhaKhoMienNam() {
               </svg>
             </button>
           </div>
+          {lightboxState.source === 'album' && (
+            <div className="pkb-lightbox-caption">{lightboxItem.desc}</div>
+          )}
           <div className="pkb-lightbox-body">
             <img
-              src={CAD_DRAWINGS[lightboxIdx].img}
-              alt={`${CAD_DRAWINGS[lightboxIdx].code} - ${CAD_DRAWINGS[lightboxIdx].name}`}
+              src={lightboxItem.img}
+              alt={`${lightboxItem.code} - ${lightboxItem.name}`}
             />
           </div>
           <div className="pkb-lightbox-foot">
             <button
               type="button"
               className="pkb-lb-nav-btn"
-              disabled={lightboxIdx === 0}
-              onClick={() => setLightboxIdx((i) => Math.max(0, i - 1))}
+              disabled={lightboxState.idx === 0}
+              onClick={() => setLightboxState((s) => (s ? { ...s, idx: Math.max(0, s.idx - 1) } : null))}
             >
               Trước
             </button>
             <a
-              href={CAD_DRAWINGS[lightboxIdx].pdf}
+              href={lightboxItem.pdf}
               target="_blank"
               rel="noopener noreferrer"
               className="pkb-btn pkb-btn-primary pkb-btn-sm"
             >
-              Mở PDF Vector A3
+              {lightboxState.source === 'album' ? 'Mở trang PDF A3' : 'Mở PDF Vector A3'}
             </a>
             <button
               type="button"
               className="pkb-lb-nav-btn"
-              disabled={lightboxIdx === CAD_DRAWINGS.length - 1}
-              onClick={() => setLightboxIdx((i) => Math.min(CAD_DRAWINGS.length - 1, i + 1))}
+              disabled={lightboxState.idx === lightboxList.length - 1}
+              onClick={() =>
+                setLightboxState((s) => (s ? { ...s, idx: Math.min(lightboxList.length - 1, s.idx + 1) } : null))
+              }
             >
               Sau
             </button>
