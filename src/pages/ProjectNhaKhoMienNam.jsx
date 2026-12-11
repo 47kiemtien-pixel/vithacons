@@ -954,7 +954,7 @@ export default function ProjectNhaKhoMienNam() {
                     <div>
                       <div className="pkb-dl-k">Đơn vị thi công · MST</div>
                       <div className="pkb-dl-v">Công Ty TNHH Cơ Khí Xây Dựng Thương Mại Việt Thành (VITHA CONS)</div>
-                      <div className="pkb-dl-sub">MST: 3702556996-001 · VP: ML127 - Khu Đô Thị Ecocity Premia – P. Tân An – Đắk Lắk</div>
+                      <div className="pkb-dl-sub">MST: 3702556996 · VP: ML127 - Khu Đô Thị Ecocity Premia – P. Tân An – Đắk Lắk</div>
                     </div>
                   </div>
                   <div className="pkb-contact-row">
@@ -1060,7 +1060,7 @@ export default function ProjectNhaKhoMienNam() {
 
         {/* Footer */}
         <footer className="pkb-footer">
-          <span>Công Ty TNHH Cơ Khí Xây Dựng Thương Mại Việt Thành (VITHA CONS) · MST: 3702556996-001 · VP: ML127 Ecocity Premia, P. Tân An, Đắk Lắk</span>
+          <span>Công Ty TNHH Cơ Khí Xây Dựng Thương Mại Việt Thành (VITHA CONS) · MST: 3702556996 · VP: ML127 Ecocity Premia, P. Tân An, Đắk Lắk</span>
           <Link to="/" className="pkb-footer-link">
             Trang chủ vithacon.vn
           </Link>
