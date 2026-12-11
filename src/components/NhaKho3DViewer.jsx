@@ -605,13 +605,13 @@ export default function NhaKho3DViewer({
         yardTop.position.set(0, -0.022, 35.0);
         yardTop.receiveShadow = true;
         siteGroup.add(yardTop);
-        for (const wx of [-0.65, 0.35]) {
-          addEdgedMesh(siteGroup, new THREE.BoxGeometry(0.55, 0.09, 0.14), MAT.ledBody, null, true, true).position.set(wx, 0.022, 32.85);
+        for (const wx of [-0.85, 0.15]) {
+          addEdgedMesh(siteGroup, new THREE.BoxGeometry(0.55, 0.09, 0.14), MAT.ledBody, null, true, true).position.set(wx, 0.022, 32.50);
         }
 
-        // Minimalist Architectural Sedan
+        // Minimalist Architectural Sedan (left-center of 10m car yard, nose facing front street)
         const car = new THREE.Group();
-        car.position.set(-0.15, -0.02, 35.15);
+        car.position.set(-0.35, -0.02, 34.80);
         addEdgedMesh(car, new THREE.BoxGeometry(1.76, 0.52, 4.44), MAT.carBody, MAT.edgeLight).position.set(0, 0.52, 0);
         const hood = addEdgedMesh(car, new THREE.BoxGeometry(1.68, 0.14, 1.30), MAT.carBody, null);
         hood.position.set(0, 0.81, 1.38); hood.rotation.x = 0.06;
@@ -655,7 +655,7 @@ export default function NhaKho3DViewer({
           const leafH = 2.12;
           const pivot = new THREE.Group();
           pivot.position.set(sideSign * 1.8, 0.06, G.Z_GATE);
-          pivot.rotation.y = -sideSign * 0.46;
+          pivot.rotation.y = -sideSign * 1.15;
           const dir = -sideSign;
           addEdgedMesh(pivot, new THREE.BoxGeometry(0.08, leafH, 0.04), MAT.steelGate, MAT.edgeMain).position.set(dir * 0.04, leafH / 2, 0);
           addEdgedMesh(pivot, new THREE.BoxGeometry(0.08, leafH, 0.04), MAT.steelGate, MAT.edgeMain).position.set(dir * (leafW - 0.04), leafH / 2, 0);
@@ -883,14 +883,14 @@ export default function NhaKho3DViewer({
             addEdgedMesh(grp, new THREE.BoxGeometry(0.46, 0.36, 0.072), MAT.wcDoorFrame, null).position.set(0, 0.56, 0);
             const wg = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.30, 0.076), MAT.wcGlass); wg.position.set(0, 0.56, 0); grp.add(wg);
             const pull = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 8), MAT.inox);
-            pull.position.set(xCenter < 0 ? 0.30 : -0.30, -0.04, 0.055); grp.add(pull);
+            pull.position.set(0.30, -0.04, 0.055); grp.add(pull);
             for (const rx of [-0.28, 0.28]) {
               addEdgedMesh(grp, new THREE.BoxGeometry(0.04, 0.14, 0.03), MAT.steelDark, null).position.set(rx, leafH / 2 + 0.05, 0);
             }
             wallCommonGrp.add(grp);
           };
-          addSlidingLeaf(-0.74, 12.040);
-          addSlidingLeaf(0.76, 12.090);
+          addSlidingLeaf(-0.81, 12.040);
+          addSlidingLeaf(-0.01, 12.100);
 
           // Corrugated Insulated Roof Sheet
           const buildRoofPatch = (targetGrp, xMin, xMax, zMin, zMax) => {
