@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import logoNew from '../assets/brand/logo-new.png';
+import logoNew from '../assets/brand/vithacons-logo-hd.png';
 import NhaKho3DViewer from '../components/NhaKho3DViewer';
 import './ProjectPickleballKm110.css';
 
 const PHONE_DISPLAY = '0972 524 799';
 const PHONE_RAW = '0972524799';
+const BANK_ACC_RAW = '6720580652';
 
 const CAM_OPTIONS = [
   { id: 'hero', label: 'Tổng thể 4,4×40m' },
@@ -275,6 +276,7 @@ export default function ProjectNhaKhoMienNam() {
   const [activeTab, setActiveTab] = useState('specs');
   const [lightboxState, setLightboxState] = useState(null); // { source: 'cad' | 'album', idx: number }
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedBank, setCopiedBank] = useState(false);
 
   const lightboxList = lightboxState?.source === 'album' ? ALBUM_PHOTOS : CAD_DRAWINGS;
   const lightboxItem = lightboxState !== null ? lightboxList[lightboxState.idx] : null;
@@ -356,6 +358,14 @@ export default function ProjectNhaKhoMienNam() {
     }
     setCopiedPhone(true);
     setTimeout(() => setCopiedPhone(false), 1800);
+  };
+
+  const handleCopyBank = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(BANK_ACC_RAW).catch(() => {});
+    }
+    setCopiedBank(true);
+    setTimeout(() => setCopiedBank(false), 1800);
   };
 
   const chipMaskClass =
@@ -815,7 +825,7 @@ export default function ProjectNhaKhoMienNam() {
                       </div>
                       <div>
                         <div className="pkb-doc-title">Bảng Chào Giá Trọn Gói VITHA CONS (395,57 triệu VAT 8%)</div>
-                        <div className="pkb-doc-meta">BG 06/BGVT-2026 · 7 trang (kèm Thông số 12%, 04 Tùy chọn, 3D 1:1 &amp; BV-01/BV-02 A3)</div>
+                        <div className="pkb-doc-meta">BG 06/BGVT-2026 · 3 trang A4 chuẩn in (11 hạng mục, 04 Tùy chọn, Kiểm toán 12%, STK BIDV &amp; Ký Giám đốc)</div>
                       </div>
                     </div>
                     <div className="pkb-doc-actions">
@@ -830,6 +840,38 @@ export default function ProjectNhaKhoMienNam() {
                       <a
                         href="/du-an/nha-kho-4x40-mien-nam/Bao_Gia_Nha_Kho_12x4.4m_Mien_Nam_VITHACONS.pdf"
                         download="Bao_Gia_Nha_Kho_12x4.4m_Mien_Nam_VITHACONS.pdf"
+                        className="pkb-btn pkb-btn-outline pkb-btn-sm"
+                      >
+                        Tải về
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="pkb-doc-row">
+                    <div className="pkb-doc-top">
+                      <div className="pkb-doc-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <div className="pkb-doc-title">Báo Cáo Phương Án Thiết Kế Kỹ Thuật &amp; Tổng Dự Toán</div>
+                        <div className="pkb-doc-meta">BC-06/2026 · 3 trang A4 (Tóm tắt điều hành, Phân khu 40m, Kiểm toán TCVN, Tổng hợp 11 hạng mục &amp; 3D)</div>
+                      </div>
+                    </div>
+                    <div className="pkb-doc-actions">
+                      <a
+                        href="/du-an/nha-kho-4x40-mien-nam/Bao_Cao_Phuong_An_Nha_Kho_12x4.4m_VITHACONS.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pkb-btn pkb-btn-outline pkb-btn-sm"
+                      >
+                        Xem PDF
+                      </a>
+                      <a
+                        href="/du-an/nha-kho-4x40-mien-nam/Bao_Cao_Phuong_An_Nha_Kho_12x4.4m_VITHACONS.pdf"
+                        download="Bao_Cao_Phuong_An_Nha_Kho_12x4.4m_VITHACONS.pdf"
                         className="pkb-btn pkb-btn-outline pkb-btn-sm"
                       >
                         Tải về
@@ -906,18 +948,20 @@ export default function ProjectNhaKhoMienNam() {
 
                 <section className="pkb-card">
                   <div className="pkb-card-head">
-                    <h2 className="pkb-card-title">Đầu mối phụ trách kỹ thuật</h2>
+                    <h2 className="pkb-card-title">Thông tin pháp nhân &amp; Chuyển khoản thanh toán</h2>
                   </div>
                   <div className="pkb-contact-row">
                     <div>
-                      <div className="pkb-dl-k">Đơn vị thi công</div>
-                      <div className="pkb-dl-v">Công ty TNHH CKXD TM Việt Thành (VITHA CONS)</div>
+                      <div className="pkb-dl-k">Đơn vị thi công · MST</div>
+                      <div className="pkb-dl-v">Công Ty TNHH Cơ Khí Xây Dựng Thương Mại Việt Thành (VITHA CONS)</div>
+                      <div className="pkb-dl-sub">MST: 3702556996-001 · VP: ML127 - Khu Đô Thị Ecocity Premia – P. Tân An – Đắk Lắk</div>
                     </div>
                   </div>
                   <div className="pkb-contact-row">
                     <div>
-                      <div className="pkb-dl-k">Đại diện / Hotline &amp; Zalo</div>
-                      <div className="pkb-dl-v">Lê Quang Khải · {PHONE_DISPLAY}</div>
+                      <div className="pkb-dl-k">Đại diện pháp luật / Hotline &amp; Zalo</div>
+                      <div className="pkb-dl-v">Ông Lê Quang Khải (Giám Đốc) · {PHONE_DISPLAY}</div>
+                      <div className="pkb-dl-sub">Email: vietthanh.me.con@gmail.com · Website: vithacon.vn</div>
                     </div>
                     <button
                       type="button"
@@ -925,6 +969,20 @@ export default function ProjectNhaKhoMienNam() {
                       onClick={handleCopyPhone}
                     >
                       {copiedPhone ? 'Đã sao chép' : 'Sao chép SĐT'}
+                    </button>
+                  </div>
+                  <div className="pkb-contact-row">
+                    <div>
+                      <div className="pkb-dl-k">Tài khoản thanh toán chính thức</div>
+                      <div className="pkb-dl-v">STK: {BANK_ACC_RAW} · BIDV – Chi nhánh Đông Sài Gòn</div>
+                      <div className="pkb-dl-sub">Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (Chủ TK: Cty TNHH CKXD TM Việt Thành)</div>
+                    </div>
+                    <button
+                      type="button"
+                      className={`pkb-copy-btn ${copiedBank ? 'is-copied' : ''}`}
+                      onClick={handleCopyBank}
+                    >
+                      {copiedBank ? 'Đã sao chép' : 'Sao chép STK'}
                     </button>
                   </div>
                 </section>
@@ -967,7 +1025,16 @@ export default function ProjectNhaKhoMienNam() {
                 className="pkb-btn pkb-btn-outline"
                 style={{ width: '100%' }}
               >
-                Mở Báo giá PDF (7 trang A3)
+                Mở Báo giá PDF (3 trang A4)
+              </a>
+              <a
+                href="/du-an/nha-kho-4x40-mien-nam/Bao_Cao_Phuong_An_Nha_Kho_12x4.4m_VITHACONS.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pkb-btn pkb-btn-outline"
+                style={{ width: '100%' }}
+              >
+                Mở Báo cáo Phương án (3 trang A4)
               </a>
               <a
                 href="/du-an/nha-kho-4x40-mien-nam/Ban_Ve_Thiet_Ke_BV01_BV04_Nha_Kho_4.4x40m.pdf"
@@ -993,7 +1060,7 @@ export default function ProjectNhaKhoMienNam() {
 
         {/* Footer */}
         <footer className="pkb-footer">
-          <span>Công ty TNHH CKXD TM Việt Thành (VITHA CONS) · MST: 3702556996</span>
+          <span>Công Ty TNHH Cơ Khí Xây Dựng Thương Mại Việt Thành (VITHA CONS) · MST: 3702556996-001 · VP: ML127 Ecocity Premia, P. Tân An, Đắk Lắk</span>
           <Link to="/" className="pkb-footer-link">
             Trang chủ vithacon.vn
           </Link>
