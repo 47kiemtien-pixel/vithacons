@@ -686,32 +686,7 @@ export default function NhaKho3DViewer({
             }
           }
         }
-        const addStorageRack = (zCenter) => {
-          const g = new THREE.Group();
-          g.position.set(1.62, 0.0, zCenter);
-          const rw = 0.72; const rl = 2.40; const rh = 2.35;
-          for (const rx of [-rw / 2, rw / 2]) {
-            for (const rz of [-rl / 2, rl / 2]) {
-              addEdgedMesh(g, new THREE.BoxGeometry(0.05, rh, 0.05), MAT.rackSteel, null).position.set(rx, rh / 2, rz);
-            }
-          }
-          for (const sy of [0.18, 1.15, 2.05]) {
-            for (const rx of [-rw / 2, rw / 2]) {
-              addEdgedMesh(g, new THREE.BoxGeometry(0.04, 0.07, rl), MAT.rackOrange, null).position.set(rx, sy, 0);
-            }
-            const deck = new THREE.Mesh(new THREE.BoxGeometry(rw - 0.04, 0.03, rl - 0.04), MAT.concreteCurb);
-            deck.position.set(0, sy + 0.02, 0);
-            g.add(deck);
-            for (const bz of [-0.72, 0.0, 0.72]) {
-              const bh = sy > 1.8 ? 0.42 : 0.56;
-              addEdgedMesh(g, new THREE.BoxGeometry(0.54, bh, 0.58), MAT.boxCard, MAT.edgeLight).position.set(0, sy + 0.04 + bh / 2, bz);
-            }
-          }
-          interiorGroup.add(g);
-        };
-        addStorageRack(2.6);
-        addStorageRack(5.6);
-        addStorageRack(8.8);
+        // Clean empty warehouse interior (NO storage racks per client — IP54 DB Box only)
         addEdgedMesh(interiorGroup, new THREE.BoxGeometry(0.32, 0.44, 0.14), MAT.dbPanel, MAT.edgeMain).position.set(-1.35, 1.55, 11.82);
 
         // 2. PARAMETRIC WAREHOUSE VARIANT GENERATOR: PA1 (12% CHỐT) & PA2 (20% PHÁC THẢO)
