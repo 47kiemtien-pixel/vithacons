@@ -9,10 +9,13 @@ const PHONE_RAW = '0972524799';
 const BANK_ACC_RAW = '6720580652';
 
 const CAM_OPTIONS = [
-  { id: 'hero', label: 'Tổng thể 4,4×40m' },
-  { id: 'kho', label: 'Cận cảnh Kho 12×4,4m' },
-  { id: 'gate', label: 'Cổng & Sân ô tô' },
-  { id: 'side', label: 'Mặt đứng dọc 40m' },
+  { id: 'hero', label: 'Flycam 4,4×40m' },
+  { id: 'gate', label: 'Từ ngoài cổng' },
+  { id: 'walkway', label: 'Lối đi & Vườn' },
+  { id: 'kho', label: 'Mặt tiền Kho & WC' },
+  { id: 'interior', label: 'Nội thất lòng kho' },
+  { id: 'caryard', label: 'Sân ô tô & Cổng' },
+  { id: 'rear', label: 'Mặt hậu dốc 12%' },
 ];
 
 const TIMELINE_STEPS = [
@@ -38,7 +41,7 @@ const TIMELINE_STEPS = [
     days: 'Ngày 12 – 19',
     status: 'pending',
     statusLabel: 'Song song xưởng',
-    desc: 'Dựng 08 cột □100×100×1,4mm (sơn 2K Jotun), 04 kèo ngang & 02 dầm dọc 60×120×2,5mm đua công-xôn hiên 1,2m, 14 xà gồ 40×80×1,4mm (bỏ giằng chữ X), lợp tôn lạnh 0,45mm cán xốp chống nóng dốc 12% & máng xối tôn 0,4mm U300.',
+    desc: 'Dựng 08 cột □100×100×1,4mm (sơn 2K Jotun), 04 kèo ngang & 02 dầm dọc 60×120×2,5mm đua công-xôn hiên 1,2m, 14 xà gồ 40×80×1,4mm, lợp tôn lạnh 0,45mm cán xốp chống nóng dốc 12% & máng xối tôn 0,4mm U300.',
   },
   {
     step: 4,
@@ -54,7 +57,7 @@ const TIMELINE_STEPS = [
     days: 'Ngày 26 – 31',
     status: 'pending',
     statusLabel: 'Mốc Đợt 3',
-    desc: 'Hoàn thiện WC 1,0×2,0m (mái BTCT +2,50m chống thấm, hầm tự hoại 1,5m³, không bồn nước), đổ lối đi BT 1,2×18m, bó vỉa vườn 37,4md, đổ sân ô tô BTXM M150 4,4×10m và dựng 02 trụ + cổng sắt 2 cánh 3,6×2,2m.',
+    desc: 'Hoàn thiện WC 1,0×2,0m (mái BTCT +2,50m chống thấm, hầm tự hoại 1,5m³, cấp nước PPR trực tiếp), đổ lối đi BT 1,2×18m, bó vỉa vườn 37,4md, đổ sân ô tô BTXM M150 4,4×10m và dựng 02 trụ + cổng sắt 2 cánh 3,6×2,2m.',
   },
   {
     step: 6,
@@ -100,7 +103,7 @@ const CAD_DRAWINGS = [
   {
     code: 'BV-02',
     name: 'Kiến trúc mặt tiền, Chế tạo khung thép nhà kho 12×4,4m & BOM thép',
-    desc: 'Mặt tiền khớp 1.800 + 1.600 (cửa lùa) + 1.000 (WC) = 4.400mm, chế tạo 4 trục □100×100×1,4, 14 xà gồ 40×80×1,4 (bỏ giằng X), công-xôn hiên 1,2m, gờ gạch 350mm & BOM 798,4 kg.',
+    desc: 'Mặt tiền khớp 1.800 + 1.600 (cửa lùa) + 1.000 (WC) = 4.400mm, chế tạo 4 trục □100×100×1,4, 14 xà gồ 40×80×1,4, công-xôn hiên 1,2m, gờ gạch 350mm & BOM 798,4 kg.',
     img: '/du-an/nha-kho-4x40-mien-nam/bv02.jpg',
     pdf: '/du-an/nha-kho-4x40-mien-nam/Ban_Ve_Thiet_Ke_BV01_BV04_Nha_Kho_4.4x40m.pdf#page=2',
   },
@@ -114,7 +117,7 @@ const CAD_DRAWINGS = [
   {
     code: 'BV-04',
     name: 'Hệ thống Điện chiếu sáng, Cấp nước trực tiếp & Thoát mưa ngầm 40m',
-    desc: '04 đèn kho 50W, tủ IP54 có RCBO 30mA + SPD + tiếp địa, cấp PPR trực tiếp (không bồn nước), máng xối tôn 0,4mm U300 & tuyến ngầm Ø114 + 3 hố ga.',
+    desc: '04 đèn kho 50W, tủ IP54 có RCBO 30mA + SPD + tiếp địa, cấp nước sạch PPR trực tiếp vào WC, máng xối tôn 0,4mm U300 & tuyến ngầm Ø114 + 3 hố ga.',
     img: '/du-an/nha-kho-4x40-mien-nam/bv04.jpg',
     pdf: '/du-an/nha-kho-4x40-mien-nam/Ban_Ve_Thiet_Ke_BV01_BV04_Nha_Kho_4.4x40m.pdf#page=4',
   },
@@ -158,8 +161,8 @@ const ALBUM_PHOTOS = [
   {
     code: '05/12',
     tag: 'Phối cảnh thực tế · Nội thất kho',
-    name: 'Nội thất lòng kho trống 12,0 × 4,4 m & tường gạch cuối nhà sơn tô hoàn thiện',
-    desc: 'Nền bê tông M200 xoa phẳng (52,8 m² trống hoàn toàn không kệ), khung thép 08 cột □100×100×1,4mm & 14 xà gồ 40×80×1,4mm (bỏ giằng chữ X), tường gạch phía cuối nhà (+4,58m) tô trát sơn hoàn thiện sáng sạch và 04 đèn LED 50W.',
+    name: 'Nội thất lòng kho 12,0 × 4,4 m & tường gạch cuối nhà sơn tô hoàn thiện',
+    desc: 'Không gian lòng kho 52,8 m² rộng thoáng với nền bê tông M200 xoa phẳng, hệ khung thép 08 cột □100×100×1,4mm & 14 xà gồ 40×80×1,4mm sơn 2K xám than, tường gạch phía cuối nhà (+4,58m) tô trát sơn hoàn thiện sáng sạch và 04 đèn LED 50W.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/05.jpg',
     pdf: `${ALBUM_PDF_URL}#page=6`,
   },
@@ -190,8 +193,8 @@ const ALBUM_PHOTOS = [
   {
     code: '09/12',
     tag: 'Kỹ thuật 3D · Cắt mở kết cấu',
-    name: 'Mặt cắt 3D mở mái & vách lộ khung thép □100×100×1,4 (không giằng X)',
-    desc: 'Cắt mở nửa mái tôn Anthracite và vách Panel trái giúp kiểm tra trực diện 08 cột □100×100×1,4mm, kèo & dầm 60×120×2,5mm, 14 xà gồ 40×80×1,4mm (bỏ giằng X) và tường cuối kho tô sơn hoàn thiện.',
+    name: 'Mặt cắt 3D mở mái & vách lộ khung thép □100×100×1,4',
+    desc: 'Cắt mở nửa mái tôn Anthracite và vách Panel trái giúp quan sát trực diện 08 cột □100×100×1,4mm, kèo & dầm 60×120×2,5mm, 14 xà gồ 40×80×1,4mm và tường cuối kho tô sơn hoàn thiện.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/09.jpg',
     pdf: `${ALBUM_PDF_URL}#page=10`,
   },
@@ -199,7 +202,7 @@ const ALBUM_PHOTOS = [
     code: '10/12',
     tag: 'Kỹ thuật 3D · Khung thép thuần',
     name: 'Cận cảnh hệ khung thép tiền chế 4 trục, bản mã & 14 xà gồ 40×80×1,4',
-    desc: 'Chế độ khung thuần (Frame-Only) soi chi tiết 08 cột hộp □100×100×1,4mm bắt 32 bu-lông neo M16-8.8 bản mã PL220×220×10, kèo dốc 12%, 14 xà gồ ngang 40×80×1,4mm (không giằng X) và trụ chống hiên trên mái BTCT WC.',
+    desc: 'Chế độ khung thuần (Frame-Only) thể hiện chi tiết 08 cột hộp □100×100×1,4mm bắt 32 bu-lông neo M16-8.8 bản mã PL220×220×10, kèo dốc 12%, 14 xà gồ ngang 40×80×1,4mm và trụ chống hiên trên mái BTCT WC.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/10.jpg',
     pdf: `${ALBUM_PDF_URL}#page=11`,
   },
@@ -215,7 +218,7 @@ const ALBUM_PHOTOS = [
     code: '12/12',
     tag: 'Kỹ thuật 3D · Chi tiết hiên & WC',
     name: 'Cận cảnh cắt mở nút giao hiên đua 1,2 m, mái WC BTCT & thoát nước',
-    desc: 'Soi kỹ liên kết công-xôn hiên đua 1,2m, thanh chống xiên trái 45°, trụ chống phải bắt trên bản mã mái BTCT WC +2,50m (không bồn nước), ống xả Ø90 về HG1 và ray trượt cửa lùa.',
+    desc: 'Thể hiện chi tiết liên kết công-xôn hiên đua 1,2m, thanh chống xiên trái 45°, trụ chống phải bắt trên bản mã mái BTCT WC +2,50m, máng xối tôn 0,4mm, ống xả Ø90 về HG1 và ray trượt cửa lùa.',
     img: '/du-an/nha-kho-4x40-mien-nam/album/12.jpg',
     pdf: `${ALBUM_PDF_URL}#page=13`,
   },
@@ -234,7 +237,7 @@ const SPEC_ROWS = [
   },
   {
     k: 'Khung thép kho & mái tôn 1 chiều (Dốc 12%)',
-    v: '08 cột □100×100×1,4 · Kèo/Dầm 60×120×2,5 · 14 xà gồ 40×80×1,4 · Bỏ giằng X (+3,00 / +3,14 / +4,58m)',
+    v: '08 cột □100×100×1,4 · Kèo/Dầm 60×120×2,5 · 14 xà gồ 40×80×1,4 (Cao +3,00 / +3,14 / +4,58m)',
     sub: 'Tổng thép 798,4 kg (+5% HH), sơn 2K Jotun (53,2 m²); sóng tôn chạy dọc 13,2m, xà gồ ngang 4,4m; tôn lạnh 0,45mm cán xốp chống nóng (59,2 m²).',
   },
   {
@@ -244,7 +247,7 @@ const SPEC_ROWS = [
   },
   {
     k: 'WC 1,0×2,0m, lối đi & bó vỉa vườn hoa',
-    v: 'WC xây gạch đỏ 1×2m (mái BTCT +2,50m chống thấm, hầm tự hoại 1,5m³ — không bồn nước)',
+    v: 'WC xây gạch đỏ 1×2m (mái BTCT +2,50m chống thấm, hầm tự hoại 1,5m³, cấp nước PPR trực tiếp)',
     sub: 'Lối đi bê tông giữa 1,2×18m (21,6 m², dày 10cm) + 37,4 md bó vỉa gạch 100mm giữ đất vườn trái 2,2m & phải 1,0m.',
   },
   {
@@ -268,7 +271,7 @@ const OPTION_DELTAS = [
 
 export default function ProjectNhaKhoMienNam() {
   const [roofMode, setRoofMode] = useState('full');
-  const [wallMode, setWallMode] = useState('cut');
+  const [wallMode, setWallMode] = useState('full');
   const [camPreset, setCamPreset] = useState('hero');
   const [camTrigger, setCamTrigger] = useState(0);
   const [showDims, setShowDims] = useState(false);
@@ -419,7 +422,7 @@ export default function ProjectNhaKhoMienNam() {
           <div className="pkb-eyebrow">BG 06/BGVT-2026 · Khu vực Miền Nam · Khu đất 4,4 × 40 m (176 m²)</div>
           <h1 className="pkb-title">Nhà kho 12 × 4,4 m &amp; Sân vườn, WC, Sân ô tô</h1>
           <p className="pkb-subtitle">
-            Mô hình 3D tỷ lệ thật 1:1 &amp; Bộ 08 ảnh Phối cảnh Thực tế ban ngày (Bảng màu Hiện Đại Ấm Miền Nam — Mái Anthracite 12% +4,58m · Panel kem ấm), kèm bản vẽ A3 &amp; báo giá trọn gói VITHA CONS.
+            Mô hình 3D phối cảnh thực tế tỷ lệ 1:1 xoay 360° &amp; Bộ 12 ảnh góc chụp chi tiết (Mái Anthracite dốc 12% +4,58m · Panel kem ấm), kèm bản vẽ A3 &amp; báo giá trọn gói VITHA CONS.
           </p>
         </section>
 
