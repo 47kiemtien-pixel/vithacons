@@ -421,51 +421,45 @@ function createTextures(THREE) {
     }
   }, 4, 2, true);
 
-  // 4. Warm Cream Vertically-Ribbed EPS Panel (Albedo + Matching Real Bump Map!)
+  // 4. Warm Cream SMOOTH FLAT EPS Panel (1.0m modular panels with crisp thin interlocking seams!)
   const makePanelTex = (isBump) => {
     const c = document.createElement('canvas');
     c.width = 512;
     c.height = 256;
     const ctx = c.getContext('2d');
-    const nRibs = 16;
-    const rw = 512 / nRibs;
+    const nPanels = 2;
+    const pw = 512 / nPanels;
     if (!isBump) {
-      ctx.fillStyle = '#ebe5d9';
+      ctx.fillStyle = '#ede8dd';
       ctx.fillRect(0, 0, 512, 256);
-      for (let i = 0; i < nRibs; i++) {
-        const x = i * rw;
-        const grad = ctx.createLinearGradient(x, 0, x + rw, 0);
-        grad.addColorStop(0.0, '#c6bfb0');
-        grad.addColorStop(0.10, '#f3eee4');
-        grad.addColorStop(0.42, '#ebe5d9');
-        grad.addColorStop(0.50, '#cbc4b5');
-        grad.addColorStop(0.58, '#f2ede3');
-        grad.addColorStop(0.92, '#e4ded2');
-        grad.addColorStop(1.0, '#c4bdb0');
+      for (let i = 0; i < nPanels; i++) {
+        const x = i * pw;
+        // Subtle matte sheen across each flat 1.0m EPS sandwich sheet
+        const grad = ctx.createLinearGradient(x, 0, x + pw, 0);
+        grad.addColorStop(0.0, '#c8c1b3');
+        grad.addColorStop(0.014, '#f5f1e8');
+        grad.addColorStop(0.06, '#ede8dd');
+        grad.addColorStop(0.95, '#e9e4d8');
+        grad.addColorStop(0.988, '#ded8cb');
+        grad.addColorStop(1.0, '#c6bfb1');
         ctx.fillStyle = grad;
-        ctx.fillRect(x, 0, rw, 256);
+        ctx.fillRect(x, 0, pw, 256);
       }
     } else {
-      ctx.fillStyle = '#808080';
+      ctx.fillStyle = '#c8c8c8';
       ctx.fillRect(0, 0, 512, 256);
-      for (let i = 0; i < nRibs; i++) {
-        const x = i * rw;
-        const grad = ctx.createLinearGradient(x, 0, x + rw, 0);
-        grad.addColorStop(0.0, '#383838');
-        grad.addColorStop(0.12, '#d8d8d8');
-        grad.addColorStop(0.42, '#c8c8c8');
-        grad.addColorStop(0.50, '#444444');
-        grad.addColorStop(0.58, '#d8d8d8');
-        grad.addColorStop(0.92, '#c6c6c6');
-        grad.addColorStop(1.0, '#383838');
-        ctx.fillStyle = grad;
-        ctx.fillRect(x, 0, rw, 256);
+      for (let i = 0; i < nPanels; i++) {
+        const x = i * pw;
+        ctx.fillStyle = '#525252';
+        ctx.fillRect(x, 0, 3, 256);
+        ctx.fillStyle = '#e0e0e0';
+        ctx.fillRect(x + 3, 0, 3, 256);
       }
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(3.2, 1);
+    tex.repeat.set(1.0, 1);
     tex.anisotropy = 8;
     if (!isBump) tex.encoding = THREE.sRGBEncoding;
     return tex;
@@ -969,8 +963,8 @@ export function buildPhotorealisticNhaKhoScene(THREE, renderer, scene, isSmallMo
     steelSec:     new THREE.MeshStandardMaterial({ color: 0x22282f, roughness: 0.42, metalness: 0.44, envMapIntensity: 0.52 }),
     steelDark:    new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.38, metalness: 0.54, envMapIntensity: 0.58 }),
     steelGalv:    new THREE.MeshStandardMaterial({ color: 0x9aa2aa, roughness: 0.28, metalness: 0.80 }),
-    panelWall:    new THREE.MeshStandardMaterial({ map: T.panelAlbedo, bumpMap: T.panelBump, bumpScale: 0.038, roughness: 0.46, metalness: 0.10, envMapIntensity: 0.38 }),
-    panelDoor:    new THREE.MeshStandardMaterial({ map: T.panelAlbedo, bumpMap: T.panelBump, bumpScale: 0.028, roughness: 0.44, metalness: 0.12, envMapIntensity: 0.40 }),
+    panelWall:    new THREE.MeshStandardMaterial({ map: T.panelAlbedo, bumpMap: T.panelBump, bumpScale: 0.010, roughness: 0.42, metalness: 0.10, envMapIntensity: 0.38 }),
+    panelDoor:    new THREE.MeshStandardMaterial({ map: T.panelAlbedo, bumpMap: T.panelBump, bumpScale: 0.008, roughness: 0.40, metalness: 0.12, envMapIntensity: 0.40 }),
     roofTop:      new THREE.MeshStandardMaterial({ color: 0x262c32, roughness: 0.42, metalness: 0.38, envMapIntensity: 0.65, side: THREE.DoubleSide }),
     roofFoil:     new THREE.MeshStandardMaterial({ color: 0xc2c9d0, roughness: 0.36, metalness: 0.55, envMapIntensity: 0.68, side: THREE.DoubleSide }),
     flashing:     new THREE.MeshStandardMaterial({ color: 0x22272d, roughness: 0.40, metalness: 0.42, envMapIntensity: 0.58 }),
@@ -1333,12 +1327,7 @@ export function buildPhotorealisticNhaKhoScene(THREE, renderer, scene, isSmallMo
     addSteelBox(4.38, G.PURLIN_H, G.PURLIN_W, 0, yRoof(pz) - G.PURLIN_H * 0.5, pz, MAT.steelSec, pitchRad);
   }
 
-  // Side Wall Girts 40×40 + Door Jambs 40×80
-  for (const sx of [-1, 1]) {
-    for (const gy of [1.42, 2.62]) {
-      addBox(steelGrp, 0.04, 0.04, 11.86, sx * 2.11, gy, 6.00, MAT.steelSec);
-    }
-  }
+  // Door Jambs 40×80 & Door Header (side EPS Panel walls are self-supporting flush & clean inside!)
   for (const dx of [-0.42, 1.21]) {
     const hj = yRoof(11.94) - 0.20;
     addBox(steelGrp, 0.045, hj, 0.08, dx, hj * 0.5, 11.94, MAT.steelMain);
@@ -1359,12 +1348,9 @@ export function buildPhotorealisticNhaKhoScene(THREE, renderer, scene, isSmallMo
   addBox(interiorGrp, 0.34, 0.46, 0.15, -1.35, 1.55, 11.84, MAT.dbPanel);
   addBox(interiorGrp, 0.30, 0.42, 0.02, -1.35, 1.55, 11.765, MAT.stucco);
 
-  // Smooth Painted Rear Brick Masonry Wall (+4.584m) + Center Pilaster 200x200 (to rafter soffit) + Tie Beam +2.30m
+  // Smooth Painted Rear Brick Masonry Wall (+4.584m — completely flat plaster inside, concealed flush tie beam!)
   const rearH = yRoof(0.0);
-  const rearRafterSoffit = yRoof(0.16) - G.PURLIN_H - G.BEAM_H * 2;
   addBox(wallCommonGrp, 4.40, rearH, 0.14, 0, rearH * 0.5, 0.07, MAT.stucco);
-  addBox(wallCommonGrp, 0.20, rearRafterSoffit, 0.16, 0, rearRafterSoffit * 0.5, 0.15, MAT.stuccoTrim);
-  addBox(wallCommonGrp, 4.36, 0.20, 0.14, 0, 2.30, 0.14, MAT.stuccoTrim);
 
   // 350mm Waterproof Dark Grey Splash Curb around Side & Front Walls
   for (const sx of [-1, 1]) {
@@ -1383,10 +1369,10 @@ export function buildPhotorealisticNhaKhoScene(THREE, renderer, scene, isSmallMo
     sh.closePath();
     const geo = new THREE.ExtrudeGeometry(sh, { depth: G.PANEL_T, bevelEnabled: false });
     geo.rotateY(-Math.PI / 2);
-    // Normalize UV scale so vertical ribs match BoxGeometry walls identically!
+    // Normalize UV scale so flat 1.0m vertical panel joints match BoxGeometry walls cleanly!
     const uvAttr = geo.attributes.uv;
     for (let i = 0; i < uvAttr.count; i++) {
-      uvAttr.setXY(i, uvAttr.getX(i) * 0.26, uvAttr.getY(i) * 0.28);
+      uvAttr.setXY(i, uvAttr.getX(i) * 0.50, uvAttr.getY(i) * 0.28);
     }
     uvAttr.needsUpdate = true;
     const m = addMesh(target, geo, MAT.panelWall, true, true);

@@ -49,7 +49,7 @@ const TIMELINE_STEPS = [
     days: 'Ngày 20 – 25',
     status: 'pending',
     statusLabel: 'Bao che kho',
-    desc: 'Xây tường gạch đỏ cuối kho cao 4,58m (tường 100 + trụ giữa 200×200 + đà giằng +2,30m) tô trát & sơn hoàn thiện toàn bộ mặt trong nhà kho, xây gờ chân gạch 35cm tô Sika chống thấm, lắp vách Panel EPS 75mm (98,2 m²) và cửa lùa 2 cánh 1,6×2,2m.',
+    desc: 'Xây tường gạch đỏ cuối kho cao 4,58m (tường 100 có đà giằng BTCT âm tường 100×200 tại +2,30m) tô trát & sơn phẳng mịn hoàn thiện toàn bộ mặt trong nhà kho, xây gờ chân gạch 35cm tô Sika chống thấm, lắp vách Panel EPS phẳng 75mm (98,2 m²) và cửa lùa 2 cánh 1,6×2,2m.',
   },
   {
     step: 5,
@@ -242,8 +242,8 @@ const SPEC_ROWS = [
   },
   {
     k: 'Bao che Panel EPS 75mm & tường gạch cuối kho',
-    v: 'Panel EPS 75mm đặt 98,2 m² (trên gờ gạch 35cm chống thấm) + Tường cuối kho 20,15 m² (tô trát & sơn hoàn thiện trong kho)',
-    sub: 'Cửa lùa 2 cánh khung sắt/Panel 1.600 × 2.200 mm mở thẳng trục lối đi 1,2m (khớp 1,80 + 1,60 + 1,00 = 4,40m); tường gạch 100 + trụ giữa 200×200 + đà +2,30m.',
+    v: 'Panel EPS phẳng 75mm đặt 98,2 m² (trên gờ gạch 35cm chống thấm) + Tường cuối kho 20,15 m² (tô trát & sơn phẳng mịn mặt trong)',
+    sub: 'Cửa lùa 2 cánh khung sắt/Panel 1.600 × 2.200 mm mở thẳng trục lối đi 1,2m (khớp 1,80 + 1,60 + 1,00 = 4,40m); tường gạch 100 có đà giằng BTCT âm tường 100×200 (+2,30m).',
   },
   {
     k: 'WC 1,0×2,0m, lối đi & bó vỉa vườn hoa',
@@ -381,7 +381,7 @@ export default function ProjectNhaKhoMienNam() {
       : '';
 
   return (
-    <div className="pkb-page">
+    <div className="pkb-page" style={{ paddingBottom: '24px' }}>
       {/* 1. Sticky Top Bar */}
       <header className="pkb-topbar">
         <div className="pkb-topbar-inner">
@@ -396,22 +396,6 @@ export default function ProjectNhaKhoMienNam() {
               <span className="pkb-status-dot" aria-hidden="true" />
               Dốc mái 12%
             </span>
-            <div className="pkb-topbar-cta-desktop">
-              <a href={`tel:${PHONE_RAW}`} className="pkb-btn pkb-btn-outline pkb-btn-sm">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                {PHONE_DISPLAY}
-              </a>
-              <a
-                href={`https://zalo.me/${PHONE_RAW}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pkb-btn pkb-btn-primary pkb-btn-sm"
-              >
-                Nhắn Zalo kỹ sư
-              </a>
-            </div>
           </div>
         </div>
       </header>
@@ -1069,29 +1053,6 @@ export default function ProjectNhaKhoMienNam() {
           </Link>
         </footer>
       </main>
-
-      {/* Mobile Sticky Bottom Contact Bar */}
-      <div className="pkb-mobile-bottom" role="region" aria-label="Liên hệ nhanh VITHA CONS">
-        <div className="pkb-mobile-bottom-inner">
-          <a href={`tel:${PHONE_RAW}`} className="pkb-btn pkb-btn-outline">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            Gọi kỹ sư
-          </a>
-          <a
-            href={`https://zalo.me/${PHONE_RAW}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pkb-btn pkb-btn-primary"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-            </svg>
-            Nhắn Zalo
-          </a>
-        </div>
-      </div>
 
       {/* Unified Lightbox Modal (CAD Drawings + 12-Shot 3D Photo Album) */}
       {lightboxState !== null && lightboxItem && (
