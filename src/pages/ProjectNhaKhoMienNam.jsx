@@ -691,7 +691,6 @@ export default function ProjectNhaKhoMienNam() {
                           {p.tag}
                         </div>
                         <h3 className="pkb-drawing-name">{p.name}</h3>
-                        <p className="pkb-drawing-desc">{p.desc}</p>
                       </div>
                     </article>
                   ))}
@@ -1073,9 +1072,6 @@ export default function ProjectNhaKhoMienNam() {
               </svg>
             </button>
           </div>
-          {lightboxState.source === 'album' && (
-            <div className="pkb-lightbox-caption">{lightboxItem.desc}</div>
-          )}
           <div className="pkb-lightbox-body">
             <img
               src={lightboxItem.img}

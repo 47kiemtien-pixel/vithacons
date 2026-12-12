@@ -467,29 +467,57 @@ function createTextures(THREE) {
   const panelAlbedo = makePanelTex(false);
   const panelBump = makePanelTex(true);
 
-  // 5. Crisp Concrete Slab Textures (Walkway tiled, CarYard expansion joints, Warehouse troweled)
-  const makeConcrete = (repX, repY, hex, jointDiv, lineAlpha) => makeTex(512, (ctx, S) => {
-    const rng = createRng(705 + jointDiv);
-    ctx.fillStyle = hex;
+  // 5. Authentic Seamless Monolithic Poured Concrete (ZERO ceramic tile/grid lines!)
+  const makeConcrete = (repX, repY, baseHex, seed, mottlingAlpha = 0.08) => makeTex(512, (ctx, S) => {
+    const rng = createRng(seed);
+    ctx.fillStyle = baseHex;
     ctx.fillRect(0, 0, S, S);
-    for (let i = 0; i < 4500; i++) {
-      ctx.fillStyle = rng() > 0.5 ? 'rgba(255,253,248,0.05)' : 'rgba(92,88,80,0.05)';
-      ctx.fillRect(rng() * S, rng() * S, 2, 2);
-    }
-    if (jointDiv > 0) {
-      const step = S / jointDiv;
-      ctx.strokeStyle = `rgba(110,108,102,${lineAlpha})`;
-      ctx.lineWidth = 3;
-      for (let p = 0; p <= S; p += step) {
-        ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(S, p); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, S); ctx.stroke();
+    // Soft organic poured-cement trowel clouds (wrap seamlessly across edges)
+    for (let i = 0; i < 140; i++) {
+      const cx = rng() * S, cy = rng() * S, r = 24 + rng() * 68;
+      const lighter = rng() > 0.48;
+      const col0 = lighter ? `rgba(245,242,235,${mottlingAlpha})` : `rgba(104,100,93,${mottlingAlpha * 1.15})`;
+      const col1 = lighter ? 'rgba(245,242,235,0)' : 'rgba(104,100,93,0)';
+      for (const ox of [-S, 0, S]) {
+        for (const oy of [-S, 0, S]) {
+          const px = cx + ox, py = cy + oy;
+          if (px + r < 0 || px - r > S || py + r < 0 || py - r > S) continue;
+          const g = ctx.createRadialGradient(px, py, 0, px, py, r);
+          g.addColorStop(0, col0);
+          g.addColorStop(1, col1);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
+    }
+    // Fine brushed sand-cement aggregate micro-grain
+    for (let i = 0; i < 9000; i++) {
+      const t = rng();
+      ctx.fillStyle = t < 0.45
+        ? 'rgba(255,253,248,0.065)'
+        : t < 0.85
+          ? 'rgba(84,80,74,0.068)'
+          : 'rgba(60,57,52,0.085)';
+      ctx.fillRect(rng() * S, rng() * S, 2, 2);
     }
   }, repX, repY);
 
-  const concreteKho = makeConcrete(1, 3, '#cbc7bf', 2, 0.28);
-  const concreteWalk = makeConcrete(1, 15, '#cbc8c0', 2, 0.34);
-  const concreteYard = makeConcrete(2, 4, '#cfcbc4', 1, 0.26);
+  const concreteBump = makeTex(256, (ctx, S) => {
+    const rng = createRng(718);
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, S, S);
+    for (let i = 0; i < 7500; i++) {
+      const v = 96 + Math.floor(rng() * 64);
+      ctx.fillStyle = `rgb(${v},${v},${v})`;
+      ctx.fillRect(rng() * S, rng() * S, 2, 2);
+    }
+  }, 5, 10, true);
+
+  const concreteKho  = makeConcrete(2, 5, '#b6b7b4', 711, 0.085);
+  const concreteWalk = makeConcrete(1, 10, '#adaeab', 712, 0.115);
+  const concreteYard = makeConcrete(3, 6, '#abaead', 713, 0.115);
 
   // 6. Dark Rich Garden Soil/Turf Under-Base (under 4,200 3D instanced grass tufts!)
   const lawnBase = makeTex(256, (ctx, S) => {
@@ -505,7 +533,7 @@ function createTextures(THREE) {
 
   return {
     meadowAlbedo, asphaltAlbedo, stuccoAlbedo, stuccoBump,
-    panelAlbedo, panelBump, concreteKho, concreteWalk, concreteYard, lawnBase,
+    panelAlbedo, panelBump, concreteKho, concreteWalk, concreteYard, concreteBump, lawnBase,
   };
 }
 
@@ -954,9 +982,9 @@ export function buildPhotorealisticNhaKhoScene(THREE, renderer, scene, isSmallMo
     stuccoTrim:   new THREE.MeshStandardMaterial({ map: T.stuccoAlbedo, color: 0xebe6dd, bumpMap: T.stuccoBump, bumpScale: 0.012, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.35 }),
     plinth:       new THREE.MeshStandardMaterial({ color: 0x50555a, roughness: 0.86, metalness: 0.02, envMapIntensity: 0.35 }),
     pillarCap:    new THREE.MeshStandardMaterial({ color: 0x454b52, roughness: 0.64, metalness: 0.12, envMapIntensity: 0.45 }),
-    concreteKho:  new THREE.MeshStandardMaterial({ map: T.concreteKho, roughness: 0.58, metalness: 0.03, envMapIntensity: 0.35 }),
-    concreteWalk: new THREE.MeshStandardMaterial({ map: T.concreteWalk, roughness: 0.82, metalness: 0.02, envMapIntensity: 0.3 }),
-    concreteYard: new THREE.MeshStandardMaterial({ map: T.concreteYard, roughness: 0.84, metalness: 0.02, envMapIntensity: 0.3 }),
+    concreteKho:  new THREE.MeshStandardMaterial({ map: T.concreteKho, bumpMap: T.concreteBump, bumpScale: 0.008, roughness: 0.54, metalness: 0.02, envMapIntensity: 0.34 }),
+    concreteWalk: new THREE.MeshStandardMaterial({ map: T.concreteWalk, bumpMap: T.concreteBump, bumpScale: 0.018, roughness: 0.86, metalness: 0.01, envMapIntensity: 0.28 }),
+    concreteYard: new THREE.MeshStandardMaterial({ map: T.concreteYard, bumpMap: T.concreteBump, bumpScale: 0.018, roughness: 0.88, metalness: 0.01, envMapIntensity: 0.28 }),
     lawnBase:     new THREE.MeshStandardMaterial({ map: T.lawnBase, roughness: 0.96, metalness: 0.0, envMapIntensity: 0.25 }),
     fenceGhost:   new THREE.MeshStandardMaterial({ color: 0xbcb6aa, transparent: true, opacity: 0.14, roughness: 0.85, depthWrite: false }),
     steelMain:    new THREE.MeshStandardMaterial({ color: 0x1b2025, roughness: 0.40, metalness: 0.48, envMapIntensity: 0.55 }),
