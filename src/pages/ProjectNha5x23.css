@@ -194,6 +194,39 @@
   margin: 2px 0 0;
 }
 
+.p523-pdf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.p523-pdf-card {
+  background: var(--p523-surface);
+  border: 1px solid var(--p523-border-strong);
+  border-top: 3px solid var(--p523-primary);
+  border-radius: var(--p523-radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.p523-pdf-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--p523-ink);
+  line-height: 1.32;
+}
+.p523-pdf-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.p523-pdf-actions a {
+  flex: 1 1 auto;
+}
+
 .p523-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -312,6 +345,7 @@
 
 @media (max-width: 900px) {
   .p523-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p523-pdf-grid { grid-template-columns: 1fr; }
   .p523-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {

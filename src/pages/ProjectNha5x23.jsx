@@ -80,6 +80,30 @@ const RENDERS_3D = [
   },
 ];
 
+const CLIENT_PDFS = [
+  {
+    tag: 'PDF A4 · 3 trang',
+    title: 'Báo cáo Phương án Thiết kế 2D & 3D',
+    desc: 'Phân khu 13m + 8m + 2m, so sánh PA1/PA2, quy cách M&E và phối cảnh 3D chuẩn nhận diện VITHA CONS (Mẫu D).',
+    url: `${BASE}/Bao_Cao_Phuong_An_Thiet_Ke_Nha_5x23m_VITHACONS.pdf`,
+    filename: 'Bao_Cao_Phuong_An_Thiet_Ke_Nha_5x23m_VITHACONS.pdf',
+  },
+  {
+    tag: 'PDF A3 · 13 trang',
+    title: 'Album 12 Góc Phối Cảnh 3D HD',
+    desc: 'Trang mục lục 4×3 + 12 trang phối cảnh ngoại thất ngày/hoàng hôn/tối, nội thất từng phòng & mặt cắt dọc 23m.',
+    url: `${BASE}/Album_Anh_Phoi_Canh_3D_Nha_5x23m_VITHACONS.pdf`,
+    filename: 'Album_Anh_Phoi_Canh_3D_Nha_5x23m_VITHACONS.pdf',
+  },
+  {
+    tag: 'PDF A3 · 4 tờ CAD',
+    title: 'Hồ sơ Bản vẽ Kỹ thuật 2D (BV-01 → BV-04)',
+    desc: 'Đủ 4 tờ A3 Vector đóng khung tên Logo HD VITHA CONS: mặt bằng trệt, gác PA1/PA2, mặt cắt A-A & điện nước.',
+    url: `${BASE}/Ho_So_Ban_Ve_2D_Nha_5x23m_VITHACONS.pdf`,
+    filename: 'Ho_So_Ban_Ve_2D_Nha_5x23m_VITHACONS.pdf',
+  },
+];
+
 const CAD_SHEETS = [
   {
     code: 'BV-01',
@@ -125,8 +149,8 @@ export default function ProjectNha5x23() {
           <span className="p523-brand-title">Nhà 5×23m · 3D Thực tế &amp; 2D</span>
         </Link>
         <div className="p523-actions">
-          <a href={`${BASE}/Ho_So_Ban_Ve_2D_Nha_5x23m.pdf`} target="_blank" rel="noopener noreferrer" className="p523-btn-outline p523-hide-xs">
-            Tải PDF 2D
+          <a href={`${BASE}/Bao_Cao_Phuong_An_Thiet_Ke_Nha_5x23m_VITHACONS.pdf`} target="_blank" rel="noopener noreferrer" className="p523-btn-outline p523-hide-xs">
+            Tải PDF gửi khách
           </a>
           <a href={`${BASE}/viewer.html`} target="_blank" rel="noopener noreferrer" className="p523-btn-primary">
             Mở 3D Toàn màn hình
@@ -180,6 +204,32 @@ export default function ProjectNha5x23() {
           </div>
         </section>
 
+        <section aria-label="Tải bộ hồ sơ PDF gửi khách hàng">
+          <div className="p523-sec-head">
+            <div>
+              <h2 className="p523-h2">Bộ 3 Hồ Sơ PDF Gửi Khách Hàng (Chuẩn VITHA CONS · Mẫu D)</h2>
+              <p className="p523-sub">Đã đóng đầy đủ Logo HD, thông tin pháp nhân VITHA CONS và tối ưu gửi trực tiếp qua Zalo / in A4 – A3.</p>
+            </div>
+          </div>
+          <div className="p523-pdf-grid">
+            {CLIENT_PDFS.map((doc) => (
+              <div key={doc.filename} className="p523-pdf-card">
+                <span className="p523-media-code">{doc.tag}</span>
+                <h3 className="p523-pdf-title">{doc.title}</h3>
+                <p className="p523-media-desc">{doc.desc}</p>
+                <div className="p523-pdf-actions">
+                  <a href={doc.url} target="_blank" rel="noopener noreferrer" className="p523-btn-primary">
+                    Xem PDF
+                  </a>
+                  <a href={doc.url} download={doc.filename} className="p523-btn-outline">
+                    Tải về máy
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section>
           <div className="p523-sec-head">
             <div>
@@ -213,7 +263,7 @@ export default function ProjectNha5x23() {
               <p className="p523-sub">Chạm vào từng tờ để soi chi tiết kích thước, hoặc tải bản PDF Vector &amp; AutoCAD DXF.</p>
             </div>
             <div className="p523-actions">
-              <a href={`${BASE}/Ho_So_Ban_Ve_2D_Nha_5x23m.pdf`} target="_blank" rel="noopener noreferrer" className="p523-btn-primary">
+              <a href={`${BASE}/Ho_So_Ban_Ve_2D_Nha_5x23m_VITHACONS.pdf`} target="_blank" rel="noopener noreferrer" className="p523-btn-primary">
                 Mở PDF A3 (4 tờ)
               </a>
               <a href={`${BASE}/Ban_Ve_Nha_5x23m_AutoCAD.dxf`} download className="p523-btn-outline">
