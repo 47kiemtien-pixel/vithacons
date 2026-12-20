@@ -128,7 +128,7 @@ export default function ProjectNha5x23() {
           <a href={`${BASE}/Ho_So_Ban_Ve_2D_Nha_5x23m.pdf`} target="_blank" rel="noopener noreferrer" className="p523-btn-outline p523-hide-xs">
             Tải PDF 2D
           </a>
-          <a href={`${BASE}/index.html`} target="_blank" rel="noopener noreferrer" className="p523-btn-primary">
+          <a href={`${BASE}/viewer.html`} target="_blank" rel="noopener noreferrer" className="p523-btn-primary">
             Mở 3D Toàn màn hình
           </a>
         </div>
@@ -150,7 +150,7 @@ export default function ProjectNha5x23() {
         <section aria-label="Trình xem tương tác 2D và 3D">
           <div className="p523-viewer-frame">
             <iframe
-              src={`${BASE}/index.html`}
+              src={`${BASE}/viewer.html`}
               title="Trình xem tương tác 2D và 3D Nhà 5x23m"
               allowFullScreen
             />

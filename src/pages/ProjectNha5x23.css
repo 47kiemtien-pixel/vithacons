@@ -269,14 +269,17 @@
   width: 100%;
   max-width: 1120px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   color: #ffffff;
 }
 .p523-lightbox-title {
   font-size: 14px;
   font-weight: 600;
+  min-width: 0;
+  flex: 1 1 200px;
 }
 .p523-lightbox-close {
   height: 36px;
