@@ -141,7 +141,7 @@ export default function ProjectNha5x23() {
               <div className="p523-eyebrow">VITHA CONS · Studio 3D Chuyên Nghiệp &amp; Hồ Sơ 2D</div>
               <h1 className="p523-h1">Khu Đất 5 × 23 m — 13 m Buôn Bán + Nhà Gác Lửng 5 × 8 m + 2 m Sân Phơi</h1>
               <p className="p523-lead">
-                Bấm nút ‹ › để đi nhanh qua 12 góc máy cận cảnh ngoại thất &amp; nội thất, chuyển Sáng / Hoàng hôn / Tối bật đèn LED, chụp ảnh góc hiện tại gửi khách hoặc bật Tự quay ngay trên điện thoại.
+                Bấm nút "Tiếp ›" ở góc trên để chuyển lần lượt qua 12 góc phối cảnh ngoại thất &amp; nội thất cận cảnh, đổi ánh sáng Sáng / Hoàng hôn / Tối bật đèn LED, chụp ảnh góc đang xem gửi khách hoặc bật Tự quay ngay trên điện thoại.
               </p>
             </div>
           </div>
