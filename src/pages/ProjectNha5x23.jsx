@@ -7,40 +7,76 @@ const BASE = '/du-an/nha-o-kinh-doanh-5x23m';
 
 const RENDERS_3D = [
   {
-    code: '01 · Tổng thể',
-    title: 'Phối cảnh toàn khu đất 5 × 23 m',
-    desc: 'Phía trước 13 m kinh doanh biển hiệu & cửa cuốn, phía sau nhà gác lửng 5 × 8 m cao 7,05 m mái dốc về sau & 2 m sân phơi.',
+    code: '01 · Flycam tổng thể',
+    title: 'Toàn khu đất 5 × 23 m kèm kích thước 3D',
+    desc: '13 m kinh doanh phía trước + 8 m nhà cấp 4 gác lửng cao 7,05 m mái dốc sau 8,5% + 2 m sân phơi sau trong bối cảnh cây xanh thực tế.',
     img: `${BASE}/album/01.jpg`,
   },
   {
-    code: '02 · Mặt tiền',
-    title: 'Mặt đứng chính cửa cuốn 4,2 × 3,1 m',
-    desc: 'Bảng hiệu Alu 5 × 1,2 m, cửa cuốn công nghệ Đức kèm UPS, phía sau lộ cửa sổ tầng lửng lấy sáng tự nhiên.',
+    code: '02 · Mặt tiền ban ngày',
+    title: 'Mặt đứng phố cửa cuốn 4,2 × 3,1 m',
+    desc: 'Trụ đá Granite đen, bảng hiệu Alu VITHA CONS, cửa cuốn khe thoáng, vỉa hè lát gạch, bồn hoa và đường nhựa mặt tiền.',
     img: `${BASE}/album/02.jpg`,
   },
   {
-    code: '03 · Khu buôn bán 13 m',
-    title: 'Không gian kinh doanh để trống 65 m²',
-    desc: 'Khung thép áp 2 tường biên không cột giữa, trần thạch cao phẳng +3,40 m lắp 12 đèn LED panel & vách kính nhìn vào văn phòng.',
+    code: '03 · Hoàng hôn 3/4',
+    title: 'Góc nghiêng mặt tiền nắng chiều 17h',
+    desc: 'Nhìn rõ khối kinh doanh 13 m phía trước nối tiếp khối nhà gác lửng phía sau, cửa sổ lấy sáng tầng lửng và cục nóng máy lạnh.',
     img: `${BASE}/album/03.jpg`,
   },
   {
-    code: '04 · Bóc tầng trệt',
-    title: 'Mặt bằng 3D Tầng trệt (VP + WC + Giếng trời)',
-    desc: 'Văn phòng làm việc ~25,7 m², cầu thang 1 vế 18 bậc, WC trệt 4,1 m², giếng trời tiểu cảnh và lối cửa hậu ra sân phơi 2 m.',
+    code: '04 · Buổi tối bật đèn LED',
+    title: 'Phối cảnh đêm bật bảng hiệu & đèn nội thất',
+    desc: 'Bảng hiệu phát sáng, 12 đèn LED panel chiếu rọi không gian buôn bán 13 m nhìn thẳng xuyên vách kính vào văn phòng trệt.',
     img: `${BASE}/album/04.jpg`,
   },
   {
-    code: '05 · Bóc mái gác lửng',
-    title: 'Mặt bằng 3D Gác lửng PA1 (Phòng ngủ + WC)',
-    desc: 'Phòng ngủ Master 18,4 m², WC gác đồng trục 100% trên WC trệt, ô giếng trời lan can kính và góc đọc sách phía sau.',
+    code: '05 · Cận cảnh khu 13 m',
+    title: 'Bên trong mặt bằng kinh doanh để trống 65 m²',
+    desc: 'Không cột giữa, gạch bóng 600×600, trần thạch cao phẳng +3,40 m viền đèn hắt ấm & 12 đèn LED panel nhìn thẳng vào văn phòng.',
     img: `${BASE}/album/05.jpg`,
   },
   {
-    code: '06 · Mặt cắt dọc 3D',
-    title: 'Cắt dọc toàn công trình 23 m (Cao 3,5 / 3 / 7 m)',
-    desc: 'Thể hiện rõ thông thủy trệt 3,50 m, gác lửng ~3,0 m, tổng cao 7,05 m, mái tôn nghiêng 8,5% về sau và giếng trời xuyên mái.',
+    code: '06 · Cận cảnh văn phòng',
+    title: 'Nội thất văn phòng tầng trệt (cao 3,50 m)',
+    desc: 'Vách lam gỗ trang trí, bàn làm việc đôi, tủ hồ sơ, bàn họp tiếp khách, máy lạnh và hướng nhìn ra giếng trời xanh mát.',
     img: `${BASE}/album/06.jpg`,
+  },
+  {
+    code: '07 · Cận cảnh cầu thang',
+    title: 'Cầu thang gỗ – thép 1 vế & tủ gầm thang',
+    desc: '18 bậc gỗ sồi có đèn LED hắt từng bậc, lan can kính tay vịn gỗ, tận dụng gầm thang làm tủ hồ sơ 3 cánh gọn đẹp.',
+    img: `${BASE}/album/07.jpg`,
+  },
+  {
+    code: '08 · Cận cảnh giếng trời',
+    title: 'Giếng trời thông tầng & WC tầng trệt',
+    desc: 'Tiểu cảnh sỏi trắng + cây xanh nhiệt đới, tường lam gỗ thông 2 tầng, cửa hậu ra sân phơi và tường gạch marble WC trệt.',
+    img: `${BASE}/album/08.jpg`,
+  },
+  {
+    code: '09 · Cận cảnh phòng ngủ',
+    title: 'Phòng ngủ Master gác lửng PA1 (nắng chiều)',
+    desc: 'Vách đầu giường lam gỗ, giường King 1,8×2,0 m, tủ áo kịch trần 2,2 m, TV treo tường, cửa sổ lớn đón ánh sáng tự nhiên.',
+    img: `${BASE}/album/09.jpg`,
+  },
+  {
+    code: '10 · Cận cảnh WC gác',
+    title: 'Phòng WC gác lửng đồng trục (đèn gương LED)',
+    desc: 'Gương tròn hắt đèn LED ấm, lavabo đặt bàn tủ gỗ, bồn cầu nguyên khối, vách tắm kính sen cây và cửa sổ thông thoáng.',
+    img: `${BASE}/album/10.jpg`,
+  },
+  {
+    code: '11 · Mặt hậu sân phơi',
+    title: 'Sân phơi 2 m phía sau & mái tôn dốc 8,5%',
+    desc: 'Mái tôn nhà chính dốc dứt khoát về sau, máng xối & ống thoát nước kẹp tường, mái Polycarbonate giếng trời và khung sắt bảo vệ.',
+    img: `${BASE}/album/11.jpg`,
+  },
+  {
+    code: '12 · Mặt cắt dọc 3D',
+    title: 'Cắt dọc toàn công trình 23 m (Cao 3,5 / 3 / 7,05 m)',
+    desc: 'Trực quan 100% chiều dài 13 m + 8 m + 2 m = 23 m, chiều cao từng tầng, cầu thang, 2 WC đồng trục, giếng trời xuyên mái & mái dốc.',
+    img: `${BASE}/album/12.jpg`,
   },
 ];
 
@@ -50,28 +86,24 @@ const CAD_SHEETS = [
     title: 'Tổng mặt bằng Tầng trệt 5 × 23 m (115 m²)',
     desc: 'Kích thước 3 tầng (13.000 + 8.000 + 2.000 = 23.000 mm), bảng thống kê diện tích và bố trí nội thất.',
     img: `${BASE}/bv01.jpg`,
-    pdfPage: 1,
   },
   {
     code: 'BV-02',
     title: 'Mặt bằng Gác lửng (PA1 & PA2) và Mặt bằng Mái',
     desc: 'So sánh PA1 sàn trọn (18,4 m²) vs PA2 lùi thông tầng 1,5 m và hướng dốc mái tôn 8,5% về phía sau.',
     img: `${BASE}/bv02.jpg`,
-    pdfPage: 2,
   },
   {
     code: 'BV-03',
     title: 'Mặt cắt dọc A–A (23 m) & Mặt đứng Chính / Hậu',
     desc: 'Cốt cao độ ±0,00 / +0,10 / +3,40 / +3,75 / +6,37 / +7,05 m và chi tiết đỉnh giếng trời chống mưa tạt.',
     img: `${BASE}/bv03.jpg`,
-    pdfPage: 3,
   },
   {
     code: 'BV-04',
     title: 'Sơ đồ Điện khu 13 m & Cấp thoát nước đồng trục',
     desc: 'Tách 2 tủ điện, 12 đèn LED panel, 6 cụm ổ cắm, UPS cửa cuốn và 1 hộp gen đứng chung cho 2 phòng WC.',
     img: `${BASE}/bv04.jpg`,
-    pdfPage: 4,
   },
 ];
 
@@ -79,7 +111,7 @@ export default function ProjectNha5x23() {
   const [lightbox, setLightbox] = useState(null);
 
   useEffect(() => {
-    document.title = 'Phương Án 2D & 3D — Nhà Ở Kết Hợp Kinh Doanh 5×23m · VITHA CONS';
+    document.title = 'Phối Cảnh 3D Thực Tế & Mặt Bằng 2D — Nhà 5×23m · VITHA CONS';
     const onKey = (e) => { if (e.key === 'Escape') setLightbox(null); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -90,14 +122,14 @@ export default function ProjectNha5x23() {
       <header className="p523-topbar">
         <Link to="/" className="p523-brand">
           <img src={logoNew} alt="VITHA CONS" />
-          <span className="p523-brand-title">Nhà 5×23m · Kinh doanh &amp; Gác lửng</span>
+          <span className="p523-brand-title">Nhà 5×23m · 3D Thực tế &amp; 2D</span>
         </Link>
         <div className="p523-actions">
           <a href={`${BASE}/Ho_So_Ban_Ve_2D_Nha_5x23m.pdf`} target="_blank" rel="noopener noreferrer" className="p523-btn-outline p523-hide-xs">
             Tải PDF 2D
           </a>
           <a href={`${BASE}/index.html`} target="_blank" rel="noopener noreferrer" className="p523-btn-primary">
-            Toàn màn hình 3D
+            Mở 3D Toàn màn hình
           </a>
         </div>
       </header>
@@ -106,10 +138,10 @@ export default function ProjectNha5x23() {
         <section>
           <div className="p523-hero-head">
             <div>
-              <div className="p523-eyebrow">VITHA CONS · Hồ sơ phương án 2D &amp; 3D tương tác</div>
+              <div className="p523-eyebrow">VITHA CONS · Studio 3D Chuyên Nghiệp &amp; Hồ Sơ 2D</div>
               <h1 className="p523-h1">Khu Đất 5 × 23 m — 13 m Buôn Bán + Nhà Gác Lửng 5 × 8 m + 2 m Sân Phơi</h1>
               <p className="p523-lead">
-                Vuốt trực tiếp trên khung dưới để xoay 3D, đổi phương án PA1 / PA2, bóc lớp mái tôn &amp; tầng gác hoặc chuyển tab 2D kiểm tra từng phòng ngay trên điện thoại.
+                Bấm nút ‹ › để đi nhanh qua 12 góc máy cận cảnh ngoại thất &amp; nội thất, chuyển Sáng / Hoàng hôn / Tối bật đèn LED, chụp ảnh góc hiện tại gửi khách hoặc bật Tự quay ngay trên điện thoại.
               </p>
             </div>
           </div>
@@ -151,8 +183,8 @@ export default function ProjectNha5x23() {
         <section>
           <div className="p523-sec-head">
             <div>
-              <h2 className="p523-h2">Album 6 ảnh phối cảnh 3D (xem nhanh)</h2>
-              <p className="p523-sub">Chạm vào từng ảnh để phóng to toàn màn hình.</p>
+              <h2 className="p523-h2">Album 12 ảnh phối cảnh 3D HD gửi khách hàng</h2>
+              <p className="p523-sub">Gồm ngoại thất sáng/hoàng hôn/tối, 6 góc cận cảnh nội thất chi tiết, sân phơi và mặt cắt dọc 23 m. Chạm để xem lớn &amp; tải về máy.</p>
             </div>
           </div>
           <div className="p523-gallery">
@@ -161,7 +193,7 @@ export default function ProjectNha5x23() {
                 type="button"
                 key={item.code}
                 className="p523-media-card"
-                onClick={() => setLightbox({ src: item.img, title: `${item.code} — ${item.title}` })}
+                onClick={() => setLightbox({ src: item.img, title: `${item.code} — ${item.title}`, filename: `VITHACONS_Nha5x23m_${item.code.slice(0, 2)}.jpg` })}
               >
                 <img src={item.img} alt={item.title} loading="lazy" />
                 <div className="p523-media-body">
@@ -195,7 +227,7 @@ export default function ProjectNha5x23() {
                 type="button"
                 key={sheet.code}
                 className="p523-media-card cad"
-                onClick={() => setLightbox({ src: sheet.img, title: `${sheet.code} — ${sheet.title}` })}
+                onClick={() => setLightbox({ src: sheet.img, title: `${sheet.code} — ${sheet.title}`, filename: `VITHACONS_Nha5x23m_${sheet.code}.jpg` })}
               >
                 <img src={sheet.img} alt={sheet.title} loading="lazy" />
                 <div className="p523-media-body">
@@ -217,9 +249,14 @@ export default function ProjectNha5x23() {
         <div className="p523-lightbox" role="dialog" aria-modal="true" onClick={() => setLightbox(null)}>
           <div className="p523-lightbox-bar" onClick={(e) => e.stopPropagation()}>
             <span className="p523-lightbox-title">{lightbox.title}</span>
-            <button type="button" className="p523-lightbox-close" onClick={() => setLightbox(null)}>
-              Đóng
-            </button>
+            <div className="p523-actions">
+              <a href={lightbox.src} download={lightbox.filename} className="p523-btn-primary">
+                Tải ảnh gửi khách
+              </a>
+              <button type="button" className="p523-lightbox-close" onClick={() => setLightbox(null)}>
+                Đóng
+              </button>
+            </div>
           </div>
           <img src={lightbox.src} alt={lightbox.title} onClick={(e) => e.stopPropagation()} />
         </div>
