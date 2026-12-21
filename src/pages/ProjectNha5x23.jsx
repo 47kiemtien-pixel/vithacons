@@ -28,9 +28,9 @@ const PHOTOREAL_RENDERS = [
     filename: 'VITHACONS_Nha5x23m_03_KhuKinhDoanh13m.jpg',
   },
   {
-    code: 'Siêu thực 04 · Từ trong nhìn ra đường',
-    title: 'Từ trong khu 13 m nhìn ngược ra cửa cuốn & mặt tiền đường',
-    desc: 'Tầm nhìn thông suốt từ phía văn phòng qua trọn 13 m mặt bằng kinh doanh trống tường phẳng sạch ra cửa cuốn mở rộng 4,2 × 3,1 m, vỉa hè lát gạch, mặt đường nhựa và ánh sáng tự nhiên tràn ngập.',
+    code: 'Siêu thực 04 · Từ văn phòng nhìn ra phố',
+    title: 'Từ trong văn phòng nhìn qua vách kính & khu 13 m ra mặt tiền đường',
+    desc: 'Góc nhìn trực diện từ bên trong văn phòng làm việc (lam gỗ, bàn họp, cầu thang gỗ thép) xuyên qua vách kính cường lực và trọn 13 m mặt bằng kinh doanh tường phẳng sạch thẳng ra cửa cuốn mở rộng 4,2 × 3,1 m và mặt đường phố.',
     img: `${BASE}/sieu-thuc/tu-trong-nhin-ra-duong.jpg`,
     filename: 'VITHACONS_Nha5x23m_04_TuTrongNhinRaDuong.jpg',
   },
@@ -110,9 +110,9 @@ const RENDERS_3D = [
     img: `${BASE}/album/05.jpg`,
   },
   {
-    code: '06 · Nhìn ra mặt tiền',
-    title: 'Từ trong khu 13 m nhìn ngược ra cửa cuốn & mặt đường',
-    desc: 'Tầm nhìn thoáng suốt 13 m từ phía văn phòng nhìn thẳng ra cửa cuốn mở rộng 4,2 × 3,1 m và vỉa hè mặt tiền.',
+    code: '06 · VP nhìn ra phố',
+    title: 'Từ trong văn phòng trệt nhìn qua khu 13 m ra mặt tiền đường',
+    desc: 'Tầm nhìn thoáng suốt từ bên trong văn phòng qua vách kính cường lực và 13 m mặt bằng kinh doanh thẳng ra cửa cuốn mở rộng 4,2 × 3,1 m và mặt phố.',
     img: `${BASE}/album/14.jpg`,
   },
   {
