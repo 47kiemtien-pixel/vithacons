@@ -2398,9 +2398,9 @@
     const basin = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.16, 0.12, 20), MAT.ceramic);
     basin.position.set(1.89, yBase + 0.90, 20.58); parent.add(basin);
     addBox(parent, 0.03, 0.18, 0.03, 1.88, yBase + 0.85, 20.76, MAT.chrome, false, false);
-    const mirGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.02, 26), MAT.warmGlow);
+    const mirGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.02, 26), MAT.warmGlow);
     mirGlow.rotation.x = Math.PI / 2; mirGlow.position.set(1.89, yBase + 1.48, 20.81); parent.add(mirGlow);
-    const mirGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.025, 26), MAT.glass);
+    const mirGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.025, 26), MAT.glass);
     mirGlass.rotation.x = Math.PI / 2; mirGlass.position.set(1.89, yBase + 1.48, 20.79); parent.add(mirGlass);
   }
   addLuxuryWCFixtures(grpBase, 0.10);
@@ -2518,11 +2518,11 @@
   // Rear House Upper Wall + Windows
   addBox(grpMezzCommon, 4.70, 1.15, 0.15, 0.15, 3.60, 20.85, MAT.wallExt);
   addBox(grpMezzCommon, 4.70, 0.75, 0.15, 0.15, 5.60, 20.85, MAT.wallExt);
-  addBox(grpMezzCommon, 0.70, 0.85, 0.15, 0.15, 4.75, 20.85, MAT.wallExt);
-  addBox(grpMezzCommon, 0.90, 0.85, 0.15, 1.65, 4.75, 20.85, MAT.wallExt);
+  addBox(grpMezzCommon, 0.57, 0.85, 0.15, 0.15, 4.75, 20.85, MAT.wallExt);
+  addBox(grpMezzCommon, 1.13, 0.85, 0.15, 1.42, 4.75, 20.85, MAT.wallExt);
   addBox(grpMezzCommon, 0.40, 0.85, 0.15, 3.55, 4.75, 20.85, MAT.wallExt);
   addBox(grpMezzCommon, 0.18, 0.85, 0.15, 4.67, 4.75, 20.85, MAT.wallExt);
-  addBox(grpMezzCommon, 0.80, 0.85, 0.05, 0.85, 4.75, 20.90, MAT.glass, false, false);
+  addBox(grpMezzCommon, 0.70, 0.85, 0.05, 0.72, 4.75, 20.90, MAT.glass, false, false);
   addBox(grpMezzCommon, 1.00, 0.85, 0.05, 2.55, 4.75, 20.90, MAT.glass, false, false);
   addBox(grpMezzCommon, 0.72, 0.85, 0.05, 3.95, 4.75, 20.90, MAT.glass, false, false);
 
