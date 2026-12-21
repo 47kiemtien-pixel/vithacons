@@ -2350,20 +2350,21 @@
     addBox(grpBase, 0.02, 1.32, 0.48, 3.96, 0.13, dz, MAT.wallAccent);
     addBox(grpBase, 0.025, 0.36, 0.025, 3.94, 0.72, dz + 0.42, MAT.wood);
   }
-  // Frameless glass stair balustrade + oak top handrail
+  // Frameless glass stair balustrade + oak top handrail (hidden only during PA1 bedroom cutaway)
+  const grpStairRailCut = new THREE.Group(); grpBase.add(grpStairRailCut);
   const railShape = new THREE.Shape();
   railShape.moveTo(14.0, 0.10); railShape.lineTo(18.5, 3.75); railShape.lineTo(18.5, 4.78); railShape.lineTo(14.0, 1.13); railShape.closePath();
   const railGeom = new THREE.ExtrudeGeometry(railShape, { depth: 0.03, bevelEnabled: false });
   railGeom.rotateY(-Math.PI / 2);
   const stairRail = new THREE.Mesh(railGeom, MAT.glass);
   stairRail.position.set(3.98, 0, 0);
-  grpBase.add(stairRail);
+  grpStairRailCut.add(stairRail);
   // Sloped Oak Handrail bar along top of glass balustrade
   const hLen = Math.hypot(4.50, 3.65), hAng = Math.atan2(3.65, 4.50);
   const handrail = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.055, hLen), MAT.wood);
   handrail.position.set(3.965, 2.95, 16.25);
   handrail.rotation.x = -hAng;
-  grpBase.add(handrail);
+  grpStairRailCut.add(handrail);
 
   // Ground WC Walls + Luxury Marble Fixtures + Co-axial Riser
   addBox(grpBase, 1.35, 3.50, 0.11, 0.15, 0.10, 18.89, MAT.wallWc);
@@ -2417,14 +2418,13 @@
   addBox(grpMezzCommon, 1.10, 0.15, 1.85, 3.75, 3.60, 19.00, MAT.floorWood);
   addBox(grpMezzCommon, 3.80, 0.15, 3.35, 0.15, 3.60, 14.65, MAT.floorWood);
 
-  // PA1-only Master Bedroom (Full Slab + Fluted Headboard + King Bed + Layered Linens + Curtains + Wardrobe + TV + Pendant Lamps!)
+  // PA1-only Master Bedroom (100% Enclosed Air-Conditioned Room matching BV-02: 3.80 x 4.85m)
   addBox(grpMezzPA1, 3.80, 0.15, 1.50, 0.15, 3.60, 13.15, MAT.floorWood);
-  addBox(grpMezzPA1, 0.90, 0.15, 0.85, 3.95, 3.60, 13.15, MAT.floorWood);
   // Fluted wood headboard accent behind bed (X=0.16, Z=14.15..16.85)
   for (let bz = 14.20; bz <= 16.75; bz += 0.11) {
     addBox(grpMezzPA1, 0.035, 2.45, 0.055, 0.15, 3.75, bz, MAT.woodSlat, false, true);
   }
-  // King Bed + Upholstered Headboard + Layered Bedding + 4 Pillows + Nightstands + Warm Pendant Lamps
+  // King Bed + Upholstered Headboard + Layered Bedding + 4 Pillows + Nightstands + Warm Lamps
   addBox(grpMezzPA1, 0.12, 1.18, 2.02, 0.20, 3.75, 14.44, MAT.fabricHead);
   addBox(grpMezzPA1, 2.05, 0.36, 1.84, 0.28, 3.75, 14.53, MAT.wood);
   addBox(grpMezzPA1, 1.98, 0.24, 1.76, 0.31, 4.11, 14.57, MAT.fabricBed);
@@ -2439,27 +2439,31 @@
     const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.20, 14), MAT.warmGlow);
     lamp.position.set(0.44, 4.42, nz + 0.21); grpMezzPA1.add(lamp);
   }
-  // Built-in 3-door Wardrobe neatly along rear wall (leaving wide front window 100% open!) + TV Console (auto-cutaway in bedroom cam)
+  // PA1 Enclosed Right Partition Wall separating Bedroom from Stairwell (X=3.84, full height to 8.5% sloped roof + TV Console + Split AC indoor unit)
+  // Auto-peels cleanly ONLY when viewing from outside in cutaway bedroom cam!
   const grpBedRightCut = new THREE.Group(); grpMezzPA1.add(grpBedRightCut);
-  addBox(grpBedRightCut, 0.42, 0.48, 1.85, 3.36, 3.75, 14.50, MAT.wood);
-  addBox(grpBedRightCut, 0.12, 1.55, 1.68, 3.62, 4.23, 14.58, MAT.wallInt);
-  addBox(grpBedRightCut, 0.03, 0.76, 1.32, 3.58, 4.72, 14.76, MAT.steel); // Wall-mounted 55" TV!
-  // 3-door built-in wardrobe along rear wall (X=0.22..2.22, Z=17.28; auto-hidden only in wc2 cutaway)
+  addSlopedSideWall(grpBedRightCut, 3.84, 13.15, 17.95, 3.75, 6.95, 6.54, 0.11, MAT.wallInt);
+  addBox(grpBedRightCut, 0.40, 0.46, 1.85, 3.44, 3.75, 14.52, MAT.wood);
+  addBox(grpBedRightCut, 0.035, 0.78, 1.36, 3.80, 4.78, 14.76, MAT.steel); // Wall-mounted 55" TV opposite bed
+  addBox(grpBedRightCut, 0.22, 0.28, 0.92, 3.62, 6.08, 13.65, MAT.ceramic); // Split AC indoor unit co-axial with outdoor condenser!
+  // 3-door built-in wardrobe neatly flush against solid rear wall (X=0.20..2.20, Z=17.30; zero overlap with rear window or door!)
   const grpBedRearWardrobe = new THREE.Group(); grpMezzPA1.add(grpBedRearWardrobe);
-  addBox(grpBedRearWardrobe, 2.00, 2.35, 0.56, 0.22, 3.75, 17.28, MAT.wallInt);
-  for (const wx of [0.25, 0.91, 1.57]) {
-    addBox(grpBedRearWardrobe, 0.62, 2.28, 0.02, wx, 3.78, 17.26, MAT.wallAccent);
-    addBox(grpBedRearWardrobe, 0.025, 0.42, 0.025, wx + 0.54, 4.72, 17.24, MAT.wood);
+  addBox(grpBedRearWardrobe, 2.00, 2.35, 0.56, 0.20, 3.75, 17.30, MAT.wallInt);
+  for (const wx of [0.23, 0.89, 1.55]) {
+    addBox(grpBedRearWardrobe, 0.62, 2.28, 0.02, wx, 3.78, 17.28, MAT.wallAccent);
+    addBox(grpBedRearWardrobe, 0.025, 0.42, 0.025, wx + 0.54, 4.72, 17.26, MAT.wood);
   }
   // Floor-to-ceiling Linen Curtains + slim black curtain rod flanking wide Front Daylight Window (Z=13.18)
   addBox(grpMezzPA1, 3.16, 0.035, 0.035, 0.72, 6.18, 13.18, MAT.steel, false, false);
   addBox(grpMezzPA1, 0.40, 2.38, 0.12, 0.74, 3.78, 13.16, MAT.curtain);
-  addBox(grpMezzPA1, 0.40, 2.38, 0.12, 3.46, 3.78, 13.16, MAT.curtain);
+  addBox(grpMezzPA1, 0.40, 2.38, 0.12, 3.44, 3.78, 13.16, MAT.curtain);
 
-  // PA2-only Front Atrium Void + Acoustic Glass Partition + Compact Bedroom
+  // PA2-only Front Atrium Void + Acoustic Glass Partition + Compact Bedroom + Stairwell Glass Guardrail
   const grpBedRightCutPA2 = new THREE.Group(); grpMezzPA2.add(grpBedRightCutPA2);
   addBox(grpMezzPA2, 3.80, 2.80, 0.04, 0.15, 3.75, 14.62, MAT.glass, false, false);
   addBox(grpMezzPA2, 3.80, 0.07, 0.08, 0.15, 4.80, 14.60, MAT.steel);
+  addBox(grpMezzPA2, 0.035, 1.05, 4.50, 3.93, 3.75, 14.00, MAT.glass, false, false);
+  addBox(grpMezzPA2, 0.06, 0.045, 4.50, 3.92, 4.78, 14.00, MAT.wood);
   addBox(grpBedRightCutPA2, 0.58, 2.25, 1.80, 3.26, 3.75, 14.95, MAT.wallInt);
   addBox(grpMezzPA2, 0.12, 1.10, 1.85, 0.20, 3.75, 15.25, MAT.fabricHead);
   addBox(grpMezzPA2, 2.00, 0.36, 1.75, 0.28, 3.75, 15.30, MAT.wood);
@@ -2480,13 +2484,14 @@
   const fanGrille = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.04, 18), MAT.steel);
   fanGrille.rotation.x = Math.PI / 2; fanGrille.position.set(4.12, 4.83, 12.67); grpMezzCommon.add(fanGrille);
 
-  // Bedroom Rear Partition, Co-axial Mezzanine WC, Skylight Guardrails & Reading Nook
+  // Bedroom Rear Partition (Solid behind Wardrobe X=0.15..2.26, Borrow-light Skylight Window X=2.26..2.88, Wood Door X=2.91..3.79)
   const grpBedRearCut = new THREE.Group(); grpMezzCommon.add(grpBedRearCut);
-  addBox(grpBedRearCut, 2.75, 0.95, 0.11, 0.15, 3.75, 17.89, MAT.wallInt);
-  addBox(grpBedRearCut, 1.05, 1.15, 0.11, 0.15, 4.70, 17.89, MAT.wallInt);
-  addBox(grpBedRearCut, 1.70, 1.15, 0.04, 1.20, 4.70, 17.92, MAT.glass, false, false);
-  addBox(grpBedRearCut, 3.80, 0.72, 0.11, 0.15, 5.85, 17.89, MAT.wallInt);
+  addBox(grpBedRearCut, 2.75, 1.00, 0.11, 0.15, 3.75, 17.89, MAT.wallInt);
+  addBox(grpBedRearCut, 2.11, 1.15, 0.11, 0.15, 4.75, 17.89, MAT.wallInt);
+  addBox(grpBedRearCut, 0.62, 1.10, 0.04, 2.27, 4.75, 17.92, MAT.glass, false, false);
+  addBox(grpBedRearCut, 3.80, 0.70, 0.11, 0.15, 5.85, 17.89, MAT.wallInt);
   addBox(grpBedRearCut, 0.88, 2.08, 0.04, 2.91, 3.75, 17.92, MAT.woodLight);
+  addBox(grpBedRearCut, 0.03, 0.14, 0.07, 3.00, 4.72, 17.88, MAT.steel, false, false); // Bedroom door handle
 
   const grpWc2FrontCut = new THREE.Group(); grpMezzCommon.add(grpWc2FrontCut);
   addBox(grpWc2FrontCut, 1.35, 2.65, 0.11, 0.15, 3.75, 18.89, MAT.wallWc);
@@ -2498,13 +2503,11 @@
   addBox(grpMezzCommon, 0.30, 2.68, 0.30, 1.92, 3.75, 19.00, MAT.wallWc);
   addLuxuryWCFixtures(grpMezzCommon, 3.75);
 
-  // Glass Guardrails around Skylight & Stairwell with Oak Handrail cap
+  // Glass Guardrails around Skylight only (Stairwell side in PA1 is cleanly separated by full partition wall!)
   addBox(grpMezzCommon, 1.40, 1.05, 0.035, 2.35, 3.75, 18.96, MAT.glass, false, false);
   addBox(grpMezzCommon, 1.40, 0.045, 0.06, 2.35, 4.78, 18.95, MAT.wood);
   addBox(grpMezzCommon, 0.035, 1.05, 1.85, 3.73, 3.75, 19.00, MAT.glass, false, false);
   addBox(grpMezzCommon, 0.06, 0.045, 1.85, 3.72, 4.78, 19.00, MAT.wood);
-  addBox(grpMezzCommon, 0.035, 1.05, 4.50, 3.93, 3.75, 14.00, MAT.glass, false, false);
-  addBox(grpMezzCommon, 0.06, 0.045, 4.50, 3.92, 4.78, 14.00, MAT.wood);
   addBox(grpMezzCommon, 0.90, 0.74, 0.50, 3.88, 3.75, 20.25, MAT.woodLight);
 
   // Rear House Upper Wall + Windows
@@ -2532,6 +2535,8 @@
   addSlopedRoofPatch(-0.08, 2.43, 18.95, 21.34, MAT.roofSheet);
   addSlopedRoofPatch(3.75, 1.33, 18.95, 21.34, MAT.roofSheet);
   addSlopedRoofPatch(2.35, 1.40, 20.85, 21.34, MAT.roofSheet);
+  // Crisp white sloped gypsum ceiling inside Mezzanine Bedroom (parallel to 8.5% roof above, +6.92m front -> +6.51m rear!)
+  addSlopedRoofPatch(0.15, 3.70, 13.15, 17.90, MAT.gypsum, -0.14);
   // Crisp Anthracite Roof Fascia Trim front/rear
   addBox(grpRoof, 5.18, 0.16, 0.06, -0.09, 6.96, 12.82, MAT.steel);
   addSlopedRoofPatch(2.22, 1.66, 18.85, 20.95, MAT.polyRoof, 0.24);
@@ -2604,7 +2609,8 @@
     stair:    { pos: [1.45, 1.68, 14.1],  target: [4.15, 2.05, 17.5],fov: 52, fovPortrait: 66, pullPortrait: 1.0 },
     skylight: { pos: [3.65, 1.85, 16.4],  target: [2.25, 1.55, 20.3],fov: 54, fovPortrait: 68, pullPortrait: 1.0 },
     // Open-Cutaway Mezzanine Close-ups (Unobstructed Dollhouse 3/4 view of Bedroom & Co-axial WC + Skylight!)
-    bedroom:  { pos: [7.8, 8.2, 18.1],    target: [1.55, 4.45, 15.25], fov: 42, fovPortrait: 54, pullPortrait: 1.22 },
+    bedroom:  { pos: [7.6, 8.0, 17.6],    target: [1.70, 4.55, 15.35], fov: 42, fovPortrait: 54, pullPortrait: 1.22 },
+    bedroom_eye: { pos: [3.48, 5.18, 17.35], target: [1.35, 4.82, 13.80], fov: 58, fovPortrait: 66, pullPortrait: 1.0 },
     wc2:      { pos: [1.05, 6.75, 16.55], target: [1.55, 4.65, 20.30], fov: 48, fovPortrait: 60, pullPortrait: 1.18 },
     // 2 Technical Cutaways
     plan1:    { pos: [12.4, 15.6, 16.5],  target: [2.3, 1.2, 16.8],  fov: 38, fovPortrait: 50, pullPortrait: 1.32 },
@@ -2972,7 +2978,7 @@
     document.getElementById("dock-pa-btn").classList.toggle("is-active", appState.pa === "pa2");
 
     // Visibility of 3D Layers
-    const isInteriorCam = ["shop", "office", "stair", "skylight", "bedroom", "wc2"].includes(appState.cam);
+    const isInteriorCam = ["shop", "office", "stair", "skylight", "bedroom", "bedroom_eye", "wc2"].includes(appState.cam);
     grpDims.visible = appState.layers.dims && !isInteriorCam;
     grpContext.visible = appState.layers.context;
     grpContextRight.visible = appState.layers.context && !appState.layers.cutwall;
@@ -2985,6 +2991,7 @@
     grpRightWallMezz.visible = !appState.layers.cutwall && appState.layers.mezz;
     grpBedRightCut.visible = appState.cam !== "bedroom";
     grpBedRightCutPA2.visible = appState.cam !== "bedroom";
+    grpStairRailCut.visible = !(appState.cam === "bedroom" && appState.pa === "pa1");
     grpBedRearCut.visible = appState.cam !== "wc2";
     grpBedRearWardrobe.visible = appState.cam !== "wc2";
     grpWc2FrontCut.visible = appState.cam !== "wc2";

@@ -227,6 +227,11 @@
   flex: 1 1 auto;
 }
 
+.p523-photoreal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 .p523-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -351,6 +356,7 @@
 @media (max-width: 640px) {
   .p523-topbar { padding: 0 12px; }
   .p523-main { padding: 12px; gap: 16px; }
+  .p523-photoreal-grid { grid-template-columns: 1fr; }
   .p523-gallery { grid-template-columns: 1fr; }
   .p523-cad-grid { grid-template-columns: 1fr; }
   .p523-viewer-frame { height: 74dvh; min-height: 480px; }

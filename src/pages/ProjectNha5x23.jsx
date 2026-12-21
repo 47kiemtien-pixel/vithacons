@@ -7,23 +7,30 @@ const BASE = '/du-an/nha-o-kinh-doanh-5x23m';
 
 const PHOTOREAL_RENDERS = [
   {
-    code: 'Siêu thực 01 · Khu 13 m',
+    code: 'Siêu thực 01 · Mặt tiền 5×23m',
+    title: 'Ngoại thất 3/4 nắng chiều — 13 m kinh doanh & Nhà gác lửng 7,05 m',
+    desc: 'Khớp 100% logic BV-03: 2 trụ đá Granite đen, bảng hiệu Alu VITHA CONS, cửa cuốn mở lộ mặt bằng trống, mái tôn 13 m dốc trước, khối nhà sau 1 trệt + 1 gác mái tôn dốc sau 8,5% & cục nóng máy lạnh đặt đúng vị trí đồng trục.',
+    img: `${BASE}/sieu-thuc/mat-tien-5x23m.jpg`,
+    filename: 'VITHACONS_Nha5x23m_SieuThuc_MatTien5x23m.jpg',
+  },
+  {
+    code: 'Siêu thực 02 · Khu 13 m',
     title: 'Mặt bằng kinh doanh để trống 5 × 13 m nhìn xuyên vào văn phòng',
     desc: 'Khớp 100% logic mặt bằng: không cột giữa, trần thạch cao +3,40 m lắp 2 hàng đèn LED panel + khe hắt sáng, ổ cắm 2 bên, nhìn xuyên vách kính thấy đúng cầu thang bên trái & bàn làm việc bên phải.',
     img: `${BASE}/sieu-thuc/khu-kinh-doanh-13m.jpg`,
     filename: 'VITHACONS_Nha5x23m_SieuThuc_KhuKinhDoanh13m.jpg',
   },
   {
-    code: 'Siêu thực 02 · Tầng trệt',
+    code: 'Siêu thực 03 · Tầng trệt',
     title: 'Văn phòng làm việc (cao 3,50 m), giếng trời xanh & cửa WC / sân phơi',
     desc: 'Đúng từng vị trí BV-01: vách lam gỗ sồi, 2 máy tính thiết kế, tủ hồ sơ, bàn họp giữa phòng, cửa WC ốp gạch bên phải giếng trời, tiểu cảnh sỏi trắng cây xanh lấy sáng tự nhiên & cửa hậu ra sân phơi 2 m.',
     img: `${BASE}/sieu-thuc/van-phong-tret.jpg`,
     filename: 'VITHACONS_Nha5x23m_SieuThuc_VanPhongTret.jpg',
   },
   {
-    code: 'Siêu thực 03 · Gác lửng',
-    title: 'Phòng ngủ Master gác lửng PA1 — Trần nghiêng đúng độ dốc mái 8,5%',
-    desc: 'Thể hiện đúng logic mái tôn nghiêng về sau 8,5% (cao phía cửa sổ mặt tiền, dốc nhẹ về phía tủ áo sau), vách lam đầu giường, giường King, rèm kéo kịch sàn & lan can kính cường lực hành lang cầu thang.',
+    code: 'Siêu thực 04 · Gác lửng PA1',
+    title: 'Phòng ngủ Master khép kín — Trần nghiêng 8,5% & cửa sổ nhìn qua mái tôn 13 m',
+    desc: 'Khớp 100% logic PA1 (BV-02 & BV-03): phòng kín máy lạnh có tường ngăn riêng với cầu thang (treo TV 55" & cục lạnh đồng trục với cục nóng mặt tiền), trần nghiêng theo mái dốc sau 8,5% và cửa sổ cao độ +4,65 m nhìn đúng ra mái tôn khu 13 m & bầu trời.',
     img: `${BASE}/sieu-thuc/phong-ngu-gac-lung.jpg`,
     filename: 'VITHACONS_Nha5x23m_SieuThuc_PhongNguGacLung.jpg',
   },
@@ -261,7 +268,7 @@ export default function ProjectNha5x23() {
               <p className="p523-sub">Render ánh sáng &amp; vật liệu thực tế bám chặt khung hình học 1:1 từ bản vẽ kỹ thuật — chạm để xem lớn &amp; tải gửi khách.</p>
             </div>
           </div>
-          <div className="p523-gallery">
+          <div className="p523-photoreal-grid">
             {PHOTOREAL_RENDERS.map((item) => (
               <button
                 type="button"
