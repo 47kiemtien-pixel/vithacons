@@ -5,6 +5,30 @@ import './ProjectNha5x23.css';
 
 const BASE = '/du-an/nha-o-kinh-doanh-5x23m';
 
+const PHOTOREAL_RENDERS = [
+  {
+    code: 'Siêu thực 01 · Khu 13 m',
+    title: 'Mặt bằng kinh doanh để trống 5 × 13 m nhìn xuyên vào văn phòng',
+    desc: 'Khớp 100% logic mặt bằng: không cột giữa, trần thạch cao +3,40 m lắp 2 hàng đèn LED panel + khe hắt sáng, ổ cắm 2 bên, nhìn xuyên vách kính thấy đúng cầu thang bên trái & bàn làm việc bên phải.',
+    img: `${BASE}/sieu-thuc/khu-kinh-doanh-13m.jpg`,
+    filename: 'VITHACONS_Nha5x23m_SieuThuc_KhuKinhDoanh13m.jpg',
+  },
+  {
+    code: 'Siêu thực 02 · Tầng trệt',
+    title: 'Văn phòng làm việc (cao 3,50 m), giếng trời xanh & cửa WC / sân phơi',
+    desc: 'Đúng từng vị trí BV-01: vách lam gỗ sồi, 2 máy tính thiết kế, tủ hồ sơ, bàn họp giữa phòng, cửa WC ốp gạch bên phải giếng trời, tiểu cảnh sỏi trắng cây xanh lấy sáng tự nhiên & cửa hậu ra sân phơi 2 m.',
+    img: `${BASE}/sieu-thuc/van-phong-tret.jpg`,
+    filename: 'VITHACONS_Nha5x23m_SieuThuc_VanPhongTret.jpg',
+  },
+  {
+    code: 'Siêu thực 03 · Gác lửng',
+    title: 'Phòng ngủ Master gác lửng PA1 — Trần nghiêng đúng độ dốc mái 8,5%',
+    desc: 'Thể hiện đúng logic mái tôn nghiêng về sau 8,5% (cao phía cửa sổ mặt tiền, dốc nhẹ về phía tủ áo sau), vách lam đầu giường, giường King, rèm kéo kịch sàn & lan can kính cường lực hành lang cầu thang.',
+    img: `${BASE}/sieu-thuc/phong-ngu-gac-lung.jpg`,
+    filename: 'VITHACONS_Nha5x23m_SieuThuc_PhongNguGacLung.jpg',
+  },
+];
+
 const RENDERS_3D = [
   {
     code: '01 · Flycam tổng thể',
@@ -226,6 +250,32 @@ export default function ProjectNha5x23() {
                   </a>
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        <section aria-label="Phối cảnh siêu thực chuẩn ảnh chụp">
+          <div className="p523-sec-head">
+            <div>
+              <h2 className="p523-h2">Phối cảnh Siêu Thực chuẩn ảnh chụp (Khớp 100% logic mặt bằng 5 × 23 m)</h2>
+              <p className="p523-sub">Render ánh sáng &amp; vật liệu thực tế bám chặt khung hình học 1:1 từ bản vẽ kỹ thuật — chạm để xem lớn &amp; tải gửi khách.</p>
+            </div>
+          </div>
+          <div className="p523-gallery">
+            {PHOTOREAL_RENDERS.map((item) => (
+              <button
+                type="button"
+                key={item.code}
+                className="p523-media-card"
+                onClick={() => setLightbox({ src: item.img, title: `${item.code} — ${item.title}`, filename: item.filename })}
+              >
+                <img src={item.img} alt={item.title} loading="lazy" />
+                <div className="p523-media-body">
+                  <span className="p523-media-code">{item.code}</span>
+                  <span className="p523-media-title">{item.title}</span>
+                  <span className="p523-media-desc">{item.desc}</span>
+                </div>
+              </button>
             ))}
           </div>
         </section>
