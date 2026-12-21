@@ -56,11 +56,18 @@ const PHOTOREAL_RENDERS = [
     filename: 'VITHACONS_Nha5x23m_07_WCDongTruc.jpg',
   },
   {
-    code: 'Siêu thực 08 · Mặt hậu & Sân phơi 2 m',
-    title: 'Sân phơi 5 × 2 m sau nhà, giếng trời xuyên mái & mái tôn dốc 8,5%',
+    code: 'Siêu thực 08 · Chỗ phơi đồ 2 m',
+    title: 'Bên trong sân phơi & khu giặt giũ phía sau 5 × 2 m (Thoáng trời)',
+    desc: 'Giàn phơi inox đôi gắn tường sau đón nắng trực tiếp chừa lối đi giữa rộng thoáng, bên đối diện là máy giặt cửa ngang, tủ bồn rửa & kệ nước giặt dưới mái kính cường lực che mưa và khung sắt bảo vệ.',
+    img: `${BASE}/sieu-thuc/cho-phoi-do-2m.jpg`,
+    filename: 'VITHACONS_Nha5x23m_08_ChoPhoiDo2m.jpg',
+  },
+  {
+    code: 'Siêu thực 09 · Mặt hậu & Mái dốc',
+    title: 'Tổng thể mặt hậu sân phơi 2 m, giếng trời xuyên mái & mái tôn dốc 8,5%',
     desc: 'Chừa trọn 2 m cuối đất làm sân phơi có mái kính che khu máy giặt & khung sắt bảo vệ, 3 ô cửa hậu tầng gác, máng xối + ống thoát mưa kẹp tường và tấm Polycarbonate đỉnh giếng trời nâng khe gió 150 mm.',
     img: `${BASE}/sieu-thuc/mat-hau-san-phoi-2m.jpg`,
-    filename: 'VITHACONS_Nha5x23m_08_MatHauSanPhoi2m.jpg',
+    filename: 'VITHACONS_Nha5x23m_09_MatHauSanPhoi2m.jpg',
   },
 ];
 
@@ -126,13 +133,19 @@ const RENDERS_3D = [
     img: `${BASE}/album/10.jpg`,
   },
   {
-    code: '11 · Mặt hậu sân phơi',
-    title: 'Sân phơi 2 m phía sau & mái tôn dốc 8,5%',
+    code: '11 · Chỗ phơi đồ 2 m',
+    title: 'Cận cảnh sân phơi & khu giặt phía sau 5 × 2 m',
+    desc: 'Giàn phơi inox đôi gắn tường đón nắng, lối đi lát gạch chống trượt, máy giặt + tủ bồn rửa dưới mái kính che mưa & khung sắt bảo vệ.',
+    img: `${BASE}/album/13.jpg`,
+  },
+  {
+    code: '12 · Mặt hậu & Mái dốc',
+    title: 'Mặt hậu sân phơi 2 m & mái tôn dốc 8,5%',
     desc: 'Mái tôn nhà chính dốc dứt khoát về sau, máng xối & ống thoát nước kẹp tường, mái Polycarbonate giếng trời và khung sắt bảo vệ.',
     img: `${BASE}/album/11.jpg`,
   },
   {
-    code: '12 · Mặt cắt dọc 3D',
+    code: '13 · Mặt cắt dọc 3D',
     title: 'Cắt dọc toàn công trình 23 m (Cao 3,5 / 3 / 7,05 m)',
     desc: 'Trực quan 100% chiều dài 13 m + 8 m + 2 m = 23 m, chiều cao từng tầng, cầu thang, 2 WC đồng trục, giếng trời xuyên mái & mái dốc.',
     img: `${BASE}/album/12.jpg`,
@@ -150,7 +163,7 @@ const CLIENT_PDFS = [
   {
     tag: 'PDF A3 · 13 trang',
     title: 'Album 12 Góc Phối Cảnh Siêu Thực & 3D HD',
-    desc: 'Trang mục lục 4×3 + trọn bộ 8 ảnh Phối cảnh Siêu Thực chuẩn ảnh chụp (ngày/tối/nội thất/sân phơi) & 4 góc kỹ thuật 3D cắt mở.',
+    desc: 'Trang mục lục 4×3 + trọn bộ 9 ảnh Phối cảnh Siêu Thực (gồm cận cảnh chỗ phơi đồ 2 m) & 3 góc kỹ thuật 3D cắt mở.',
     url: `${BASE}/Album_Anh_Phoi_Canh_3D_Nha_5x23m_VITHACONS.pdf`,
     filename: 'Album_Anh_Phoi_Canh_3D_Nha_5x23m_VITHACONS.pdf',
   },
@@ -224,7 +237,7 @@ export default function ProjectNha5x23() {
               <div className="p523-eyebrow">VITHA CONS · Studio 3D Chuyên Nghiệp &amp; Hồ Sơ 2D</div>
               <h1 className="p523-h1">Khu Đất 5 × 23 m — 13 m Buôn Bán + Nhà Gác Lửng 5 × 8 m + 2 m Sân Phơi</h1>
               <p className="p523-lead">
-                Bấm nút "Tiếp ›" ở góc trên để chuyển lần lượt qua 12 góc phối cảnh ngoại thất &amp; nội thất cận cảnh, đổi ánh sáng Sáng / Hoàng hôn / Tối bật đèn LED, chụp ảnh góc đang xem gửi khách hoặc bật Tự quay ngay trên điện thoại.
+                Bấm nút "Tiếp ›" ở góc trên để chuyển lần lượt qua 13 góc phối cảnh ngoại thất, nội thất &amp; sân phơi đồ 2 m, đổi ánh sáng Sáng / Hoàng hôn / Tối bật đèn LED, chụp ảnh góc đang xem gửi khách hoặc bật Tự quay ngay trên điện thoại.
               </p>
             </div>
           </div>
@@ -292,11 +305,11 @@ export default function ProjectNha5x23() {
         <section aria-label="Phối cảnh siêu thực chuẩn ảnh chụp">
           <div className="p523-sec-head">
             <div>
-              <h2 className="p523-h2">Trọn bộ 8 Phối cảnh Siêu Thực chuẩn ảnh chụp (Khớp 100% logic 5 × 23 m)</h2>
-              <p className="p523-sub">Đủ mọi góc từ mặt tiền ngày/tối → khu buôn bán 13 m → văn phòng → cầu thang → phòng ngủ gác → WC đồng trục → sân phơi 2 m. Chạm để xem lớn &amp; tải gửi khách.</p>
+              <h2 className="p523-h2">Trọn bộ 9 Phối cảnh Siêu Thực chuẩn ảnh chụp (Khớp 100% logic 5 × 23 m)</h2>
+              <p className="p523-sub">Đủ mọi góc từ mặt tiền ngày/tối → khu buôn bán 13 m → văn phòng → cầu thang → phòng ngủ gác → WC đồng trục → chỗ phơi đồ &amp; giặt giũ 2 m → mặt hậu mái dốc. Chạm để xem lớn &amp; tải gửi khách.</p>
             </div>
           </div>
-          <div className="p523-photoreal-grid">
+          <div className="p523-gallery">
             {PHOTOREAL_RENDERS.map((item) => (
               <button
                 type="button"
@@ -318,7 +331,7 @@ export default function ProjectNha5x23() {
         <section>
           <div className="p523-sec-head">
             <div>
-              <h2 className="p523-h2">Album 12 ảnh phối cảnh 3D HD gửi khách hàng</h2>
+              <h2 className="p523-h2">Album 13 ảnh phối cảnh 3D HD gửi khách hàng</h2>
               <p className="p523-sub">Gồm ngoại thất sáng/hoàng hôn/tối, 6 góc cận cảnh nội thất chi tiết, sân phơi và mặt cắt dọc 23 m. Chạm để xem lớn &amp; tải về máy.</p>
             </div>
           </div>
