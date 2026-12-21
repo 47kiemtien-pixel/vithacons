@@ -2355,19 +2355,24 @@
     addBox(grpBase, 0.02, 1.32, 0.48, 3.96, 0.13, dz, MAT.wallAccent);
     addBox(grpBase, 0.025, 0.36, 0.025, 3.94, 0.72, dz + 0.42, MAT.wood);
   }
-  // Frameless glass stair balustrade + oak top handrail (hidden only during PA1 bedroom cutaway)
+  // Frameless glass stair balustrade + oak top handrail terminating cleanly flush with mezzanine slab soffit (Y=3.60, Z=17.14..18.00)
   const grpStairRailCut = new THREE.Group(); grpBase.add(grpStairRailCut);
   const railShape = new THREE.Shape();
-  railShape.moveTo(14.0, 0.10); railShape.lineTo(18.5, 3.75); railShape.lineTo(18.5, 4.78); railShape.lineTo(14.0, 1.13); railShape.closePath();
+  railShape.moveTo(14.00, 0.10);
+  railShape.lineTo(18.00, 3.34);
+  railShape.lineTo(18.00, 3.60);
+  railShape.lineTo(17.144, 3.60);
+  railShape.lineTo(14.00, 1.05);
+  railShape.closePath();
   const railGeom = new THREE.ExtrudeGeometry(railShape, { depth: 0.03, bevelEnabled: false });
   railGeom.rotateY(-Math.PI / 2);
   const stairRail = new THREE.Mesh(railGeom, MAT.glass);
   stairRail.position.set(3.98, 0, 0);
   grpStairRailCut.add(stairRail);
-  // Sloped Oak Handrail bar along top of glass balustrade
-  const hLen = Math.hypot(4.50, 3.65), hAng = Math.atan2(3.65, 4.50);
+  // Sloped Oak Handrail bar along top of glass balustrade (stops cleanly flush at mezzanine slab underside Y=3.60, Z=17.144!)
+  const hDz = 3.144, hDy = 2.55, hLen = Math.hypot(hDz, hDy), hAng = Math.atan2(hDy, hDz);
   const handrail = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.055, hLen), MAT.wood);
-  handrail.position.set(3.965, 2.95, 16.25);
+  handrail.position.set(3.965, 2.325, 15.572);
   handrail.rotation.x = -hAng;
   grpStairRailCut.add(handrail);
 
@@ -2418,7 +2423,8 @@
   }
 
   // ===== MEZZANINE FLOOR (+3.60..+3.75m, Y=3.75m FINISHED) =====
-  addBox(grpMezzCommon, 4.70, 0.15, 1.00, 0.15, 3.60, 18.00, MAT.floorWood);
+  addBox(grpMezzCommon, 3.80, 0.15, 1.00, 0.15, 3.60, 18.00, MAT.floorWood);
+  addBox(grpMezzCommon, 0.90, 0.15, 0.50, 3.95, 3.60, 18.50, MAT.floorWood);
   addBox(grpMezzCommon, 2.20, 0.15, 1.85, 0.15, 3.60, 19.00, MAT.floorWc);
   addBox(grpMezzCommon, 1.10, 0.15, 1.85, 3.75, 3.60, 19.00, MAT.floorWood);
   addBox(grpMezzCommon, 3.80, 0.15, 3.35, 0.15, 3.60, 14.65, MAT.floorWood);
@@ -2467,8 +2473,8 @@
   const grpBedRightCutPA2 = new THREE.Group(); grpMezzPA2.add(grpBedRightCutPA2);
   addBox(grpMezzPA2, 3.80, 2.80, 0.04, 0.15, 3.75, 14.62, MAT.glass, false, false);
   addBox(grpMezzPA2, 3.80, 0.07, 0.08, 0.15, 4.80, 14.60, MAT.steel);
-  addBox(grpMezzPA2, 0.035, 1.05, 4.50, 3.93, 3.75, 14.00, MAT.glass, false, false);
-  addBox(grpMezzPA2, 0.06, 0.045, 4.50, 3.92, 4.78, 14.00, MAT.wood);
+  addBox(grpMezzPA2, 0.035, 1.05, 4.00, 3.93, 3.75, 14.00, MAT.glass, false, false);
+  addBox(grpMezzPA2, 0.06, 0.045, 4.00, 3.92, 4.78, 14.00, MAT.wood);
   addBox(grpBedRightCutPA2, 0.58, 2.25, 1.80, 3.26, 3.75, 14.95, MAT.wallInt);
   addBox(grpMezzPA2, 0.12, 1.10, 1.85, 0.20, 3.75, 15.25, MAT.fabricHead);
   addBox(grpMezzPA2, 2.00, 0.36, 1.75, 0.28, 3.75, 15.30, MAT.wood);
