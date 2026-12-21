@@ -16,7 +16,7 @@ const PHOTOREAL_RENDERS = [
   {
     code: 'Siêu thực 02 · Khu 13 m',
     title: 'Mặt bằng kinh doanh để trống 5 × 13 m nhìn xuyên vào văn phòng',
-    desc: 'Khớp 100% logic mặt bằng: không cột giữa, trần thạch cao +3,40 m lắp 2 hàng đèn LED panel + khe hắt sáng, ổ cắm 2 bên, nhìn xuyên vách kính thấy đúng cầu thang bên trái & bàn làm việc bên phải.',
+    desc: 'Khớp 100% logic mặt bằng: không cột giữa, toàn bộ cột thép biên đã bọc âm tường sơn trắng phẳng mịn, trần thạch cao +3,40 m lắp 2 hàng đèn LED panel + khe hắt sáng, ổ cắm 2 bên, nhìn xuyên vách kính thấy đúng cầu thang bên trái & bàn làm việc bên phải.',
     img: `${BASE}/sieu-thuc/khu-kinh-doanh-13m.jpg`,
     filename: 'VITHACONS_Nha5x23m_SieuThuc_KhuKinhDoanh13m.jpg',
   },

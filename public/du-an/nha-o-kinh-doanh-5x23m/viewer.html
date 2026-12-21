@@ -2231,13 +2231,12 @@
   addBox(grpShutterOpen, 4.10, 0.32, 0.05, 0.45, 2.76, 0.10, MAT.shutter);
   addBox(grpShutterOpen, 4.10, 0.05, 0.07, 0.45, 2.74, 0.09, MAT.steel);
 
-  // Commercial Steel Columns, Main DB Box, Sockets & Gypsum Ceiling Cove (+3.40m)
-  for (const cz of [3.35, 6.50, 9.65, 12.80]) {
-    addBox(grpBase, 0.11, 3.40, 0.11, 0.15, 0, cz - 0.055, MAT.steel);
-    addBox(grpRightWallGround, 0.11, 3.40, 0.11, 4.74, 0, cz - 0.055, MAT.steel);
-  }
-  addBox(grpBase, 0.12, 0.50, 0.38, 0.15, 1.42, 0.80, MAT.steel);
-  addBox(grpBase, 0.08, 0.26, 0.22, 0.15, 1.48, 0.42, MAT.wallAccent);
+  // Commercial Interior: Structural columns fully concealed/plastered flush inside brick perimeter walls (smooth clean white showroom walls!)
+  // Sleek recessed white/light-gray electrical DB box + neat baseboards + 6 wall power outlets
+  addBox(grpBase, 0.02, 0.11, 12.70, 0.15, 0.0, 0.30, MAT.wallAccent, false, true);
+  addBox(grpRightWallGround, 0.02, 0.11, 12.70, 4.83, 0.0, 0.30, MAT.wallAccent, false, true);
+  addBox(grpBase, 0.04, 0.46, 0.36, 0.15, 1.44, 0.80, MAT.wallAccent);
+  addBox(grpBase, 0.04, 0.24, 0.20, 0.15, 1.50, 0.42, MAT.ceramic);
   for (const sz of [2.5, 6.5, 10.5]) {
     addBox(grpBase, 0.03, 0.11, 0.15, 0.15, 0.45, sz, MAT.ceramic, false, false);
     addBox(grpRightWallGround, 0.03, 0.11, 0.15, 4.82, 0.45, sz, MAT.ceramic, false, false);
@@ -2989,8 +2988,8 @@
     grpMezzPA2.visible = appState.layers.mezz && appState.pa === "pa2";
     grpRightWallGround.visible = !appState.layers.cutwall;
     grpRightWallMezz.visible = !appState.layers.cutwall && appState.layers.mezz;
-    grpBedRightCut.visible = appState.cam !== "bedroom";
-    grpBedRightCutPA2.visible = appState.cam !== "bedroom";
+    grpBedRightCut.visible = !["bedroom", "section"].includes(appState.cam);
+    grpBedRightCutPA2.visible = !["bedroom", "section"].includes(appState.cam);
     grpStairRailCut.visible = !(appState.cam === "bedroom" && appState.pa === "pa1");
     grpBedRearCut.visible = appState.cam !== "wc2";
     grpBedRearWardrobe.visible = appState.cam !== "wc2";
