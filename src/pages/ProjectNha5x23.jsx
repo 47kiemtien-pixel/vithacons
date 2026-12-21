@@ -9,30 +9,58 @@ const PHOTOREAL_RENDERS = [
   {
     code: 'Siêu thực 01 · Mặt tiền 5×23m',
     title: 'Ngoại thất 3/4 nắng chiều — 13 m kinh doanh & Nhà gác lửng 7,05 m',
-    desc: 'Khớp 100% logic BV-03: 2 trụ đá Granite đen, bảng hiệu Alu VITHA CONS, cửa cuốn mở lộ mặt bằng trống, mái tôn 13 m dốc trước, khối nhà sau 1 trệt + 1 gác mái tôn dốc sau 8,5% & cục nóng máy lạnh đặt đúng vị trí đồng trục.',
+    desc: 'Khớp 100% logic BV-03: 2 trụ đá Granite đen, bảng hiệu Alu VITHA CONS, cửa cuốn mở lộ mặt bằng trống tường phẳng sạch, mái tôn 13 m dốc trước, khối nhà sau 1 trệt + 1 gác mái tôn dốc sau 8,5% & cục nóng máy lạnh đồng trục.',
     img: `${BASE}/sieu-thuc/mat-tien-5x23m.jpg`,
-    filename: 'VITHACONS_Nha5x23m_SieuThuc_MatTien5x23m.jpg',
+    filename: 'VITHACONS_Nha5x23m_01_MatTien5x23m.jpg',
   },
   {
-    code: 'Siêu thực 02 · Khu 13 m',
+    code: 'Siêu thực 02 · Mặt tiền buổi tối',
+    title: 'Chính diện mặt tiền 5 m buổi tối bật đèn bảng hiệu & nội thất LED',
+    desc: 'Bảng hiệu Alu hắt sáng sắc nét, mặt bằng trống 65 m² tường trắng phẳng mịn sáng rực, nhìn xuyên vách kính cường lực vào văn phòng ấm áp & cầu thang phía trong.',
+    img: `${BASE}/sieu-thuc/mat-tien-toi-led.jpg`,
+    filename: 'VITHACONS_Nha5x23m_02_MatTienBuoiToiLED.jpg',
+  },
+  {
+    code: 'Siêu thực 03 · Khu kinh doanh 13 m',
     title: 'Mặt bằng kinh doanh để trống 5 × 13 m nhìn xuyên vào văn phòng',
-    desc: 'Khớp 100% logic mặt bằng: không cột giữa, toàn bộ cột thép biên đã bọc âm tường sơn trắng phẳng mịn, trần thạch cao +3,40 m lắp 2 hàng đèn LED panel + khe hắt sáng, ổ cắm 2 bên, nhìn xuyên vách kính thấy đúng cầu thang bên trái & bàn làm việc bên phải.',
+    desc: 'Không cột giữa, toàn bộ cột thép biên bọc âm tường sơn trắng phẳng mịn, trần thạch cao +3,40 m lắp 2 hàng đèn LED panel + khe hắt sáng, ổ cắm 2 bên, nhìn xuyên vách kính thấy đúng cầu thang trái & bàn làm việc phải.',
     img: `${BASE}/sieu-thuc/khu-kinh-doanh-13m.jpg`,
-    filename: 'VITHACONS_Nha5x23m_SieuThuc_KhuKinhDoanh13m.jpg',
+    filename: 'VITHACONS_Nha5x23m_03_KhuKinhDoanh13m.jpg',
   },
   {
-    code: 'Siêu thực 03 · Tầng trệt',
+    code: 'Siêu thực 04 · Văn phòng trệt',
     title: 'Văn phòng làm việc (cao 3,50 m), giếng trời xanh & cửa WC / sân phơi',
     desc: 'Đúng từng vị trí BV-01: vách lam gỗ sồi, 2 máy tính thiết kế, tủ hồ sơ, bàn họp giữa phòng, cửa WC ốp gạch bên phải giếng trời, tiểu cảnh sỏi trắng cây xanh lấy sáng tự nhiên & cửa hậu ra sân phơi 2 m.',
     img: `${BASE}/sieu-thuc/van-phong-tret.jpg`,
-    filename: 'VITHACONS_Nha5x23m_SieuThuc_VanPhongTret.jpg',
+    filename: 'VITHACONS_Nha5x23m_04_VanPhongTret.jpg',
   },
   {
-    code: 'Siêu thực 04 · Gác lửng PA1',
+    code: 'Siêu thực 05 · Cầu thang & Tủ gầm',
+    title: 'Cầu thang 1 vế 18 bậc gỗ sồi-thép đèn LED & tủ gầm 3 cánh',
+    desc: 'Bậc gỗ sồi có đèn hắt bước chân, lan can kính tay vịn gỗ, tủ hồ sơ 3 cánh tận dụng trọn gầm thang, kết nối trực tiếp giếng trời lam gỗ 2 tầng, cửa WC & cửa hậu mở ra sân phơi sáng thoáng.',
+    img: `${BASE}/sieu-thuc/cau-thang-tu-gam.jpg`,
+    filename: 'VITHACONS_Nha5x23m_05_CauThangTuGam.jpg',
+  },
+  {
+    code: 'Siêu thực 06 · Phòng ngủ gác PA1',
     title: 'Phòng ngủ Master khép kín — Trần nghiêng 8,5% & cửa sổ nhìn qua mái tôn 13 m',
-    desc: 'Khớp 100% logic PA1 (BV-02 & BV-03): phòng kín máy lạnh có tường ngăn riêng với cầu thang (treo TV 55" & cục lạnh đồng trục với cục nóng mặt tiền), trần nghiêng theo mái dốc sau 8,5% và cửa sổ cao độ +4,65 m nhìn đúng ra mái tôn khu 13 m & bầu trời.',
+    desc: 'Khớp 100% logic PA1 (BV-02 & BV-03): phòng kín máy lạnh có tường ngăn riêng với cầu thang (treo TV 55" & cục lạnh đồng trục với cục nóng mặt tiền), trần nghiêng theo mái dốc sau 8,5% và cửa sổ cao độ +4,65 m nhìn đúng ra mái tôn khu 13 m.',
     img: `${BASE}/sieu-thuc/phong-ngu-gac-lung.jpg`,
-    filename: 'VITHACONS_Nha5x23m_SieuThuc_PhongNguGacLung.jpg',
+    filename: 'VITHACONS_Nha5x23m_06_PhongNguGacLung.jpg',
+  },
+  {
+    code: 'Siêu thực 07 · WC đồng trục',
+    title: 'Nội thất phòng WC đồng trục (4,1 m²) & Ô thoáng nhìn sang giếng trời',
+    desc: 'Ốp gạch vân mây kịch trần nghiêng, gương tròn đèn LED ấm, lavabo tủ gỗ sồi, bồn cầu nguyên khối dưới cửa sổ hậu, cabin tắm kính cường lực sen cây đứng và ô thoáng nhìn thẳng sang lam gỗ giếng trời.',
+    img: `${BASE}/sieu-thuc/wc-dong-truc.jpg`,
+    filename: 'VITHACONS_Nha5x23m_07_WCDongTruc.jpg',
+  },
+  {
+    code: 'Siêu thực 08 · Mặt hậu & Sân phơi 2 m',
+    title: 'Sân phơi 5 × 2 m sau nhà, giếng trời xuyên mái & mái tôn dốc 8,5%',
+    desc: 'Chừa trọn 2 m cuối đất làm sân phơi có mái kính che khu máy giặt & khung sắt bảo vệ, 3 ô cửa hậu tầng gác, máng xối + ống thoát mưa kẹp tường và tấm Polycarbonate đỉnh giếng trời nâng khe gió 150 mm.',
+    img: `${BASE}/sieu-thuc/mat-hau-san-phoi-2m.jpg`,
+    filename: 'VITHACONS_Nha5x23m_08_MatHauSanPhoi2m.jpg',
   },
 ];
 
@@ -121,8 +149,8 @@ const CLIENT_PDFS = [
   },
   {
     tag: 'PDF A3 · 13 trang',
-    title: 'Album 12 Góc Phối Cảnh 3D HD',
-    desc: 'Trang mục lục 4×3 + 12 trang phối cảnh ngoại thất ngày/hoàng hôn/tối, nội thất từng phòng & mặt cắt dọc 23m.',
+    title: 'Album 12 Góc Phối Cảnh Siêu Thực & 3D HD',
+    desc: 'Trang mục lục 4×3 + trọn bộ 8 ảnh Phối cảnh Siêu Thực chuẩn ảnh chụp (ngày/tối/nội thất/sân phơi) & 4 góc kỹ thuật 3D cắt mở.',
     url: `${BASE}/Album_Anh_Phoi_Canh_3D_Nha_5x23m_VITHACONS.pdf`,
     filename: 'Album_Anh_Phoi_Canh_3D_Nha_5x23m_VITHACONS.pdf',
   },
@@ -264,8 +292,8 @@ export default function ProjectNha5x23() {
         <section aria-label="Phối cảnh siêu thực chuẩn ảnh chụp">
           <div className="p523-sec-head">
             <div>
-              <h2 className="p523-h2">Phối cảnh Siêu Thực chuẩn ảnh chụp (Khớp 100% logic mặt bằng 5 × 23 m)</h2>
-              <p className="p523-sub">Render ánh sáng &amp; vật liệu thực tế bám chặt khung hình học 1:1 từ bản vẽ kỹ thuật — chạm để xem lớn &amp; tải gửi khách.</p>
+              <h2 className="p523-h2">Trọn bộ 8 Phối cảnh Siêu Thực chuẩn ảnh chụp (Khớp 100% logic 5 × 23 m)</h2>
+              <p className="p523-sub">Đủ mọi góc từ mặt tiền ngày/tối → khu buôn bán 13 m → văn phòng → cầu thang → phòng ngủ gác → WC đồng trục → sân phơi 2 m. Chạm để xem lớn &amp; tải gửi khách.</p>
             </div>
           </div>
           <div className="p523-photoreal-grid">
